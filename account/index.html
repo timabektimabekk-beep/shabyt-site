@@ -10,6 +10,39 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/acc.css">
+<style>
+/* 3D sign-in / sign-up: a glowing glass card over a grid floor, gold coins, a spinning logo coin */
+body.auth3d{min-height:100vh;overflow-x:hidden;color:#e8f6fa;background:radial-gradient(60% 55% at 85% 8%,rgba(34,195,221,.30),transparent 60%),radial-gradient(50% 50% at 8% 92%,rgba(254,197,12,.16),transparent 60%),linear-gradient(180deg,#061820,#08283a 70%,#0a2f42) fixed}
+body.auth3d::before{content:"";position:fixed;left:-20%;right:-20%;bottom:0;height:48vh;background:repeating-linear-gradient(90deg,rgba(34,195,221,.18) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(34,195,221,.18) 0 1px,transparent 1px 70px);transform:perspective(600px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%);pointer-events:none;z-index:0}
+body.auth3d .top{background:rgba(6,24,32,.72);border-color:rgba(34,195,221,.22);color:#e8f6fa}
+body.auth3d .top a,body.auth3d .top .link{color:#e8f6fa}
+body.auth3d .lang{border-color:rgba(34,195,221,.35)}body.auth3d .lang button{color:#e8f6fa}body.auth3d .lang button[aria-pressed=true]{color:#fff}
+body.auth3d main{position:relative;z-index:1;perspective:1400px}
+.auth3d .auth{position:relative;margin:70px auto 40px;padding:58px 28px 26px;color:#e8f6fa;border:2px solid transparent;border-radius:26px;background:linear-gradient(160deg,rgba(14,58,74,.94),rgba(7,28,38,.96)) padding-box,linear-gradient(140deg,#22c3dd,rgba(255,255,255,.14) 45%,#fec50c) border-box;box-shadow:0 44px 90px rgba(0,0,0,.55),0 0 80px rgba(34,195,221,.22);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.3,1);animation:card3 .8s cubic-bezier(.2,1.2,.4,1) both}
+.auth3d .auth::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 35%);pointer-events:none}
+.auth3d .auth h1{text-align:center;font-size:clamp(26px,5vw,34px);color:#fff;text-shadow:0 1px 0 #19b4cf,0 2px 0 #12a0ba,0 3px 0 #0e8aa2,0 4px 0 #0a7389,0 5px 0 #075d70,0 10px 18px rgba(0,0,0,.45)}
+.auth3d .auth>.muted{text-align:center;color:#9fbcc6}
+.auth3d .auth label{color:#cfe6ee}
+.auth3d .auth small.muted{color:#86a9b4}
+.auth3d .auth input{background:rgba(3,14,20,.78);border-color:#1d4352;color:#fff;box-shadow:inset 0 3px 0 rgba(0,0,0,.35);transition:border-color .2s,box-shadow .2s}
+.auth3d .auth input:focus{border-color:#22c3dd;box-shadow:inset 0 3px 0 rgba(0,0,0,.35),0 0 0 4px rgba(34,195,221,.2);outline:0}
+.auth3d .auth #c{font:700 28px/1 'Courier New',monospace;letter-spacing:12px;text-align:center}
+.auth3d .btn.gold{min-height:54px;font-size:17px;box-shadow:0 6px 0 #c08f00,0 16px 30px rgba(254,197,12,.25);transition:transform .12s,box-shadow .12s}
+.auth3d .btn.gold:active{transform:translateY(5px);box-shadow:0 1px 0 #c08f00,0 6px 12px rgba(254,197,12,.2)}
+.auth3d .auth .alt a,.auth3d .auth .lnk{color:#fec50c;font-weight:700}
+.auth3d .auth .lnk{background:none;border:0;padding:0;cursor:pointer;font:inherit;text-decoration:underline}
+.auth3d .err{color:#ff9a9a}
+.auth3d .cbox{margin-top:6px;padding:14px;border-radius:16px;background:rgba(254,197,12,.08);border:1px solid rgba(254,197,12,.35)}
+.emb{position:absolute;left:50%;top:-46px;width:92px;height:92px;margin-left:-46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 30%,#fff6c2,#ffd23f 42%,#e09a00 75%,#a86400);box-shadow:inset -5px -6px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.45),0 5px 0 #a86400,0 9px 0 #7a4a00,0 22px 34px rgba(0,0,0,.5),0 0 40px rgba(254,197,12,.35);animation:emb 6s ease-in-out infinite}
+.emb i{width:58%;height:58%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23613a00' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M50 50 C50 36 60 26 70 30 C78 34 76 46 66 45'/%3E%3Cpath transform='rotate%2890 50 50%29' d='M50 50 C50 36 60 26 70 30 C78 34 76 46 66 45'/%3E%3Cpath transform='rotate%28180 50 50%29' d='M50 50 C50 36 60 26 70 30 C78 34 76 46 66 45'/%3E%3Cpath transform='rotate%28270 50 50%29' d='M50 50 C50 36 60 26 70 30 C78 34 76 46 66 45'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='8' fill='%23fff6c2'/%3E%3C/svg%3E") center/contain no-repeat}
+.cn3{position:fixed;z-index:0;width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;font:700 calc(var(--s)*.48) Unbounded,sans-serif;color:#7a4a00;background:radial-gradient(circle at 34% 30%,#fff6c2,#ffd23f 42%,#e09a00 75%,#a86400);box-shadow:inset -4px -5px 0 rgba(0,0,0,.18),inset 3px 3px 0 rgba(255,255,255,.45),0 4px 0 #a86400,0 7px 0 #7a4a00,0 18px 26px rgba(0,0,0,.45);pointer-events:none;animation:cn3 6s ease-in-out infinite}
+.cn3.a{--s:64px;left:8%;top:24%}.cn3.b{--s:44px;right:9%;top:34%;animation-delay:-2s}.cn3.c{--s:52px;left:16%;bottom:14%;animation-delay:-4s}.cn3.d{--s:36px;right:15%;bottom:20%;animation-delay:-3s}
+@keyframes cn3{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-18px) rotateY(180deg)}}
+@keyframes emb{0%,100%{transform:translateY(0) rotateY(0)}45%,55%{transform:translateY(-6px) rotateY(180deg)}}
+@keyframes card3{from{opacity:0;transform:rotateX(18deg) translateY(40px) scale(.94)}to{opacity:1}}
+@media(max-width:600px){.cn3.b,.cn3.d{display:none}.cn3.a{--s:44px;left:4%;top:12%}.cn3.c{--s:38px;left:auto;right:5%;bottom:6%}.auth3d .auth{margin-top:64px;padding:54px 18px 22px}}
+@media(prefers-reduced-motion:reduce){.emb,.cn3,.auth3d .auth{animation:none!important}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -24,7 +57,7 @@
 const T = {
 kk: { site: 'Сайт', logout: 'Шығу', inTitle: 'Кабинетке кіру', inSub: 'Шабыт аккаунтыңызбен кіріңіз.', regTitle: 'Тіркелу', regSub: 'Тегін аккаунт ашыңыз. Бағдарлама осы аккаунтпен қосылады.',
   login: 'Логин', loginHint: '3–24 әріп, сан, _ . -', pass: 'Құпиясөз', pass2: 'Құпиясөзді қайталаңыз', email: 'Email', emailHint: 'Бір email-ге тек бір аккаунт ашылады. Құпиясөзді ұмытсаңыз, осы арқылы байланысамыз.',
-  doLogin: 'Кіру', doReg: 'Тіркелу', toReg: 'Аккаунт жоқ па? Тіркеліңіз', toLogin: 'Аккаунт бар ма? Кіріңіз', forgot: 'Құпиясөзді ұмыттыңыз ба? Telegram-ға жазыңыз: @shabytkzdon',
+  doLogin: 'Кіру', doReg: 'Тіркелу', code: 'Поштаға келген код', codeSent: m => `6 таңбалы кодты ${m} поштасына жібердік. «Спам» папкасын да қараңыз.`, doConfirm: 'Растау', resend: 'Кодты қайта жіберу', codeAgain: 'Жаңа код жіберілді', toReg: 'Аккаунт жоқ па? Тіркеліңіз', toLogin: 'Аккаунт бар ма? Кіріңіз', forgot: 'Құпиясөзді ұмыттыңыз ба? Telegram-ға жазыңыз: @shabytkzdon',
   hi: n => `Сәлем, ${n}!`, plan: 'Тариф', free: 'Тегін', std: 'Стандарт', pro: 'PRO', until: d => `${d} дейін`, noUntil: 'Мерзімсіз',
   buy: 'Тарифті сатып алу немесе ұзарту', promo: 'Промокод', promoPh: 'Промокод бар болса', promoGo: 'Қолдану', promoX: 'Алып тастау', promoOk: p => `Промокод қабылданды: −${p}%`, months: 'Мерзімі', m: n => `${n} ай`, total: 'Барлығы', payHow: 'Төлеу жолы',
   paySteps: ['Төмендегі сомаға сай Telegram-да @shabytkzdon-ға жазыңыз, сізге Kaspi арқылы төлеу жолын жібереді.', 'Төлеген соң «Төледім» батырмасын басыңыз.', 'Төлем расталғанда тариф аккаунтыңызға өзі қосылады, бағдарлама бір сағат ішінде өзі жаңарады.'],
@@ -36,10 +69,10 @@ kk: { site: 'Сайт', logout: 'Шығу', inTitle: 'Кабинетке кір�
   stats: 'Донат статистикасы', today: 'Бүгін', month: 'Осы ай', all: 'Барлығы', cnt: n => `${n} донат`, chart: 'Соңғы 30 күн', top: 'Айдың топ донатерлері', recent: 'Соңғы донаттар', noDon: 'Әзірге донат жоқ. Бағдарлама аккаунтпен қосылған соң донаттар осында көрінеді.',
   history: 'Төлемдер тарихы', st: { paid: 'Төленді', pending: 'Тексерілуде', rejected: 'Қабылданбады' },
   sec: 'Құпиясөзді өзгерту', oldPass: 'Қазіргі құпиясөз', newPass: 'Жаңа құпиясөз', save: 'Сақтау', saved: 'Сақталды', admin: 'Админ панель →',
-  err: { bad_promo: 'Мұндай промокод жоқ немесе ол өшірілген.', promo_used: 'Сіз бұл промокодты бұрын қолдандыңыз.', promo_over: 'Бұл промокодтың лимиті бітті.', bad_login: 'Логин 3–24 таңбадан тұруы керек: әріп, сан, _ . -', short_password: 'Құпиясөз кемінде 6 таңба болуы керек.', bad_email: 'Email қате жазылған.', need_email: 'Email жазыңыз: ол міндетті.', email_taken: 'Бұл email-мен аккаунт бұрын ашылған. Сол аккаунтпен кіріңіз.', temp_email: 'Уақытша пошта жарамайды. Тұрақты поштаңызды жазыңыз (Gmail, Mail.ru т.б.).', too_many_accounts: 'Бұл желіден бүгін тым көп аккаунт ашылды. Ертең қайталаңыз немесе @shabytkzdon-ға жазыңыз.', login_taken: 'Бұл логин бос емес.', bad_credentials: 'Логин немесе құпиясөз қате.', blocked: 'Аккаунт бұғатталған. @shabytkzdon-ға жазыңыз.', too_many: 'Тым көп әрекет. Біраз күтіп, қайталаңыз.', mismatch: 'Құпиясөздер сәйкес емес.', net: 'Серверге қосылу мүмкін болмады. Интернетті тексеріңіз.', server: 'Сервер қатесі. Кейінірек қайталаңыз.' } },
+  err: { bad_promo: 'Мұндай промокод жоқ немесе ол өшірілген.', promo_used: 'Сіз бұл промокодты бұрын қолдандыңыз.', promo_over: 'Бұл промокодтың лимиті бітті.', bad_login: 'Логин 3–24 таңбадан тұруы керек: әріп, сан, _ . -', short_password: 'Құпиясөз кемінде 6 таңба болуы керек.', bad_email: 'Email қате жазылған.', need_email: 'Email жазыңыз: ол міндетті.', bad_code: 'Код қате. Хаттағы кодты тексеріңіз.', code_expired: 'Кодтың мерзімі өтті. «Кодты қайта жіберу» басыңыз.', code_wait: 'Жаңа кодты 1 минуттан кейін сұраңыз.', mail_failed: 'Хат жіберілмеді. Email-ді тексеріп, қайталаңыз.', email_taken: 'Бұл email-мен аккаунт бұрын ашылған. Сол аккаунтпен кіріңіз.', temp_email: 'Уақытша пошта жарамайды. Тұрақты поштаңызды жазыңыз (Gmail, Mail.ru т.б.).', too_many_accounts: 'Бұл желіден бүгін тым көп аккаунт ашылды. Ертең қайталаңыз немесе @shabytkzdon-ға жазыңыз.', login_taken: 'Бұл логин бос емес.', bad_credentials: 'Логин немесе құпиясөз қате.', blocked: 'Аккаунт бұғатталған. @shabytkzdon-ға жазыңыз.', too_many: 'Тым көп әрекет. Біраз күтіп, қайталаңыз.', mismatch: 'Құпиясөздер сәйкес емес.', net: 'Серверге қосылу мүмкін болмады. Интернетті тексеріңіз.', server: 'Сервер қатесі. Кейінірек қайталаңыз.' } },
 ru: { site: 'Сайт', logout: 'Выйти', inTitle: 'Вход в кабинет', inSub: 'Войдите в аккаунт Шабыт.', regTitle: 'Регистрация', regSub: 'Создайте бесплатный аккаунт. Программа подключается к нему.',
   login: 'Логин', loginHint: '3–24 символа: буквы, цифры, _ . -', pass: 'Пароль', pass2: 'Повторите пароль', email: 'Email', emailHint: 'На один email — один аккаунт. По нему свяжемся, если забудете пароль.',
-  doLogin: 'Войти', doReg: 'Зарегистрироваться', toReg: 'Нет аккаунта? Зарегистрируйтесь', toLogin: 'Есть аккаунт? Войдите', forgot: 'Забыли пароль? Напишите в Telegram: @shabytkzdon',
+  doLogin: 'Войти', doReg: 'Зарегистрироваться', code: 'Код из письма', codeSent: m => `Мы отправили 6-значный код на ${m}. Проверьте и папку «Спам».`, doConfirm: 'Подтвердить', resend: 'Отправить код ещё раз', codeAgain: 'Новый код отправлен', toReg: 'Нет аккаунта? Зарегистрируйтесь', toLogin: 'Есть аккаунт? Войдите', forgot: 'Забыли пароль? Напишите в Telegram: @shabytkzdon',
   hi: n => `Привет, ${n}!`, plan: 'Тариф', free: 'Бесплатный', std: 'Стандарт', pro: 'PRO', until: d => `до ${d}`, noUntil: 'Бессрочно',
   buy: 'Купить или продлить тариф', promo: 'Промокод', promoPh: 'Если есть промокод', promoGo: 'Применить', promoX: 'Убрать', promoOk: p => `Промокод принят: −${p}%`, months: 'Срок', m: n => `${n} мес.`, total: 'Итого', payHow: 'Как оплатить',
   paySteps: ['Напишите в Telegram @shabytkzdon с суммой ниже, вам пришлют способ оплаты через Kaspi.', 'После оплаты нажмите «Я оплатил».', 'Когда оплату подтвердят, тариф включится в аккаунте сам, программа обновится в течение часа.'],
@@ -51,20 +84,21 @@ ru: { site: 'Сайт', logout: 'Выйти', inTitle: 'Вход в кабине
   stats: 'Статистика донатов', today: 'Сегодня', month: 'Этот месяц', all: 'Всего', cnt: n => `${n} донатов`, chart: 'Последние 30 дней', top: 'Топ донатеров месяца', recent: 'Последние донаты', noDon: 'Пока донатов нет. Они появятся здесь, когда программа подключится к аккаунту.',
   history: 'История оплат', st: { paid: 'Оплачено', pending: 'Проверяется', rejected: 'Отклонено' },
   sec: 'Сменить пароль', oldPass: 'Текущий пароль', newPass: 'Новый пароль', save: 'Сохранить', saved: 'Сохранено', admin: 'Админ-панель →',
-  err: { bad_promo: 'Такого промокода нет или он отключён.', promo_used: 'Вы уже использовали этот промокод.', promo_over: 'Лимит этого промокода исчерпан.', bad_login: 'Логин: 3–24 символа, буквы, цифры, _ . -', short_password: 'Пароль — минимум 6 символов.', bad_email: 'Неверный email.', need_email: 'Укажите email — он обязателен.', email_taken: 'Аккаунт с этим email уже есть. Войдите в него.', temp_email: 'Временная почта не подходит. Укажите обычную (Gmail, Mail.ru и т. п.).', too_many_accounts: 'С этой сети сегодня создано слишком много аккаунтов. Попробуйте завтра или напишите @shabytkzdon.', login_taken: 'Этот логин уже занят.', bad_credentials: 'Неверный логин или пароль.', blocked: 'Аккаунт заблокирован. Напишите @shabytkzdon.', too_many: 'Слишком много попыток. Подождите и повторите.', mismatch: 'Пароли не совпадают.', net: 'Не удалось связаться с сервером. Проверьте интернет.', server: 'Ошибка сервера. Повторите позже.' } } };
+  err: { bad_promo: 'Такого промокода нет или он отключён.', promo_used: 'Вы уже использовали этот промокод.', promo_over: 'Лимит этого промокода исчерпан.', bad_login: 'Логин: 3–24 символа, буквы, цифры, _ . -', short_password: 'Пароль — минимум 6 символов.', bad_email: 'Неверный email.', need_email: 'Укажите email — он обязателен.', bad_code: 'Неверный код. Проверьте код из письма.', code_expired: 'Срок кода истёк. Нажмите «Отправить код ещё раз».', code_wait: 'Новый код можно запросить через минуту.', mail_failed: 'Не удалось отправить письмо. Проверьте email и повторите.', email_taken: 'Аккаунт с этим email уже есть. Войдите в него.', temp_email: 'Временная почта не подходит. Укажите обычную (Gmail, Mail.ru и т. п.).', too_many_accounts: 'С этой сети сегодня создано слишком много аккаунтов. Попробуйте завтра или напишите @shabytkzdon.', login_taken: 'Этот логин уже занят.', bad_credentials: 'Неверный логин или пароль.', blocked: 'Аккаунт заблокирован. Напишите @shabytkzdon.', too_many: 'Слишком много попыток. Подождите и повторите.', mismatch: 'Пароли не совпадают.', net: 'Не удалось связаться с сервером. Проверьте интернет.', server: 'Ошибка сервера. Повторите позже.' } } };
 const DL = 'https://github.com/timabektimabekk-beep/shabyt-site/releases/latest/download/Shabyt-Windows.zip';
 let view = location.hash === '#register' ? 'register' : 'login', D = null, pick = { tier: 'pro', months: 1 }, PROMO = null;
 
-const form = (title, sub, fields, btn, alt) => `<section class="auth card"><h1>${title}</h1><p class="muted">${sub}</p>
+const form = (title, sub, fields, btn, alt) => `<span class="cn3 a" aria-hidden="true">₸</span><span class="cn3 b" aria-hidden="true">₸</span><span class="cn3 c" aria-hidden="true">₸</span><span class="cn3 d" aria-hidden="true">₸</span><section class="auth card" id="ac"><span class="emb" aria-hidden="true"><i></i></span><h1>${title}</h1><p class="muted">${sub}</p>
   <form id="f" novalidate>${fields}<p class="err" id="ferr" role="alert"></p><button class="btn gold full" type="submit">${btn}</button></form>${alt}</section>`;
 const inp = (id, label, type = 'text', extra = '', hint = '') => `<label for="${id}">${label}</label><input id="${id}" type="${type}" ${extra}>${hint ? `<small class="muted">${hint}</small>` : ''}`;
 
 function render() {
   const x = t(), a = document.getElementById('app');
   document.getElementById('out').hidden = !tok();
+  document.body.classList.toggle('auth3d', !tok());
   if (!tok()) {
     a.innerHTML = view === 'register'
-      ? form(x.regTitle, x.regSub, inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required', x.loginHint) + inp('p', x.pass, 'password', 'autocomplete="new-password" minlength="6" required') + inp('p2', x.pass2, 'password', 'autocomplete="new-password" required') + inp('e', x.email, 'email', 'autocomplete="email" maxlength="120" required', x.emailHint), x.doReg, `<p class="alt"><a href="#login" data-v="login">${x.toLogin}</a></p>`)
+      ? form(x.regTitle, x.regSub, inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required', x.loginHint) + inp('p', x.pass, 'password', 'autocomplete="new-password" minlength="6" required') + inp('p2', x.pass2, 'password', 'autocomplete="new-password" required') + inp('e', x.email, 'email', 'autocomplete="email" maxlength="120" required', x.emailHint) + `<div class="cbox" id="cbox" hidden>${inp('c', x.code, 'text', 'inputmode="numeric" autocomplete="one-time-code" maxlength="6"')}<small class="muted" id="chint"></small> <button type="button" class="lnk" data-a="resend">${x.resend}</button></div>`, x.doReg, `<p class="alt"><a href="#login" data-v="login">${x.toLogin}</a></p>`)
       : form(x.inTitle, x.inSub, inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required') + inp('p', x.pass, 'password', 'autocomplete="current-password" required'), x.doLogin, `<p class="alt"><a href="#register" data-v="register">${x.toReg}</a></p><p class="alt muted">${x.forgot}</p>`);
     return;
   }
@@ -123,12 +157,20 @@ async function linkProgram(port) {
 let watch = null;
 async function load() { try { D = await api('GET', '/me'); D.online = await api('GET', '/relay-status').then(r => r.online, () => false); if (!D.online && linkPort()) return linkProgram(linkPort()); if (!STAY) return location.replace('/cab/'); } catch (e) { if (e.status === 401 || e.status === 403) { setTok(''); if (e.code === 'blocked') toast(t().err.blocked); } else toast(errText(e)); } render(); }
 
+// the sign-in card leans toward the pointer
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove', e => { const c = document.getElementById('ac'); if (!c || !document.body.classList.contains('auth3d')) return; const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; c.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg'); });
 document.addEventListener('submit', async e => {
   e.preventDefault(); const x = t();
   if (e.target.id === 'f') {
     const l = val('l'), p = val('p'), er = document.getElementById('ferr'); er.textContent = '';
     try {
-      if (view === 'register') { if (p !== val('p2')) throw { code: 'mismatch' }; const r = await api('POST', '/register', { login: l, password: p, email: val('e') }); setTok(r.token); }
+      if (view === 'register') {
+        if (p !== val('p2')) throw { code: 'mismatch' };
+        const cb = document.getElementById('cbox'), code = cb.hidden ? '' : val('c').trim();
+        const r = await api('POST', '/register', { login: l, password: p, email: val('e'), code, lang: LANG });
+        if (r.code_sent) { cb.hidden = false; document.getElementById('chint').textContent = x.codeSent(val('e')); e.target.querySelector('[type=submit]').textContent = x.doConfirm; document.getElementById('c').focus(); return; }
+        setTok(r.token);
+      }
       else { const r = await api('POST', '/login', { login: l, password: p }); setTok(r.token); }
       history.replaceState(null, '', location.pathname); await load();
     } catch (er2) { er.textContent = errText(er2); }
@@ -143,6 +185,7 @@ document.addEventListener('click', async e => {
   if (v && v.matches('a[data-v]')) { e.preventDefault(); view = v.dataset.v; history.replaceState(null, '', '#' + view); return render(); }
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a;
+  if (a === 'resend') { const er = document.getElementById('ferr'); er.textContent = ''; try { await api('POST', '/register', { login: val('l'), password: val('p'), email: val('e'), lang: LANG }); toast(t().codeAgain); } catch (er2) { er.textContent = errText(er2); } }
   if (a === 'tier') { pick.tier = b.dataset.v; render(); }
   if (a === 'months') { pick.months = +b.dataset.v; render(); }
   if (a === 'promo') { const c = val('pc').trim(); if (!c) return; try { PROMO = await api('POST', '/me/promo', { code: c }); render(); toast(t().promoOk(PROMO.pct)); } catch (er) { toast(errText(er)); } }
