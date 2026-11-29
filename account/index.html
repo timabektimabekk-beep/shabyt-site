@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/acc.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('shb-theme')||'night'}catch(e){document.documentElement.dataset.theme='night'}</script>
 <style>
 /* 3D sign-in / sign-up: a glowing glass card over a grid floor, gold coins, a spinning logo coin */
 body.auth3d{min-height:100vh;overflow-x:hidden;color:#e8f6fa;background:radial-gradient(60% 55% at 85% 8%,rgba(34,195,221,.30),transparent 60%),radial-gradient(50% 50% at 8% 92%,rgba(254,197,12,.16),transparent 60%),linear-gradient(180deg,#061820,#08283a 70%,#0a2f42) fixed}
@@ -41,6 +42,22 @@ body.auth3d main{position:relative;z-index:1;perspective:1400px}
 @keyframes emb{0%,100%{transform:translateY(0) rotateY(0)}45%,55%{transform:translateY(-6px) rotateY(180deg)}}
 @keyframes card3{from{opacity:0;transform:rotateX(18deg) translateY(40px) scale(.94)}to{opacity:1}}
 @media(max-width:600px){.cn3.b,.cn3.d{display:none}.cn3.a{--s:44px;left:4%;top:12%}.cn3.c{--s:38px;left:auto;right:5%;bottom:6%}.auth3d .auth{margin-top:64px;padding:54px 18px 22px}}
+html[data-theme=night]{color-scheme:dark}html[data-theme=day]{color-scheme:light}
+#thm{font-size:17px;line-height:1;min-width:44px}#thm::before{content:'☀️'}html[data-theme=day] #thm::before{content:'🌙'}
+.thmb{min-height:40px;border:2px solid rgba(34,195,221,.35);border-radius:12px;background:transparent;cursor:pointer;color:inherit}
+html[data-theme=day] body.auth3d{color:#0b1d26;background:radial-gradient(60% 55% at 85% 8%,rgba(34,195,221,.28),transparent 60%),radial-gradient(50% 50% at 8% 92%,rgba(254,197,12,.22),transparent 60%),linear-gradient(180deg,#e6f7fb,#f6fcfe 70%,#fff) fixed}
+html[data-theme=day] body.auth3d::before{background:repeating-linear-gradient(90deg,rgba(0,144,173,.2) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(0,144,173,.2) 0 1px,transparent 1px 70px)}
+html[data-theme=day] body.auth3d .top{background:rgba(255,255,255,.78);border-color:rgba(0,144,173,.2);color:#0b1d26}
+html[data-theme=day] body.auth3d .top a,html[data-theme=day] body.auth3d .top .link,html[data-theme=day] body.auth3d .lang button{color:#0b1d26}
+html[data-theme=day] body.auth3d .lang button[aria-pressed=true]{color:#fff}
+html[data-theme=day] .auth3d .auth{color:#0b1d26;background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(238,249,252,.97)) padding-box,linear-gradient(140deg,#22c3dd,rgba(255,255,255,.6) 45%,#fec50c) border-box;box-shadow:0 40px 80px rgba(0,60,80,.18),0 0 60px rgba(34,195,221,.18)}
+html[data-theme=day] .auth3d .auth h1{color:#0b1d26;text-shadow:0 1px 0 #b9ecf5,0 2px 0 #9fe3ef,0 3px 0 #7fd3e3,0 4px 0 #5cc0d4,0 10px 18px rgba(0,60,80,.2)}
+html[data-theme=day] .auth3d .auth>.muted,html[data-theme=day] .auth3d .auth small.muted{color:#4a5e68}
+html[data-theme=day] .auth3d .auth label{color:#2a4450}
+html[data-theme=day] .auth3d .auth input{background:#fff;border-color:#cfe3ea;color:#0b1d26;box-shadow:inset 0 2px 0 rgba(0,60,80,.06)}
+html[data-theme=day] .auth3d .auth .alt a,html[data-theme=day] .auth3d .auth .lnk{color:#a86c00}
+html[data-theme=day] .auth3d .err{color:#c8261b}
+html[data-theme=day] .auth3d .cbox{background:rgba(254,197,12,.12);border-color:rgba(184,135,0,.4)}
 @media(prefers-reduced-motion:reduce){.emb,.cn3,.auth3d .auth{animation:none!important}}
 </style>
 </head>
@@ -48,7 +65,7 @@ body.auth3d main{position:relative;z-index:1;perspective:1400px}
 <header class="top"><div class="wrap">
   <a class="logo" href="/"><i></i>Шабыт</a>
   <nav class="tnav"><a href="/" data-t="site">Сайт</a><button type="button" class="link" id="out" hidden data-t="logout">Шығу</button></nav>
-  <div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-lang="kk">ҚАЗ</button><button type="button" data-lang="ru">РУС</button></div>
+  <div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-lang="kk">ҚАЗ</button><button type="button" data-lang="ru">РУС</button></div><button type="button" class="thmb" id="thm" title="Күндіз / Түн · День / Ночь" aria-label="Күндіз / Түн · День / Ночь"></button>
 </div></header>
 <main class="wrap" id="app" aria-live="polite"><p class="muted" style="padding:60px 0">…</p></main>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -199,6 +216,8 @@ onLang(render);
 if (tok()) load(); else render();
 // the panel opens by itself as soon as the program on the computer comes online
 watch = setInterval(async () => { if (!tok() || !D || D.online || !D.user.device || document.hidden) return; try { if ((await api('GET', '/relay-status')).online) { if (STAY) { D.online = true; render(); } else location.replace('/cab/'); } } catch (e) { } }, 6000);
+// day / night: the choice is remembered for the whole site
+document.addEventListener('click',e=>{if(!e.target.closest('#thm'))return;const v=document.documentElement.dataset.theme==='day'?'night':'day';document.documentElement.dataset.theme=v;try{localStorage.setItem('shb-theme',v)}catch(er){}});
 </script>
 </body>
 </html>
