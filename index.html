@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('shb-theme')||'night'}catch(e){document.documentElement.dataset.theme='night'}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#061820);--ink:light-dark(#0b1d26,#e8f6fa);--mute:light-dark(#4a5e68,#9fbcc6);--sky:light-dark(#0090ad,#22c3dd);--skyf:light-dark(#e3f6fa,#0b2a35);--gold:#fec50c;--goldi:#3a2a00;--panel:light-dark(#ffffff,#0c2430);--line:light-dark(#cfe3ea,#1d4352);--deep:#06222d}
 *{box-sizing:border-box;min-width:0}
@@ -211,6 +212,19 @@ h2{text-shadow:0 1px 0 rgba(0,144,173,.30),0 2px 0 rgba(0,144,173,.20),0 3px 0 r
 .vbox{box-shadow:0 0 0 3px rgba(254,197,12,.45),0 30px 60px rgba(0,0,0,.45)}
 @media(max-width:760px){.stage3d{--rx:4deg;--ry:0deg;padding-bottom:28px}.ftop{display:none}.fphone{display:none}.stage3d .toast{display:block}.coin3.c2{display:none}.coin3.c1{--s:42px;left:6%}.coin3.c3{--s:34px}}
 @media(prefers-reduced-motion:reduce){.fl3,.coin3,.fphone .nt{animation:none!important}.stage3d .screen{transition:none}}
+/* ===== day / night: night is the dark 3D look, day the same in light colours ===== */
+html[data-theme=night]{color-scheme:dark}html[data-theme=day]{color-scheme:light}
+.thmb{min-height:40px;min-width:46px;border:2px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;font-size:17px;line-height:1}
+.thmb::before{content:'☀️'}html[data-theme=day] .thmb::before{content:'🌙'}
+html[data-theme=day] .hero{color:#0b1d26;background:radial-gradient(60% 70% at 85% 15%,rgba(34,195,221,.30),transparent 60%),radial-gradient(50% 60% at 10% 90%,rgba(254,197,12,.22),transparent 60%),linear-gradient(180deg,#e6f7fb,#f6fcfe 70%,#fff)}
+html[data-theme=day] .hero::before{background:linear-gradient(transparent,rgba(0,144,173,.05)),repeating-linear-gradient(90deg,rgba(0,144,173,.22) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(0,144,173,.22) 0 1px,transparent 1px 70px)}
+html[data-theme=day] .hero h1{color:#0b1d26;text-shadow:0 1px 0 #b9ecf5,0 2px 0 #9fe3ef,0 3px 0 #7fd3e3,0 4px 0 #5cc0d4,0 5px 0 #3aaec5,0 10px 18px rgba(0,60,80,.22)}
+html[data-theme=day] .hero .top p{color:#35505c}
+html[data-theme=day] .hero .dl small{color:#4a5e68}
+html[data-theme=day] h2{text-shadow:0 1px 0 #b9ecf5,0 2px 0 #9fe3ef,0 3px 0 #7fd3e3,0 6px 12px rgba(0,60,80,.15)}
+html[data-theme=day] .dark h2{text-shadow:0 1px 0 #0e8aa2,0 2px 0 #0a7389,0 3px 0 #075d70,0 8px 16px rgba(0,0,0,.4)}
+html[data-theme=day] .stage3d .screen{box-shadow:0 0 0 6px #0b1d26,0 0 0 11px #cfe3ea,0 0 0 12px #9fd6e3,0 40px 70px rgba(0,60,80,.35),0 0 70px rgba(34,195,221,.3)}
+html[data-theme=day] .fstat b{text-shadow:0 1px 0 #9fe3ef,0 2px 0 #7fd3e3,0 3px 0 #5cc0d4,0 6px 10px rgba(0,60,80,.15)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://shabytkzdon.com/#website","name":"Шабыт","alternateName":["Shabyt","shabytkzdon"],"url":"https://shabytkzdon.com/","inLanguage":["ru","kk"],"publisher":{"@id":"https://shabytkzdon.com/#org"}},{"@type":"Organization","@id":"https://shabytkzdon.com/#org","name":"Шабыт","alternateName":"Shabyt","url":"https://shabytkzdon.com/","logo":{"@type":"ImageObject","url":"https://shabytkzdon.com/icon-192.png","width":192,"height":192},"sameAs":["https://t.me/shabytkzdon"]},{"@type":"WebApplication","name":"Шабыт","alternateName":"Shabyt","url":"https://shabytkzdon.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Android, iOS, Web","inLanguage":["ru","kk"],"description":"Донаты Kaspi на стриме: алерты с именем и сообщением, виджеты для OBS и TikTok LIVE Studio, топ донатеров, цель, заказ музыки, подарки TikTok.","image":"https://shabytkzdon.com/og.jpg","offers":[{"@type":"Offer","name":"Бесплатный","price":"0","priceCurrency":"KZT"},{"@type":"Offer","name":"PRO","price":"3990","priceCurrency":"KZT"}]}]}</script>
 <!-- Yandex.Metrika counter -->
@@ -231,7 +245,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <a class="logo" href="#top"><i></i>Шабыт</a>
     <div class="links"><a href="#video" data-t="navV">Видео</a><a href="#features" data-t="navF">Мүмкіндіктер</a><a href="#how" data-t="navH">Қалай қосамын</a><a href="#designs" data-t="navD">Дизайндар</a><a href="#pricing" data-t="navP">Бағасы</a><a href="#faq" data-t="navQ">Сұрақтар</a><a href="/streamers/" data-t="navS">Стримерлер</a></div>
     <a class="btn loginb" id="loginB" data-t="navLogin" href="/account/">Кіру</a>
-    <div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button><button type="button" data-lang="ru" aria-pressed="true">РУС</button></div>
+    <div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button><button type="button" data-lang="ru" aria-pressed="true">РУС</button></div><button type="button" class="thmb" id="thm" title="Күндіз / Түн · День / Ночь" aria-label="Күндіз / Түн · День / Ночь"></button>
   </div>
 </nav>
 <dialog id="loginD" aria-labelledby="loginH"><div class="in">
@@ -403,6 +417,10 @@ if(st&&hero){let raf=0;hero.addEventListener('pointermove',e=>{const r=hero.getB
 document.querySelectorAll('.fcard,.price,.dt').forEach(c=>{c.classList.add('tilt3');const g=document.createElement('span');g.className='glare3';g.setAttribute('aria-hidden','true');c.appendChild(g);
   c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transition='transform .08s';c.style.transform=`perspective(900px) rotateX(${((.5-y)*9).toFixed(2)}deg) rotateY(${((x-.5)*11).toFixed(2)}deg) translateY(-4px)`;c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%')});
   c.addEventListener('pointerleave',()=>{c.style.transition='transform .4s cubic-bezier(.2,.8,.3,1)';c.style.transform=''})})})();
+</script>
+<script>
+// day / night: the choice is remembered for the whole site
+document.addEventListener('click',e=>{if(!e.target.closest('#thm'))return;const v=document.documentElement.dataset.theme==='day'?'night':'day';document.documentElement.dataset.theme=v;try{localStorage.setItem('shb-theme',v)}catch(er){}});
 </script>
 </body>
 </html>
