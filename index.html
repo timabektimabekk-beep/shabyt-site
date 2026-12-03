@@ -226,6 +226,27 @@ html[data-theme=day] h2{text-shadow:0 1px 0 #b9ecf5,0 2px 0 #9fe3ef,0 3px 0 #7fd
 html[data-theme=day] .dark h2{text-shadow:0 1px 0 #0e8aa2,0 2px 0 #0a7389,0 3px 0 #075d70,0 8px 16px rgba(0,0,0,.4)}
 html[data-theme=day] .stage3d .screen{box-shadow:0 0 0 6px #0b1d26,0 0 0 11px #cfe3ea,0 0 0 12px #9fd6e3,0 40px 70px rgba(0,60,80,.35),0 0 70px rgba(34,195,221,.3)}
 html[data-theme=day] .fstat b{text-shadow:0 1px 0 #9fe3ef,0 2px 0 #7fd3e3,0 3px 0 #5cc0d4,0 6px 10px rgba(0,60,80,.15)}
+/* live counter under the nav */
+.lvbar{padding:10px 0 0}
+.lvbar .wrap{display:flex;justify-content:center;align-items:center;gap:10px 18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.lvw{position:relative}
+.lvb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.lvb:hover,.lvb[aria-expanded=true]{border-color:var(--sky)}
+.lvb b,.lvu b{color:var(--ink);font-variant-numeric:tabular-nums}
+.lvb .cv{line-height:1;transform:translateY(-3px);transition:transform .2s}.lvb[aria-expanded=true] .cv{transform:translateY(3px) rotate(180deg)}
+.lvbar .dot{width:9px;height:9px;border-radius:50%;background:#8a9aa2;flex:none}
+.lvbar.on .lvb .dot,.lvd .dot{background:#ff2d55;animation:lvp 1.6s infinite}
+@keyframes lvp{0%{box-shadow:0 0 0 0 rgba(255,45,85,.55)}70%,100%{box-shadow:0 0 0 8px rgba(255,45,85,0)}}
+@media (prefers-reduced-motion:reduce){.lvbar .dot{animation:none}}
+.lvd{position:absolute;z-index:60;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(300px,90vw);background:var(--panel);border:2px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(0,30,45,.25);padding:10px;text-align:left}
+.lvh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--mute);padding:2px 4px 6px}
+.lvx{border:0;background:transparent;color:var(--mute);font-size:20px;line-height:1;cursor:pointer;min-width:32px;min-height:32px;border-radius:8px}
+.lvx:hover{background:var(--skyf);color:var(--ink)}
+#lvL{display:grid;gap:2px;max-height:300px;overflow:auto}
+#lvL a{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
+#lvL a:hover{background:var(--skyf)}
+#lvL a span{margin-left:auto;color:var(--sky)}
+.lve{margin:4px;font-size:13px;color:var(--mute)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://shabytkzdon.com/#website","name":"Шабыт","alternateName":["Shabyt","shabytkzdon"],"url":"https://shabytkzdon.com/","inLanguage":["ru","kk"],"publisher":{"@id":"https://shabytkzdon.com/#org"}},{"@type":"Organization","@id":"https://shabytkzdon.com/#org","name":"Шабыт","alternateName":"Shabyt","url":"https://shabytkzdon.com/","logo":{"@type":"ImageObject","url":"https://shabytkzdon.com/icon-192.png","width":192,"height":192},"sameAs":["https://t.me/shabytkzdon"]},{"@type":"WebApplication","name":"Шабыт","alternateName":"Shabyt","url":"https://shabytkzdon.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Android, iOS, Web","inLanguage":["ru","kk"],"description":"Донаты Kaspi на стриме: алерты с именем и сообщением, виджеты для OBS и TikTok LIVE Studio, топ донатеров, цель, заказ музыки, подарки TikTok.","image":"https://shabytkzdon.com/og.jpg","offers":[{"@type":"Offer","name":"Бесплатный","price":"0","priceCurrency":"KZT"},{"@type":"Offer","name":"PRO","price":"3990","priceCurrency":"KZT"}]}]}</script>
 <!-- Yandex.Metrika counter -->
@@ -249,6 +270,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button><button type="button" data-lang="ru" aria-pressed="true">РУС</button></div><button type="button" class="thmb" id="thm" title="Күндіз / Түн · День / Ночь" aria-label="Күндіз / Түн · День / Ночь"></button>
   </div>
 </nav>
+<div class="lvbar" id="lvbar" hidden><div class="wrap">
+  <div class="lvw"><button type="button" class="lvb" id="lvB" aria-expanded="false" aria-controls="lvD"><i class="dot"></i><span data-t="lvOn">Эфирде</span>: <b id="lvN">0</b><span class="cv" aria-hidden="true">⌄</span></button>
+    <div class="lvd" id="lvD" hidden><div class="lvh"><span data-t="lvT">Қазір эфирде · TikTok LIVE</span><button type="button" class="lvx" id="lvX" aria-label="Жабу · Закрыть">×</button></div><div id="lvL"></div><p class="lve" id="lvE" data-t="lvE">Қазір эфирде ешкім жоқ</p></div></div>
+  <span class="lvu"><span data-t="lvU">Тіркелген стримерлер</span>: <b id="lvUN">0</b></span>
+</div></div>
 <dialog id="loginD" aria-labelledby="loginH"><div class="in">
 <button type="button" class="x" data-close aria-label="Жабу / Закрыть">×</button>
 <h2 id="loginH" data-t="lgH">Кабинетке кіру</h2>
@@ -366,7 +392,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script>
 {
 const DL='https://github.com/timabektimabekk-beep/shabyt-site/releases/latest/download/Shabyt-Windows.zip';
-const RU={navF:'Возможности',navH:'Как подключить',navD:'Дизайны',navQ:'Вопросы',navS:'Стримеры',
+const RU={navF:'Возможности',navH:'Как подключить',navD:'Дизайны',navQ:'Вопросы',navS:'Стримеры',lvOn:'В эфире',lvT:'Сейчас в эфире · TikTok LIVE',lvE:'Сейчас никого нет в эфире',lvU:'Зарегистрировано стримеров',
 h1:'Донаты Kaspi на стриме — без Bluetooth и программ',lead:'Зритель переводит на ваш Kaspi — через секунду в эфире алерт с его именем, суммой и сообщением. Уведомление ловит телефон, остальное работает в облаке: на компьютер ничего ставить не нужно, комиссии нет.',
 dl:'Начать бесплатно',dlNote:'Бесплатно · Android и iPhone · OBS и TikTok LIVE Studio',sent:'отправляет',amsg:'Привет, отличный стрим!',phoneLink:'Шабыт',tText:'Вы получили перевод: 2 000 ₸ от Асқар Б. Комментарий: Привет, отличный стрим!',
 fH:'Всё для стрима — в одном кабинете',fP:'Работает в облаке: регистрация за минуту, виджеты добавляются по ссылке. Деньги идут прямо на ваш Kaspi, Шабыт их не касается.',
@@ -422,6 +448,20 @@ document.querySelectorAll('.fcard,.price,.dt').forEach(c=>{c.classList.add('tilt
 <script>
 // day / night: the choice is remembered for the whole site
 document.addEventListener('click',e=>{if(!e.target.closest('#thm'))return;const v=document.documentElement.dataset.theme==='day'?'night':'day';document.documentElement.dataset.theme=v;try{localStorage.setItem('shb-theme',v)}catch(er){}});
+</script>
+<script>
+(()=>{const A='https://shabyt-api.timabektimabekk.workers.dev/api/live',$=i=>document.getElementById(i),bar=$('lvbar'),B=$('lvB'),D=$('lvD');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+async function go(){try{const j=await (await fetch(A,{cache:'no-store'})).json();const L=(j.live||[]).map(u=>String(u).replace(/^@/,'')).filter(Boolean);
+$('lvN').textContent=L.length;$('lvUN').textContent=j.users||0;
+$('lvL').innerHTML=L.map(u=>'<a href="https://www.tiktok.com/@'+encodeURIComponent(u)+'/live" target="_blank" rel="noopener"><i class="dot"></i>@'+esc(u)+'<span aria-hidden="true">↗</span></a>').join('');
+$('lvE').hidden=L.length>0;bar.classList.toggle('on',L.length>0);bar.hidden=false}catch(e){}}
+go();setInterval(()=>{if(!document.hidden)go()},60e3);
+const shut=()=>{D.hidden=true;B.setAttribute('aria-expanded','false')};
+B.addEventListener('click',()=>{const o=D.hidden;D.hidden=!o;B.setAttribute('aria-expanded',String(o))});
+$('lvX').addEventListener('click',()=>{shut();B.focus()});
+document.addEventListener('click',e=>{if(!D.hidden&&!e.target.closest('.lvw'))shut()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!D.hidden){shut();B.focus()}});})();
 </script>
 </body>
 </html>
