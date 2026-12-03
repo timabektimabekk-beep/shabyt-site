@@ -233,7 +233,7 @@ html[data-theme=day] .fstat b{text-shadow:0 1px 0 #9fe3ef,0 2px 0 #7fd3e3,0 3px 
 .lvb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 3px 0 var(--line)}
 .lvb:hover,.lvb[aria-expanded=true]{border-color:var(--sky)}
 .lvb b,.lvu b{color:var(--ink);font-variant-numeric:tabular-nums}
-.lvb .cv{line-height:1;transform:translateY(-3px);transition:transform .2s}.lvb[aria-expanded=true] .cv{transform:translateY(3px) rotate(180deg)}
+.lvb .cv{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.lvb[aria-expanded=true] .cv{transform:translateY(2px) rotate(-135deg)}
 .lvbar .dot{width:9px;height:9px;border-radius:50%;background:#8a9aa2;flex:none}
 .lvbar.on .lvb .dot,.lvd .dot{background:#ff2d55;animation:lvp 1.6s infinite}
 @keyframes lvp{0%{box-shadow:0 0 0 0 rgba(255,45,85,.55)}70%,100%{box-shadow:0 0 0 8px rgba(255,45,85,0)}}
@@ -271,7 +271,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
 </nav>
 <div class="lvbar" id="lvbar" hidden><div class="wrap">
-  <div class="lvw"><button type="button" class="lvb" id="lvB" aria-expanded="false" aria-controls="lvD"><i class="dot"></i><span data-t="lvOn">Эфирде</span>: <b id="lvN">0</b><span class="cv" aria-hidden="true">⌄</span></button>
+  <div class="lvw"><button type="button" class="lvb" id="lvB" aria-expanded="false" aria-controls="lvD"><i class="dot"></i><span><span data-t="lvOn">Эфирде</span>: <b id="lvN">0</b></span><i class="cv" aria-hidden="true"></i></button>
     <div class="lvd" id="lvD" hidden><div class="lvh"><span data-t="lvT">Қазір эфирде · TikTok LIVE</span><button type="button" class="lvx" id="lvX" aria-label="Жабу · Закрыть">×</button></div><div id="lvL"></div><p class="lve" id="lvE" data-t="lvE">Қазір эфирде ешкім жоқ</p></div></div>
   <span class="lvu"><span data-t="lvU">Тіркелген стримерлер</span>: <b id="lvUN">0</b></span>
 </div></div>
