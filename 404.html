@@ -44,6 +44,7 @@ h2{margin:0 0 12px;font:700 17px/1.25 Unbounded,sans-serif;letter-spacing:.01em}
 .ava::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,var(--c),#fec50c,var(--c2),var(--c));animation:spin 6s linear infinite}
 .ava span{position:relative;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 55%,#000));border:5px solid #0b1a23;font:900 46px Unbounded,sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
 .ava span.emo{font-size:54px;text-shadow:none}
+.ava span.pic{overflow:hidden;background:#0b1a23}.ava span.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .live{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);padding:3px 10px;border-radius:999px;background:var(--kaspi);color:#fff;font:800 11px Unbounded,sans-serif;letter-spacing:.08em;border:3px solid #0b1a23;white-space:nowrap}
 @keyframes spin{to{transform:rotate(360deg)}}
 .name{position:relative;margin:4px 0 6px;font:900 clamp(30px,9vw,44px)/1.08 Unbounded,sans-serif;overflow-wrap:anywhere;color:#fff;
@@ -207,7 +208,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 0}
     const top = d.top ? `<section class="card"><h2>${x.top}</h2>${d.top.length ? `<ol class="top">${d.top.map(([n, a], i) => `<li class="${i ? '' : 'r1'}"><span class="m">${medals[i] || i + 1}</span><span class="n">${esc(n)}</span><span class="a">${fmt(a)}</span></li>`).join('')}</ol>` : `<p class="empty">${x.topNone}</p>`}
       ${d.month && d.month.n ? `<p class="stat">${x.month(d.month.n, fmt(d.month.sum))}</p>` : ''}</section>` : '';
     const last = d.last && d.last.length ? `<section class="card"><h2>${x.last}</h2><div class="last">${d.last.map(l => `<span><em>${esc(l.d)}</em><b>${fmt(l.a)}</b></span>`).join('')}</div></section>` : '';
-    return `<section class="card hero"><div class="ava"><span class="${d.ava ? 'emo' : ''}">${esc(d.ava || ini)}</span><em class="live">${x.live}</em></div>
+    return `<section class="card hero"><div class="ava">${/^data:image\/(jpeg|webp|png);base64,/.test(d.img || '') ? `<span class="pic"><img src="${esc(d.img)}" alt=""></span>` : `<span class="${d.ava ? 'emo' : ''}">${esc(d.ava || ini)}</span>`}<em class="live">${x.live}</em></div>
       <h1 class="name">${esc(d.name)}</h1>${d.desc ? `<p class="desc">${esc(d.desc)}</p>` : ''}${chips ? `<div class="chips">${chips}</div>` : ''}</section>
       <section class="card kaspi"><div class="kh"><span class="k" aria-hidden="true">K</span><h2>${x.kTitle}</h2></div>${kaspi}</section>
       ${goal}${top}${last}<div class="share"><button type="button" id="sh">${x.share}</button></div>${ad(x)}`;
