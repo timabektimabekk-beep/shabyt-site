@@ -251,7 +251,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 0}
     if (e.target.id === 'rt') { state = 'load'; load(); }
   });
 
-  const load = () => fetch(API + '/pub/' + encodeURIComponent(nick)).then(r => r.status === 404 ? 'nf' : r.ok ? r.json() : Promise.reject())
+  const load = () => fetch(API + '/pub/' + encodeURIComponent(nick) + (new URLSearchParams(location.search).get('pv') === '1' ? '?pv=1' : '')).then(r => r.status === 404 ? 'nf' : r.ok ? r.json() : Promise.reject())
     .then(j => { if (j === 'nf') { if (!D) { state = 'nf'; render(); } return; } const first = !D; D = j; state = 'ok';
       // keep the page as it is between refreshes, except the numbers
       if (first) render(); else { const y = window.scrollY; still = true; $('m').classList.add('still'); render(); window.scrollTo(0, y); } })
