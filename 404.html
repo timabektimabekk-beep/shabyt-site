@@ -193,7 +193,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 0}
 
   const ad = x => `<section class="card ad"><div class="row"><div class="coin" aria-hidden="true">₸</div><h3>${x.adH}</h3></div><p>${x.adP}</p>
     <ul class="feat">${x.feat.map(f => `<li>${f}</li>`).join('')}</ul>
-    <div class="btns"><a class="go" href="/account/">${x.adGo}</a><a class="go alt" href="/streamers/">${x.adAll}</a></div></section>`;
+    <div class="btns"><a class="go" href="/account/">${x.adGo}</a></div></section>`;
 
   const page = x => {
     const d = D, ini = ([...String(d.name).trim()][0] || '?').toUpperCase(), medals = ['🥇', '🥈', '🥉'];
@@ -227,7 +227,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 0}
     } else if (state === 'nf') {
       document.title = x.nf + ' · Шабыт';
       m.innerHTML = `<section class="card hero"><div class="ava"><span class="emo">🔎</span></div><h1 class="name" style="font-size:26px">${x.nf}</h1><p class="desc">${x.nfP}</p>
-        <div class="chips"><a class="chip main" href="/streamers/">${x.adAll} →</a></div></section>${ad(x)}`;
+        <div class="chips"><a class="chip main" href="/">shabytkzdon.com →</a></div></section>${ad(x)}`;
     } else if (state === 'err') {
       m.innerHTML = `<section class="card hero"><div class="ava"><span class="emo">📡</span></div><p class="desc">${x.err}</p><div class="chips"><button class="chip main" type="button" id="rt">${x.retry}</button></div></section>${ad(x)}`;
     }
