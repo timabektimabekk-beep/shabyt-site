@@ -103,7 +103,9 @@ ru: { site: 'Сайт', logout: 'Выйти', inTitle: 'Вход в кабине
   sec: 'Сменить пароль', oldPass: 'Текущий пароль', newPass: 'Новый пароль', save: 'Сохранить', saved: 'Сохранено', admin: 'Админ-панель →',
   err: { need_tiktok: 'Укажите ссылку или ник вашего TikTok-канала.', bad_tiktok: 'Неверная ссылка или ник TikTok. Пример: https://www.tiktok.com/@ник', bad_promo: 'Такого промокода нет или он отключён.', promo_ended: 'Срок действия этого промокода истёк.', promo_used: 'Вы уже использовали этот промокод.', promo_over: 'Лимит этого промокода исчерпан.', bad_login: 'Логин: 3–24 символа, буквы, цифры, _ . -', short_password: 'Пароль — минимум 6 символов.', bad_email: 'Неверный email.', need_email: 'Укажите email — он обязателен.', bad_code: 'Неверный код. Проверьте код из письма.', code_expired: 'Срок кода истёк. Нажмите «Отправить код ещё раз».', code_wait: 'Новый код можно запросить через минуту.', mail_failed: 'Не удалось отправить письмо. Проверьте email и повторите.', email_taken: 'Аккаунт с этим email уже есть. Войдите в него.', temp_email: 'Временная почта не подходит. Укажите обычную (Gmail, Mail.ru и т. п.).', too_many_accounts: 'С этой сети сегодня создано слишком много аккаунтов. Попробуйте завтра или напишите @shabytkzdon.', login_taken: 'Этот логин уже занят.', bad_credentials: 'Неверный логин или пароль.', blocked: 'Аккаунт заблокирован. Напишите @shabytkzdon.', too_many: 'Слишком много попыток. Подождите и повторите.', mismatch: 'Пароли не совпадают.', net: 'Не удалось связаться с сервером. Проверьте интернет.', server: 'Ошибка сервера. Повторите позже.' } } };
 const DL = 'https://github.com/timabektimabekk-beep/shabyt-site/releases/latest/download/Shabyt-Windows.zip';
-let view = location.hash === '#register' ? 'register' : 'login', D = null, pick = { tier: 'pro', months: 1 }, PROMO = null;
+// invite a friend: ?ref=<login> opens sign-up and is kept until the account is made (the friend gets 10 days of PRO)
+const REF = (() => { try { const r = (new URLSearchParams(location.search).get('ref') || '').trim().slice(0, 24); if (r) localStorage.setItem('shabyt-ref', r); return localStorage.getItem('shabyt-ref') || ''; } catch (e) { return ''; } })();
+let view = location.hash === '#register' || new URLSearchParams(location.search).get('ref') ? 'register' : 'login', D = null, pick = { tier: 'pro', months: 1 }, PROMO = null;
 
 const form = (title, sub, fields, btn, alt) => `<span class="cn3 a" aria-hidden="true">₸</span><span class="cn3 b" aria-hidden="true">₸</span><span class="cn3 c" aria-hidden="true">₸</span><span class="cn3 d" aria-hidden="true">₸</span><section class="auth card" id="ac"><span class="emb" aria-hidden="true"><i></i></span><h1>${title}</h1><p class="muted">${sub}</p>
   <form id="f" novalidate>${fields}<p class="err" id="ferr" role="alert"></p><button class="btn gold full" type="submit">${btn}</button></form>${alt}</section>`;
@@ -115,7 +117,7 @@ function render() {
   document.body.classList.toggle('auth3d', !tok());
   if (!tok()) {
     a.innerHTML = view === 'register'
-      ? form(x.regTitle, x.regSub, inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required', x.loginHint) + inp('p', x.pass, 'password', 'autocomplete="new-password" minlength="6" required') + inp('p2', x.pass2, 'password', 'autocomplete="new-password" required') + inp('e', x.email, 'email', 'autocomplete="email" maxlength="120" required', x.emailHint) + inp('tt', x.tt, 'text', 'maxlength="200" autocomplete="off" spellcheck="false" placeholder="https://www.tiktok.com/@ник" required', x.ttHint) + `<div class="cbox" id="cbox" hidden>${inp('c', x.code, 'text', 'inputmode="numeric" autocomplete="one-time-code" maxlength="6"')}<small class="muted" id="chint"></small> <button type="button" class="lnk" data-a="resend">${x.resend}</button></div>`, x.doReg, `<p class="alt"><a href="#login" data-v="login">${x.toLogin}</a></p>`)
+      ? form(x.regTitle, x.regSub + (REF ? `<br><b style="display:inline-block;margin-top:8px;padding:6px 12px;border-radius:10px;background:linear-gradient(135deg,#ff4f8b,#7a5cff);color:#fff">🎁 ${LANG === 'ru' ? 'Приглашение от друга: 10 дней PRO в подарок' : 'Досыңыздың шақыруы: 10 күн PRO сыйлыққа'}</b>` : ''), inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required', x.loginHint) + inp('p', x.pass, 'password', 'autocomplete="new-password" minlength="6" required') + inp('p2', x.pass2, 'password', 'autocomplete="new-password" required') + inp('e', x.email, 'email', 'autocomplete="email" maxlength="120" required', x.emailHint) + inp('tt', x.tt, 'text', 'maxlength="200" autocomplete="off" spellcheck="false" placeholder="https://www.tiktok.com/@ник" required', x.ttHint) + `<div class="cbox" id="cbox" hidden>${inp('c', x.code, 'text', 'inputmode="numeric" autocomplete="one-time-code" maxlength="6"')}<small class="muted" id="chint"></small> <button type="button" class="lnk" data-a="resend">${x.resend}</button></div>`, x.doReg, `<p class="alt"><a href="#login" data-v="login">${x.toLogin}</a></p>`)
       : form(x.inTitle, x.inSub, inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required') + inp('p', x.pass, 'password', 'autocomplete="current-password" required'), x.doLogin, `<p class="alt"><a href="#register" data-v="register">${x.toReg}</a></p><p class="alt muted">${x.forgot}</p>`);
     return;
   }
@@ -185,8 +187,9 @@ document.addEventListener('submit', async e => {
         if (p !== val('p2')) throw { code: 'mismatch' };
         if (!val('tt').trim()) throw { code: 'need_tiktok' };
         const cb = document.getElementById('cbox'), code = cb.hidden ? '' : val('c').trim();
-        const r = await api('POST', '/register', { login: l, password: p, email: val('e'), tiktok: val('tt'), code, lang: LANG });
+        const r = await api('POST', '/register', { login: l, password: p, email: val('e'), tiktok: val('tt'), code, lang: LANG, ref: REF });
         if (r.code_sent) { cb.hidden = false; document.getElementById('chint').textContent = x.codeSent(val('e')); e.target.querySelector('[type=submit]').textContent = x.doConfirm; document.getElementById('c').focus(); return; }
+        try { localStorage.removeItem('shabyt-ref'); } catch (e2) { }
         setTok(r.token);
       }
       else { const r = await api('POST', '/login', { login: l, password: p }); setTok(r.token); }
@@ -203,7 +206,7 @@ document.addEventListener('click', async e => {
   if (v && v.matches('a[data-v]')) { e.preventDefault(); view = v.dataset.v; history.replaceState(null, '', '#' + view); return render(); }
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a;
-  if (a === 'resend') { const er = document.getElementById('ferr'); er.textContent = ''; try { await api('POST', '/register', { login: val('l'), password: val('p'), email: val('e'), tiktok: val('tt'), lang: LANG }); toast(t().codeAgain); } catch (er2) { er.textContent = errText(er2); } }
+  if (a === 'resend') { const er = document.getElementById('ferr'); er.textContent = ''; try { await api('POST', '/register', { login: val('l'), password: val('p'), email: val('e'), tiktok: val('tt'), lang: LANG, ref: REF }); toast(t().codeAgain); } catch (er2) { er.textContent = errText(er2); } }
   if (a === 'tier') { pick.tier = b.dataset.v; render(); }
   if (a === 'months') { pick.months = +b.dataset.v; render(); }
   if (a === 'promo') { const c = val('pc').trim(); if (!c) return; try { PROMO = await api('POST', '/me/promo', { code: c }); render(); toast(t().promoOk(PROMO.pct)); } catch (er) { toast(errText(er)); } }
