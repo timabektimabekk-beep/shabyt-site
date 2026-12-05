@@ -20,7 +20,8 @@ const page = (title, text, status) => new Response(`<!doctype html><html lang="k
 
 async function handle(req) {
   const u = new URL(req.url), p = u.pathname, nav = req.mode === 'navigate', tok = await token();
-  if (!tok) return nav ? Response.redirect('/account/', 302) : J({ error: 'auth' }, 401);
+  // no saved session (the phone may have cleared it): back to /cab/, which saves it again from the browser and reopens the cabinet
+  if (!tok) return nav ? Response.redirect('/cab/?again=1', 302) : J({ error: 'auth' }, 401);
   const auth = { Authorization: 'Bearer ' + tok };
   try {
     if (p === '/cab/app' || p.startsWith('/cab/app/')) { // the panel itself

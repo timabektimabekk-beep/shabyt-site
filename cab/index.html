@@ -13,7 +13,7 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;text
 background:radial-gradient(700px 420px at 80% -10%,rgba(170,185,200,.14),transparent 62%),radial-gradient(600px 380px at 0% 110%,rgba(233,185,78,.08),transparent 65%),#07080a}
 .c{max-width:460px}
 .lg{position:relative;width:76px;height:76px;margin:0 auto 22px}
-.lg img{width:100%;height:100%;display:block}
+.lg svg{width:100%;height:100%;display:block}
 .lg::after{content:'';position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat;background-size:260% 100%;animation:sh 1.6s ease-in-out infinite}
 @keyframes sh{0%{background-position:170% 0}100%{background-position:-70% 0}}
 .ring{position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,255,255,.08);border-top-color:#cfd5db;animation:r .9s linear infinite}
@@ -27,7 +27,7 @@ a:focus-visible{outline:3px solid #e9b94e;outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="c" id="c" aria-live="polite"><div class="lg" aria-hidden="true"><span class="ring"></span><img src="/favicon.svg" alt=""></div><h1 id="h">Открываем кабинет…</h1><p id="p">Пара секунд</p></div>
+<div class="c" id="c" aria-live="polite"><div class="lg" aria-hidden="true"><span class="ring"></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340" width="340" height="340"><defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#dfe4e8"/><stop offset=".52" stop-color="#9ea7b0"/><stop offset=".7" stop-color="#c9cfd5"/><stop offset="1" stop-color="#f3f5f7"/></linearGradient><linearGradient id="bv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#7d868f"/><stop offset="1" stop-color="#e9edf1"/></linearGradient><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1e23"/><stop offset="1" stop-color="#050607"/></linearGradient></defs><polygon points="170.0,0.0 340.0,85.0 340.0,255.0 170.0,340.0 0.0,255.0 0.0,85.0" fill="url(#bv)"/><polygon points="170.0,10.2 329.8,90.1 329.8,249.9 170.0,329.8 10.2,249.9 10.2,90.1" fill="url(#st)"/><polygon points="170.0,20.4 319.6,95.2 319.6,244.8 170.0,319.6 20.4,244.8 20.4,95.2" fill="none" stroke="#0b0d10" stroke-opacity=".22" stroke-width="3"/><polygon points="95,255 95,119 129,99 129,221 153,221 153,107 170,87 187,107 187,221 211,221 211,99 245,119 245,255" fill="#ffffff" fill-opacity=".7"/><polygon points="95,252 95,116 129,96 129,218 153,218 153,104 170,84 187,104 187,218 211,218 211,96 245,116 245,252" fill="url(#sg)"/></svg></div><h1 id="h">Открываем кабинет…</h1><p id="p">Пара секунд</p></div>
 <script>
 (async () => {
   const API = 'https://shabyt-api.timabektimabekk.workers.dev';
@@ -39,21 +39,16 @@ a:focus-visible{outline:3px solid #e9b94e;outline-offset:3px}
   const back = `<a href="/cab/">${T.again}</a><a class="g" href="/account/">${T.acc}</a>`;
   let tok = ''; try { tok = localStorage.getItem('shabyt-token') || ''; } catch (e) { }
   if (!tok) return location.replace('/account/');
+  // sent back here by the cabinet because it lost the session: try again, but never go round in circles
+  if (new URLSearchParams(location.search).has('again')) {
+    let n = []; try { n = JSON.parse(sessionStorage.getItem('shb-again') || '[]').filter(x => Date.now() - x < 30000); } catch (e) { }
+    n.push(Date.now()); try { sessionStorage.setItem('shb-again', JSON.stringify(n)); } catch (e) { }
+    if (n.length > 2) return show(T.nc, T.ncp, back);
+  }
   if (!('serviceWorker' in navigator) || !window.caches) return show(T.nb, T.nbp, `<a class="g" href="/account/">${T.acc}</a>`);
   const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
   try {
-    // the account check and the service worker start together instead of one after the other
-    const meP = fetch(API + '/me', { headers: { Authorization: 'Bearer ' + tok } });
-    const swP = (async () => {
-      const c = await caches.open('shb-relay');
-      await c.put('/cab/__token', new Response(tok));
-      const reg = await navigator.serviceWorker.register('/cab/sw.js', { scope: '/cab/', updateViaCache: 'none' });
-      await wait(reg.update().catch(() => { }), 2500); // look for a newer cabinet, but never wait long
-      const nw = reg.installing || reg.waiting; // a newer service worker: let it take over before the cabinet opens
-      if (nw) await new Promise(res => { const t = setTimeout(res, 6000); nw.addEventListener('statechange', () => { if (nw.state === 'activated') { clearTimeout(t); res(); } }); });
-      await navigator.serviceWorker.ready;
-    })();
-    const r = await meP;
+    const r = await fetch(API + '/me', { headers: { Authorization: 'Bearer ' + tok } });
     if (r.status === 401 || r.status === 403) { try { localStorage.removeItem('shabyt-token'); } catch (e) { } return location.replace('/account/'); }
     const me = await r.json();
     // inside the Shabyt Android app: give the app its own key, so it can send Kaspi notifications to this account
@@ -63,7 +58,16 @@ a:focus-visible{outline:3px solid #e9b94e;outline-offset:3px}
         if (k.token) ShabytAndroid.setToken(k.token, k.login);
       }
     } catch (e) { }
-    await swP;
+    // the cabinet's service worker reads the session from here: write it and check it is there before opening the cabinet
+    const c = await caches.open('shb-relay');
+    await c.put('/cab/__token', new Response(tok));
+    const saved = await c.match('/cab/__token');
+    if (!saved || (await saved.text()) !== tok) throw new Error('cache');
+    const reg = await navigator.serviceWorker.register('/cab/sw.js', { scope: '/cab/', updateViaCache: 'none' });
+    try { await wait(reg.update(), 5000); } catch (e) { } // look for a newer cabinet, but do not hang on a slow network
+    const nw = reg.installing || reg.waiting; // a newer service worker: let it take over before the cabinet opens
+    if (nw) await new Promise(res => { const t = setTimeout(res, 6000); nw.addEventListener('statechange', () => { if (nw.state === 'activated') { clearTimeout(t); res(); } }); });
+    await navigator.serviceWorker.ready;
     location.replace('/cab/app/' + location.hash);
   } catch (e) { show(T.nc, T.ncp, back); }
 })();
