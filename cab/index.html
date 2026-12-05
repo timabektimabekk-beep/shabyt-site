@@ -1,32 +1,59 @@
 <!doctype html>
-<html lang="kk">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кабинет · Шабыт</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#061820">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#061820;color:#e8f6fa;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px;text-align:center}
-.c{max-width:480px}h1{font-size:24px;margin:14px 0 6px}p{color:#9fbcc6;margin:0 0 16px}
-.sp{width:44px;height:44px;margin:0 auto;border:4px solid #1d4352;border-top-color:#fec50c;border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.sp{animation:none}}
-a{display:inline-block;margin:6px;padding:12px 18px;border-radius:12px;background:#fec50c;color:#3a2a00;font-weight:700;text-decoration:none}a.g{background:transparent;color:#e8f6fa;border:2px solid #1d4352}
-a:focus-visible{outline:3px solid #22c3dd;outline-offset:2px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center;color:#e9edf1;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 420px at 80% -10%,rgba(170,185,200,.14),transparent 62%),radial-gradient(600px 380px at 0% 110%,rgba(233,185,78,.08),transparent 65%),#07080a}
+.c{max-width:460px}
+.lg{position:relative;width:76px;height:76px;margin:0 auto 22px}
+.lg img{width:100%;height:100%;display:block}
+.lg::after{content:'';position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat;background-size:260% 100%;animation:sh 1.6s ease-in-out infinite}
+@keyframes sh{0%{background-position:170% 0}100%{background-position:-70% 0}}
+.ring{position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,255,255,.08);border-top-color:#cfd5db;animation:r .9s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+h1{margin:0 0 6px;font:900 22px/1.25 "Fira Sans",Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(180deg,#fff 0%,#dfe4e8 40%,#9ea7b0 60%,#e9edf1 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:#9aa4ae;margin:0 0 18px}
+a{display:inline-block;margin:6px;padding:13px 20px;font:800 14px/1 "Fira Sans",Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#0b0d10;background:linear-gradient(180deg,#fff,#c9cfd5);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+a.g{background:none;color:#e9edf1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+a:focus-visible{outline:3px solid #e9b94e;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.ring,.lg::after{animation:none}}
 </style>
 </head>
 <body>
-<div class="c" id="c" aria-live="polite"><div class="sp" aria-hidden="true"></div><h1 id="h">Кабинет ашылып жатыр…</h1><p id="p">Открываем кабинет…</p></div>
+<div class="c" id="c" aria-live="polite"><div class="lg" aria-hidden="true"><span class="ring"></span><img src="/favicon.svg" alt=""></div><h1 id="h">Открываем кабинет…</h1><p id="p">Пара секунд</p></div>
 <script>
 (async () => {
   const API = 'https://shabyt-api.timabektimabekk.workers.dev';
+  let kk = false; try { kk = localStorage.getItem('shabyt-lang') === 'kk'; } catch (e) { }
+  const T = kk ? { h: 'Кабинет ашылып жатыр…', p: 'Бір-екі секунд', nb: 'Бұл браузер қолдамайды', nbp: 'Chrome, Edge, Safari немесе Yandex браузерінің жаңа нұсқасын қолданыңыз.', nc: 'Қосылу мүмкін болмады', ncp: 'Интернетті тексеріп, қайталаңыз.', again: 'Қайталау', acc: 'Кіру' }
+                 : { h: 'Открываем кабинет…', p: 'Пара секунд', nb: 'Браузер не поддерживается', nbp: 'Используйте свежий Chrome, Edge, Safari или Яндекс Браузер.', nc: 'Не удалось подключиться', ncp: 'Проверьте интернет и повторите.', again: 'Повторить', acc: 'Войти' };
+  if (kk) { document.documentElement.lang = 'kk'; document.getElementById('h').textContent = T.h; document.getElementById('p').textContent = T.p; }
   const show = (h, p, links) => { document.getElementById('c').innerHTML = `<h1>${h}</h1><p>${p}</p>${links}`; };
-  const back = '<a href="/cab/">Қайталау · Повторить</a><a class="g" href="/account/">Кабинет</a>';
+  const back = `<a href="/cab/">${T.again}</a><a class="g" href="/account/">${T.acc}</a>`;
   let tok = ''; try { tok = localStorage.getItem('shabyt-token') || ''; } catch (e) { }
   if (!tok) return location.replace('/account/');
-  if (!('serviceWorker' in navigator) || !window.caches) return show('Бұл браузер қолдамайды · Браузер не поддерживается', 'Chrome, Edge, Safari немесе Yandex браузерінің жаңа нұсқасын қолданыңыз. · Используйте свежий Chrome, Edge, Safari или Яндекс Браузер.', '<a class="g" href="/account/">Кабинет</a>');
+  if (!('serviceWorker' in navigator) || !window.caches) return show(T.nb, T.nbp, `<a class="g" href="/account/">${T.acc}</a>`);
+  const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
   try {
-    const r = await fetch(API + '/me', { headers: { Authorization: 'Bearer ' + tok } });
+    // the account check and the service worker start together instead of one after the other
+    const meP = fetch(API + '/me', { headers: { Authorization: 'Bearer ' + tok } });
+    const swP = (async () => {
+      const c = await caches.open('shb-relay');
+      await c.put('/cab/__token', new Response(tok));
+      const reg = await navigator.serviceWorker.register('/cab/sw.js', { scope: '/cab/', updateViaCache: 'none' });
+      await wait(reg.update().catch(() => { }), 2500); // look for a newer cabinet, but never wait long
+      const nw = reg.installing || reg.waiting; // a newer service worker: let it take over before the cabinet opens
+      if (nw) await new Promise(res => { const t = setTimeout(res, 6000); nw.addEventListener('statechange', () => { if (nw.state === 'activated') { clearTimeout(t); res(); } }); });
+      await navigator.serviceWorker.ready;
+    })();
+    const r = await meP;
     if (r.status === 401 || r.status === 403) { try { localStorage.removeItem('shabyt-token'); } catch (e) { } return location.replace('/account/'); }
     const me = await r.json();
     // inside the Shabyt Android app: give the app its own key, so it can send Kaspi notifications to this account
@@ -36,15 +63,9 @@ a:focus-visible{outline:3px solid #22c3dd;outline-offset:2px}
         if (k.token) ShabytAndroid.setToken(k.token, k.login);
       }
     } catch (e) { }
-    const c = await caches.open('shb-relay');
-    await c.put('/cab/__token', new Response(tok));
-    const reg = await navigator.serviceWorker.register('/cab/sw.js', { scope: '/cab/', updateViaCache: 'none' });
-    try { await reg.update(); } catch (e) { }
-    const nw = reg.installing || reg.waiting; // a newer service worker: let it take over before the cabinet opens
-    if (nw) await new Promise(res => { const t = setTimeout(res, 6000); nw.addEventListener('statechange', () => { if (nw.state === 'activated') { clearTimeout(t); res(); } }); });
-    await navigator.serviceWorker.ready;
+    await swP;
     location.replace('/cab/app/' + location.hash);
-  } catch (e) { show('Қосылу мүмкін болмады · Не удалось подключиться', 'Интернетті тексеріп, қайталаңыз. · Проверьте интернет и повторите.', back); }
+  } catch (e) { show(T.nc, T.ncp, back); }
 })();
 </script>
 </body>
