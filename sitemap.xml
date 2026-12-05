@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shabytkzdon.com/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://shabytkzdon.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://shabytkzdon.com/kaspi-donat/</loc><priority>0.8</priority></url>
+  <url><loc>https://shabytkzdon.com/halyk-donat/</loc><priority>0.8</priority></url>
+  <url><loc>https://shabytkzdon.com/freedom-donat/</loc><priority>0.8</priority></url>
+  <url><loc>https://shabytkzdon.com/tiktok-donat/</loc><priority>0.8</priority></url>
+  <url><loc>https://shabytkzdon.com/kak-podklyuchit-donat/</loc><priority>0.8</priority></url>
+  <url><loc>https://shabytkzdon.com/streamers/</loc><priority>0.8</priority></url>
 </urlset>
