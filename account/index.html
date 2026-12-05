@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#061820">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@600;700;800;900&family=Fira+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/acc.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('shb-theme')||'night'}catch(e){document.documentElement.dataset.theme='night'}</script>
 <style>
@@ -59,6 +59,35 @@ html[data-theme=day] .auth3d .auth .alt a,html[data-theme=day] .auth3d .auth .ln
 html[data-theme=day] .auth3d .err{color:#c8261b}
 html[data-theme=day] .auth3d .cbox{background:rgba(254,197,12,.12);border-color:rgba(184,135,0,.4)}
 @media(prefers-reduced-motion:reduce){.emb,.cn3,.auth3d .auth{animation:none!important}}
+/* ===== «Арсенал»: sign-in / sign-up in the site's look ===== */
+:root{--st:linear-gradient(180deg,#ffffff 0%,#dfe4e8 30%,#9ea7b0 52%,#c9cfd5 70%,#f3f5f7 100%);--br:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px);--au:linear-gradient(180deg,#fff6d6 0%,#f1cf7a 34%,#b8862b 55%,#e6c066 75%,#fff1c4 100%);--hd:"Fira Sans",Inter,system-ui,sans-serif;--mo:"Fira Mono","DejaVu Sans Mono",ui-monospace,monospace}
+html,html[data-theme=day]{color-scheme:dark}
+#thm,.thmb{display:none!important}
+body.auth3d,html[data-theme=day] body.auth3d{font-family:Inter,system-ui,sans-serif;color:#eceff2;background:radial-gradient(60% 55% at 85% 0,rgba(220,228,236,.08),transparent 60%),linear-gradient(180deg,#08090b,#060708) fixed}
+body.auth3d::before,html[data-theme=day] body.auth3d::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 70px)}
+body.auth3d .top,html[data-theme=day] body.auth3d .top{background:rgba(8,9,11,.82);border-color:rgba(255,255,255,.1);color:#eceff2}
+body.auth3d .top a,body.auth3d .top .link,html[data-theme=day] body.auth3d .top a,html[data-theme=day] body.auth3d .lang button{color:#eceff2}
+.logo{font:900 18px var(--hd)!important;letter-spacing:.16em;text-transform:uppercase}
+.logo i{border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.3' stop-color='%23dfe4e8'/%3E%3Cstop offset='.52' stop-color='%239ea7b0'/%3E%3Cstop offset='.7' stop-color='%23c9cfd5'/%3E%3Cstop offset='1' stop-color='%23f3f5f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='50%2C2 93%2C26 93%2C74 50%2C98 7%2C74 7%2C26' fill='url%28%23g%29'/%3E%3Cpath d='M33 28h34v11H45v6h22v27H33V61h22v-6H33z' fill='%230b0d10'/%3E%3C/svg%3E") center/contain no-repeat!important}
+body.auth3d .lang,html[data-theme=day] body.auth3d .lang{border:1px solid rgba(255,255,255,.18);border-radius:3px}
+body.auth3d .lang button{font:600 12px var(--mo);letter-spacing:.1em;color:#9aa2ab}
+body.auth3d .lang button[aria-pressed=true],html[data-theme=day] body.auth3d .lang button[aria-pressed=true]{background:var(--br),var(--st);color:#0b0d10}
+.auth3d .auth,html[data-theme=day] .auth3d .auth{border-radius:4px;border:1px solid transparent;color:#eceff2;
+  background:linear-gradient(#dfe4e9,#dfe4e9) left top/18px 1px no-repeat padding-box,linear-gradient(#dfe4e9,#dfe4e9) left top/1px 18px no-repeat padding-box,linear-gradient(#dfe4e9,#dfe4e9) right bottom/18px 1px no-repeat padding-box,linear-gradient(#dfe4e9,#dfe4e9) right bottom/1px 18px no-repeat padding-box,linear-gradient(170deg,rgba(24,27,31,.96),rgba(11,12,15,.97)) padding-box,linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 40%,rgba(255,255,255,.18)) border-box;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.auth3d .auth::after{border-radius:4px;background:linear-gradient(115deg,rgba(255,255,255,.05),transparent 35%)}
+.auth3d .auth h1,html[data-theme=day] .auth3d .auth h1{font:900 clamp(26px,5vw,36px)/1.05 var(--hd);text-transform:uppercase;letter-spacing:0;text-shadow:none;background:var(--st);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth3d .auth>.muted,.auth3d .auth small.muted{color:#9aa2ab}
+.auth3d .auth label{color:#c3c9cf;font-family:var(--hd);letter-spacing:.04em}
+.auth3d .auth input,html[data-theme=day] .auth3d .auth input{background:#0b0c0e;border:1px solid #2a2f36;border-radius:3px;color:#fff;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.auth3d .auth input:focus{border-color:#cfd5db;box-shadow:0 0 0 3px rgba(220,228,236,.12),inset 0 2px 6px rgba(0,0,0,.5)}
+.auth3d .auth #c{font:600 28px/1 var(--mo)}
+.auth3d .btn.gold,.auth3d .btn{border:0;border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);background:var(--br),var(--st);color:#0b0d10;font:800 15px var(--hd);letter-spacing:.1em;text-transform:uppercase;box-shadow:none}
+.auth3d .btn.gold:active{box-shadow:none;transform:translateY(2px)}
+.auth3d .auth .alt a,.auth3d .auth .lnk{color:#f1cf7a}
+.auth3d .cbox{border-radius:3px;background:rgba(233,196,106,.07);border-color:rgba(233,196,106,.3)}
+.emb{border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--br),var(--st)!important;box-shadow:none!important}
+.emb{background:transparent!important;clip-path:none}.emb i{width:100%!important;height:100%!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.3' stop-color='%23dfe4e8'/%3E%3Cstop offset='.52' stop-color='%239ea7b0'/%3E%3Cstop offset='.7' stop-color='%23c9cfd5'/%3E%3Cstop offset='1' stop-color='%23f3f5f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='50%2C2 93%2C26 93%2C74 50%2C98 7%2C74 7%2C26' fill='url%28%23g%29'/%3E%3Cpath d='M33 28h34v11H45v6h22v27H33V61h22v-6H33z' fill='%230b0d10'/%3E%3C/svg%3E") center/contain no-repeat!important}
+.cn3{border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--br),var(--st)!important;color:#0b0d10!important;box-shadow:none!important;font-family:var(--hd)!important;opacity:.55}
 </style>
 </head>
 <body>
