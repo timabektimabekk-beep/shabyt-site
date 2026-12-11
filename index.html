@@ -391,7 +391,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <nav class="nav">
   <div class="wrap">
     <a class="logo" href="#top"><i></i><span>Шабыт</span></a>
-    <div class="links"><a href="#video" data-t="navV">Видео</a><a href="#features" data-t="navF">Возможности</a><a href="#how" data-t="navH">Как подключить</a><a href="#designs" data-t="navD">Дизайны</a><a href="#pricing" data-t="navP">Цена</a><a href="#faq" data-t="navQ">Вопросы</a></div>
+    <div class="links"><a href="#features" data-t="navF">Возможности</a><a href="#how" data-t="navH">Как подключить</a><a href="#designs" data-t="navD">Дизайны</a><a href="#pricing" data-t="navP">Цена</a><a href="#faq" data-t="navQ">Вопросы</a></div>
     <span class="sp"></span>
     <div class="lang" role="group" aria-label="Язык / Тіл"><button type="button" data-lang="ru" aria-pressed="true">РУС</button><button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button></div>
     <a class="btn sm" id="loginB" href="/account/" data-t="navLogin">Войти</a>
@@ -419,7 +419,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <p class="lead" data-t="lead">Зритель переводит на ваш Kaspi — через секунду в эфире алерт с его именем, суммой и сообщением. Уведомление ловит телефон, остальное работает в облаке: на компьютер ничего ставить не нужно, комиссии нет.</p>
       <div class="cta2">
         <a class="btn dlbtn" href="/account/"><span data-t="dl">Начать бесплатно</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        <a class="btn dk" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span data-t="watch">Видео-инструкция</span></a>
+       
       </div>
       <small class="dlNote" data-t="dlNote">Бесплатно · Android и iPhone · OBS и TikTok LIVE Studio</small>
       <div class="banks">
@@ -462,26 +462,17 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <div class="wrap"><div class="stats rv" id="featStats"></div></div>
 
-<section class="band" id="video">
-  <div class="wrap">
-    <div class="sh rv"><span class="no">01</span><span class="mono" data-t="navV">Видео</span><h2 data-t="vdH">Видео-инструкция: подключение за 2 минуты</h2><p data-t="vdP">Покажем по шагам, как подключить телефон с Kaspi к Шабыту.</p></div>
-    <div class="vids">
-      <article class="vcard cut rv"><div class="vhead"><span class="vos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><div><span class="vlab">Android</span><h3 data-t="vdA">Видео тутор Android</h3><p data-t="vdAs">Установка приложения · разрешение · тест</p></div></div><div class="vbox"><video controls playsinline preload="none" data-lazy src="/video/Shabyt-android-tutorial.mp4#t=2.2" aria-label="Видео тутор Android"></video></div></article>
-      <article class="vcard cut rv"><div class="vhead"><span class="vos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><div><span class="vlab">iPhone · iOS 27+</span><h3 data-t="vdI">Видео тутор iPhone</h3><p data-t="vdIs">QR-код · «Команды» · автоматизация</p></div></div><div class="vbox"><video controls playsinline preload="none" data-lazy src="/video/Shabyt-iphone-tutorial.mp4#t=2.2" aria-label="Видео тутор iPhone"></video></div></article>
-    </div>
-  </div>
-</section>
 
 <section class="band pl" id="features">
   <div class="wrap">
-    <div class="sh rv"><span class="no">02</span><span class="mono" data-t="navF">Возможности</span><h2 data-t="fH">Всё для стрима — в одном кабинете</h2><p data-t="fP">Работает в облаке: регистрация за минуту, виджеты добавляются по ссылке. Деньги идут прямо на ваш Kaspi, Шабыт их не касается.</p></div>
+    <div class="sh rv"><span class="no">01</span><span class="mono" data-t="navF">Возможности</span><h2 data-t="fH">Всё для стрима — в одном кабинете</h2><p data-t="fP">Работает в облаке: регистрация за минуту, виджеты добавляются по ссылке. Деньги идут прямо на ваш Kaspi, Шабыт их не касается.</p></div>
     <div class="fgrid" id="featGrid"></div>
   </div>
 </section>
 
 <section class="band pl2" id="how">
   <div class="wrap">
-    <div class="sh rv"><span class="no">03</span><span class="mono" data-t="navH">Как подключить</span><h2 data-t="hH">Запуск за три шага</h2></div>
+    <div class="sh rv"><span class="no">02</span><span class="mono" data-t="navH">Как подключить</span><h2 data-t="hH">Запуск за три шага</h2></div>
     <div class="steps">
       <div class="step rv"><i class="sn" aria-hidden="true">1</i><span class="rd"><span data-t="rnd">Раунд</span> 1</span><h3 data-t="s1h">Зарегистрируйтесь</h3><p data-t="s1p">Придумайте логин и пароль — кабинет откроется сразу. Ни карта, ни документы не нужны.</p></div>
       <div class="step rv"><i class="sn" aria-hidden="true">2</i><span class="rd"><span data-t="rnd">Раунд</span> 2</span><h3 data-t="s2h">Подключите телефон с Kaspi, Halyk или Freedom</h3><p data-t="s2p">Android: установите приложение Шабыт и разрешите чтение уведомлений. iPhone (iOS 27): отсканируйте QR из кабинета — команда настроится сама. Ни Bluetooth, ни программ на компьютере.</p></div>
@@ -492,7 +483,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <section class="band pl" id="designs">
   <div class="wrap">
-    <div class="sh rv"><span class="no">04</span><span class="mono" data-t="navD">Дизайны</span><h2 data-t="dH">20 дизайнов · все в 3D</h2><p data-t="dP">Каждый дизайн полный: алерт, цель, топ, последние донаты, номер Kaspi и бегущая строка в одном стиле. 2 дизайна бесплатно, остальные в PRO. Дизайн меняется в кабинете одной кнопкой.</p></div>
+    <div class="sh rv"><span class="no">03</span><span class="mono" data-t="navD">Дизайны</span><h2 data-t="dH">20 дизайнов · все в 3D</h2><p data-t="dP">Каждый дизайн полный: алерт, цель, топ, последние донаты, номер Kaspi и бегущая строка в одном стиле. 2 дизайна бесплатно, остальные в PRO. Дизайн меняется в кабинете одной кнопкой.</p></div>
     <div id="designList"></div>
     <div class="dcta"><a class="btn dk" href="/account/" data-t="dCta">Посмотреть все в кабинете бесплатно</a><span data-t="dCtaN">Зарегистрируйтесь и смотрите любой дизайн до подключения к стриму.</span></div>
   </div>
@@ -500,7 +491,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <section class="band pl2" id="pricing">
   <div class="wrap">
-    <div class="sh rv"><span class="no">05</span><span class="mono" data-t="navP">Цена</span><h2 data-t="pH">Цена</h2></div>
+    <div class="sh rv"><span class="no">04</span><span class="mono" data-t="navP">Цена</span><h2 data-t="pH">Цена</h2></div>
     <div class="prices">
       <div class="price cut rv"><span class="lbl" data-t="pk1">Базовый набор</span><h3 data-t="free">Бесплатно</h3><div class="num">0 ₸</div><ul data-t="freeL"><li>Автоматический приём донатов Kaspi</li><li>Алерт, звук, озвучка сообщений</li><li>Цель, топ дня и месяца, последние донаты, бегущая строка</li><li>2 дизайна: Студия эфира, Металл · 12 звуков, 8 анимаций</li></ul><a class="btn dk dlbtn" href="/account/" data-t="dlShort">Начать</a></div>
       <div class="price best cut rv"><span class="rib" data-t="rib">Советуем</span><span class="lbl" data-t="pk2">Полный арсенал</span><h3>PRO</h3><div class="num">3 990 ₸ <small data-t="mo2">/ мес</small></div><ul data-t="proL"><li>Всё из бесплатного</li><li>Все 3D-дизайны: +18 дизайнов, новая «Чёрная сакура», игровые стили</li><li>Подарки TikTok в алерте</li><li>Заказ музыки по ссылке YouTube</li><li>Свои GIF и звуки, до 300 файлов</li><li>+45 звуков и 45 анимаций: Кюй, Варган, Сыбызгы, Шанырак, Беркут</li><li>Без значка «Шабыт» на виджетах</li></ul><a class="btn gd" href="/account/" data-t="buy2">Купить</a></div>
@@ -511,7 +502,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <section class="band pl" id="faq">
   <div class="wrap faq">
-    <div class="sh rv"><span class="no">06</span><span class="mono" data-t="navQ">Вопросы</span><h2 data-t="qH">Частые вопросы</h2></div>
+    <div class="sh rv"><span class="no">05</span><span class="mono" data-t="navQ">Вопросы</span><h2 data-t="qH">Частые вопросы</h2></div>
     <details class="cut" open><summary data-t="q1">Нужен Bluetooth или программа на компьютере?</summary><p data-t="a1">Нет. Уведомление Kaspi ловит телефон (приложение для Android или команда на iPhone) и отправляет его в облако. На компьютере нужен только OBS или TikTok LIVE Studio с нашей ссылкой.</p></details>
     <details class="cut"><summary data-t="q6">Как открыть кабинет?</summary><p data-t="a6">Нажмите «Войти» вверху сайта и введите логин и пароль. Кабинет открывается с любого компьютера и телефона.</p></details>
     <details class="cut"><summary data-t="q7">Работает с Halyk или Freedom?</summary><p data-t="a7">Да. Шабыт ловит уведомления Kaspi, Halyk (Homebank) и Freedom — и приложение Android, и программа Windows. Донатом считаются только входящие переводы, исходящие платежи и покупки не учитываются.</p></details>
