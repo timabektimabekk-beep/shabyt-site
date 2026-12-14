@@ -246,12 +246,18 @@ ru: { site: 'Сайт', logout: 'Выйти', inTitle: 'Вход в кабине
 const DL = 'https://github.com/timabektimabekk-beep/shabyt-site/releases/latest/download/Shabyt-Windows.zip';
 // invite a friend: ?ref=<login> opens sign-up and is kept until the account is made (with the first plan purchase the friend gets +10 days of PRO)
 const REF = (() => { try { const r = (new URLSearchParams(location.search).get('ref') || '').trim().slice(0, 24); if (r) localStorage.setItem('shabyt-ref', r); return localStorage.getItem('shabyt-ref') || ''; } catch (e) { return ''; } })();
-let view = location.hash === '#register' || new URLSearchParams(location.search).get('ref') ? 'register' : 'login', D = null, pick = { tier: 'pro', months: 1 }, PROMO = null;
+let view = location.hash === '#forgot' ? 'forgot' : location.hash === '#register' || new URLSearchParams(location.search).get('ref') ? 'register' : 'login', D = null, pick = { tier: 'pro', months: 1 }, PROMO = null;
 
 const form = (title, sub, fields, btn, alt) => `<span class="cn3 a" aria-hidden="true">₸</span><span class="cn3 b" aria-hidden="true">₸</span><span class="cn3 c" aria-hidden="true">₸</span><span class="cn3 d" aria-hidden="true">₸</span><section class="auth card" id="ac"><span class="emb" aria-hidden="true"><i></i></span><h1>${title}</h1><p class="muted">${sub}</p>
   <form id="f" novalidate>${fields}<p class="err" id="ferr" role="alert"></p><button class="btn gold full" type="submit">${btn}</button></form>${alt}</section>`;
 const inp = (id, label, type = 'text', extra = '', hint = '') => `<label for="${id}">${label}</label><input id="${id}" type="${type}" ${extra}>${hint ? `<small class="muted">${hint}</small>` : ''}`;
 
+const FG = {
+  kk: { link: 'Құпиясөзді ұмыттыңыз ба?', title: 'Құпиясөзді қалпына келтіру', sub: 'Логиніңізді не email-іңізді жазыңыз — поштаға код жібереміз.', id: 'Логин не email', send: 'Код алу', newp: 'Жаңа құпиясөз', save: 'Құпиясөзді өзгертіп, кіру', sent: m => `Кодты ${m} поштасына жібердік. «Спам» папкасын да қараңыз.`, back: 'Есіңізге түсті ме? Кіру', tg: 'Аккаунтта пошта жоқ па? Telegram-ға жазыңыз: @shabytkzdon', ok: 'Құпиясөз өзгерді', no_account: 'Мұндай логин не email-мен аккаунт табылмады.', no_email: 'Бұл аккаунтқа пошта байланбаған. Telegram-ға жазыңыз: @shabytkzdon', need_login: 'Логин не email жазыңыз.' },
+  ru: { link: 'Забыли пароль?', title: 'Восстановление пароля', sub: 'Введите логин или email — пришлём код на почту.', id: 'Логин или email', send: 'Получить код', newp: 'Новый пароль', save: 'Сменить пароль и войти', sent: m => `Код отправлен на ${m}. Проверьте и папку «Спам».`, back: 'Вспомнили? Войти', tg: 'Нет почты в аккаунте? Напишите в Telegram: @shabytkzdon', ok: 'Пароль изменён', no_account: 'Аккаунт с таким логином или email не найден.', no_email: 'К этому аккаунту не привязана почта. Напишите в Telegram: @shabytkzdon', need_login: 'Введите логин или email.' }
+};
+const fgErr = e => { const f = FG[LANG] || FG.kk; return (e && f[e.code]) || errText(e); };
+let FGTO = '';
 const TX = {
   kk: { payT: 'Тариф · Төлем', cur: 'Қазіргі тариф', left: n => `${n} күн қалды`, perM: 'айына', checkH: 'Растауды күтудеміз', ask: 'Сұрақ болса — Telegram:',
     kSteps: ['«Kaspi арқылы төлеу» батырмасын басыңыз — біз сізге нақты соманы бекітеміз.', 'Kaspi сілтемесі арқылы дәл сол соманы төлеңіз.', 'PRO бір минут ішінде өзі қосылады — ешкімге жазудың керегі жоқ.'],
@@ -268,7 +274,8 @@ function render() {
   if (!tok()) {
     a.innerHTML = view === 'register'
       ? form(x.regTitle, x.regSub + (REF ? `<br><b style="display:inline-block;margin-top:8px;padding:6px 12px;border-radius:10px;background:linear-gradient(135deg,#ff4f8b,#7a5cff);color:#fff">🎁 ${LANG === 'ru' ? 'Приглашение от друга: при покупке тарифа +10 дней PRO в подарок' : 'Досыңыздың шақыруы: тариф сатып алғанда +10 күн PRO сыйлыққа'}</b>` : ''), inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required', x.loginHint) + inp('p', x.pass, 'password', 'autocomplete="new-password" minlength="6" required') + inp('p2', x.pass2, 'password', 'autocomplete="new-password" required') + inp('e', x.email, 'email', 'autocomplete="email" maxlength="120" required', x.emailHint) + inp('tt', x.tt, 'text', 'maxlength="200" autocomplete="off" spellcheck="false" placeholder="https://www.tiktok.com/@ник" required', x.ttHint) + `<div class="cbox" id="cbox" hidden>${inp('c', x.code, 'text', 'inputmode="numeric" autocomplete="one-time-code" maxlength="6"')}<small class="muted" id="chint"></small> <button type="button" class="lnk" data-a="resend">${x.resend}</button></div>`, x.doReg, `<p class="alt"><a href="#login" data-v="login">${x.toLogin}</a></p>`)
-      : form(x.inTitle, x.inSub, inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required') + inp('p', x.pass, 'password', 'autocomplete="current-password" required'), x.doLogin, `<p class="alt"><a href="#register" data-v="register">${x.toReg}</a></p><p class="alt muted">${x.forgot}</p>`);
+      : form(x.inTitle, x.inSub, inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required') + inp('p', x.pass, 'password', 'autocomplete="current-password" required'), x.doLogin, `<p class="alt"><a href="#register" data-v="register">${x.toReg}</a></p><p class="alt"><a href="#forgot" data-v="forgot">${(FG[LANG] || FG.kk).link}</a></p>`);
+    if (view === 'forgot') { const f = FG[LANG] || FG.kk; a.innerHTML = form(f.title, f.sub, inp('l', f.id, 'text', 'autocomplete="username" maxlength="120" required') + `<div class="cbox" id="cbox" hidden>${inp('c', x.code, 'text', 'inputmode="numeric" autocomplete="one-time-code" maxlength="6"')}<small class="muted" id="chint"></small> <button type="button" class="lnk" data-a="fgresend">${x.resend}</button>${inp('np2', f.newp, 'password', 'autocomplete="new-password" minlength="6"')}</div>`, f.send, `<p class="alt"><a href="#login" data-v="login">${f.back}</a></p><p class="alt muted">${f.tg}</p>`); }
     return;
   }
   if (!D) { a.innerHTML = '<p class="muted" style="padding:60px 0">…</p>'; return; }
@@ -328,7 +335,14 @@ document.addEventListener('submit', async e => {
   if (e.target.id === 'f') {
     const l = val('l'), p = val('p'), er = document.getElementById('ferr'); er.textContent = '';
     try {
-      if (view === 'register') {
+      if (view === 'forgot') {
+        const f = FG[LANG] || FG.kk, cb = document.getElementById('cbox');
+        try {
+          if (cb.hidden) { const r = await api('POST', '/forgot', { login: l, lang: LANG }); FGTO = r.to || ''; cb.hidden = false; document.getElementById('chint').textContent = f.sent(FGTO); e.target.querySelector('[type=submit]').textContent = f.save; document.getElementById('l').readOnly = true; document.getElementById('c').focus(); return; }
+          const r = await api('POST', '/forgot', { login: l, code: val('c').trim(), password: val('np2'), lang: LANG }); setTok(r.token); toast(f.ok);
+        } catch (er3) { er.textContent = fgErr(er3); return; }
+      }
+      else if (view === 'register') {
         if (p !== val('p2')) throw { code: 'mismatch' };
         if (!val('tt').trim()) throw { code: 'need_tiktok' };
         const cb = document.getElementById('cbox'), code = cb.hidden ? '' : val('c').trim();
@@ -351,6 +365,7 @@ document.addEventListener('click', async e => {
   if (v && v.matches('a[data-v]')) { e.preventDefault(); view = v.dataset.v; history.replaceState(null, '', '#' + view); return render(); }
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a;
+  if (a === 'fgresend') { const er = document.getElementById('ferr'); er.textContent = ''; try { const r = await api('POST', '/forgot', { login: val('l'), lang: LANG }); toast(t().codeAgain); } catch (er2) { er.textContent = fgErr(er2); } }
   if (a === 'resend') { const er = document.getElementById('ferr'); er.textContent = ''; try { await api('POST', '/register', { login: val('l'), password: val('p'), email: val('e'), tiktok: val('tt'), lang: LANG, ref: REF }); toast(t().codeAgain); } catch (er2) { er.textContent = errText(er2); } }
   if (a === 'tier') { pick.tier = b.dataset.v; render(); }
   if (a === 'months') { pick.months = +b.dataset.v; render(); }
