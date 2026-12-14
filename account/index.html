@@ -278,7 +278,7 @@ function render() {
   const top = !u.device ? `<section class="card hero"><h2>${x.startH}</h2><ol>${x.start.map(s => `<li>${s}</li>`).join('')}</ol>${linkBtn}</section>`
     : !D.online ? `<section class="card hero"><h2>● ${x.offH}</h2><p class="muted">${x.off2}</p>${linkBtn}</section>` : `<section class="card hero"><a class="btn gold full" href="/cab/">${x.full} →</a></section>`;
   a.innerHTML = `
-  ${top}<div class="head"><div><h1>${x.hi(esc(u.login))}</h1><p class="muted">${esc(u.email || '')}</p></div>${u.admin ? `<a class="btn" href="/admin/">${x.admin}</a>` : ''}</div>
+  <div class="head"><div><h1>${x.hi(esc(u.login))}</h1><p class="muted">${esc(u.email || '')}</p></div><div class="row"><a class="btn" href="/cab/">← ${LANG === 'ru' ? 'Кабинет' : 'Кабинет'}</a>${u.admin ? `<a class="btn" href="/admin/">${x.admin}</a>` : ''}</div></div>
   <section class="pay" id="tarif">
     <div class="pay-h"><span class="mono">${y.payT}</span><h2>${x.buy}</h2></div>
     <div class="pay-g">
@@ -305,23 +305,7 @@ function render() {
       </div>
     </div>
   </section>
-  <div class="grid2">
-    <section class="card"><h2>${x.app}</h2>
-      <p class="${u.device ? 'okc' : 'muted'}">${u.device ? x.linked(esc(u.device), esc(u.version)) : x.notLinked}</p>
-      ${u.device ? `<p class="${D.online ? 'okc' : 'muted'}">● ${D.online ? x.on : x.off}</p><a class="btn gold full" href="/cab/">${x.full}</a><p class="muted">${x.fullHint}</p>` : ''}
-      <ol>${x.appSteps.map(s => `<li>${s}</li>`).join('')}</ol>
-      ${D.online ? `<a class="btn" href="${DL}">⬇ ${x.dl}</a>` : `<div class="row"><button class="btn gold" data-a="link">${x.link}</button><a class="btn" href="${DL}">⬇ ${x.dl}</a></div>`}
-      <p class="muted">${x.guide}</p>
-    </section>
-    <section class="card"><h2>${x.history}</h2>${D.payments.length ? `<ul class="list">${D.payments.map(p => `<li><span>${x[p.tier]} · ${x.m(p.months)} <small class="muted">${dstr(p.done || p.created)}</small></span><b>${money(p.amount)} <small class="st ${p.status}">${x.st[p.status] || p.status}</small></b></li>`).join('')}</ul>` : '<p class="muted">—</p>'}</section>
-  </div>
-  <section class="card"><h2>${x.stats}</h2>
-    <div class="tiles">${[[x.today, s.today], [x.month, s.month], [x.all, s.total]].map(([l, v]) => `<div class="tile"><span>${l}</span><b>${money(v.s)}</b><small>${x.cnt(v.n)}</small></div>`).join('')}</div>
-    ${s.total.n ? `<h3>${x.chart}</h3><div class="bars" aria-hidden="true">${s.days.map(v => `<i style="height:${Math.max(2, v / mx * 100)}%" title="${money(v)}"></i>`).join('')}</div>
-    <div class="grid2"><div><h3>${x.top}</h3><ol class="list">${s.top.map(r => `<li><span>${esc(r.donor || '—')}</span><b>${money(r.s)}</b></li>`).join('')}</ol></div>
-    <div><h3>${x.recent}</h3><ul class="list">${s.recent.map(r => `<li><span>${esc(r.donor || '—')} <small class="muted">${tstr(r.created)}</small></span><b>${money(r.amount)}</b></li>`).join('')}</ul></div></div>` : `<p class="muted">${x.noDon}</p>`}
-  </section>
-  <section class="card"><h2>${x.sec}</h2><form id="pf" novalidate>${inp('op', x.oldPass, 'password', 'autocomplete="current-password"')}${inp('np', x.newPass, 'password', 'autocomplete="new-password" minlength="6"')}<p class="err" id="perr" role="alert"></p><button class="btn" type="submit">${x.save}</button></form></section>`;
+  <section class="card"><h2>${x.history}</h2>${D.payments.length ? `<ul class="list">${D.payments.map(p => `<li><span>${x[p.tier]} · ${x.m(p.months)} <small class="muted">${dstr(p.done || p.created)}</small></span><b>${money(p.amount)} <small class="st ${p.status}">${x.st[p.status] || p.status}</small></b></li>`).join('')}</ul>` : '<p class="muted">—</p>'}</section>`;
 }
 
 const STAY = new URLSearchParams(location.search).has('stay');
