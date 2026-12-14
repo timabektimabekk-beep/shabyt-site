@@ -104,6 +104,95 @@ body.auth3d main{perspective:none!important}
 .emb i{background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNDAgMzQwIiB3aWR0aD0iMzQwIiBoZWlnaHQ9IjM0MCI+PHRpdGxlPtCo0LDQsdGL0YI8L3RpdGxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic3QiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz48c3RvcCBvZmZzZXQ9Ii4zIiBzdG9wLWNvbG9yPSIjZGZlNGU4Ii8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiM5ZWE3YjAiLz48c3RvcCBvZmZzZXQ9Ii43IiBzdG9wLWNvbG9yPSIjYzljZmQ1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjNmNWY3Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImJ2IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzdkODY4ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U5ZWRmMSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJzZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFhMWUyMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDYwNyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwb2x5Z29uIHBvaW50cz0iMTcwLjAsMC4wIDM0MC4wLDg1LjAgMzQwLjAsMjU1LjAgMTcwLjAsMzQwLjAgMC4wLDI1NS4wIDAuMCw4NS4wIiBmaWxsPSJ1cmwoI2J2KSIvPjxwb2x5Z29uIHBvaW50cz0iMTcwLjAsMTAuMiAzMjkuOCw5MC4xIDMyOS44LDI0OS45IDE3MC4wLDMyOS44IDEwLjIsMjQ5LjkgMTAuMiw5MC4xIiBmaWxsPSJ1cmwoI3N0KSIvPjxwb2x5Z29uIHBvaW50cz0iMTcwLjAsMjAuNCAzMTkuNiw5NS4yIDMxOS42LDI0NC44IDE3MC4wLDMxOS42IDIwLjQsMjQ0LjggMjAuNCw5NS4yIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYjBkMTAiIHN0cm9rZS1vcGFjaXR5PSIuMjIiIHN0cm9rZS13aWR0aD0iMyIvPjxwb2x5Z29uIHBvaW50cz0iOTUsMjU1IDk1LDExOSAxMjksOTkgMTI5LDIyMSAxNTMsMjIxIDE1MywxMDcgMTcwLDg3IDE4NywxMDcgMTg3LDIyMSAyMTEsMjIxIDIxMSw5OSAyNDUsMTE5IDI0NSwyNTUiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iLjciLz48cG9seWdvbiBwb2ludHM9Ijk1LDI1MiA5NSwxMTYgMTI5LDk2IDEyOSwyMTggMTUzLDIxOCAxNTMsMTA0IDE3MCw4NCAxODcsMTA0IDE4NywyMTggMjExLDIxOCAyMTEsOTYgMjQ1LDExNiAyNDUsMjUyIiBmaWxsPSJ1cmwoI3NnKSIvPjwvc3ZnPg==") center/100% 100% no-repeat!important}
 .auth3d .btn.gold,.auth3d .btn{background:var(--st)!important;transition:none!important}
 </style>
+<style id="arsenal-acc">
+/* ===== the signed-in page («Тариф · Оплата») in the site's own steel-and-gold look ===== */
+body:not(.auth3d){font-family:Inter,system-ui,sans-serif;color:#eceff2;background:radial-gradient(60% 40% at 85% 0,rgba(241,207,122,.07),transparent 60%),radial-gradient(50% 40% at 0 30%,rgba(220,228,236,.05),transparent 60%),linear-gradient(180deg,#08090b,#060708) fixed}
+body:not(.auth3d) .top{background:rgba(8,9,11,.86);border-color:rgba(255,255,255,.1);color:#eceff2}
+body:not(.auth3d) .top a,body:not(.auth3d) .top .link{color:#eceff2}
+body:not(.auth3d) .lang{border:1px solid rgba(255,255,255,.18);border-radius:3px}
+body:not(.auth3d) .lang button{font:600 12px var(--mo);letter-spacing:.1em;color:#9aa2ab;background:none}
+body:not(.auth3d) .lang button[aria-pressed=true]{background:var(--br),var(--st);color:#0b0d10}
+body:not(.auth3d) main{padding-bottom:60px}
+body:not(.auth3d) h1,body:not(.auth3d) h2{font-family:var(--hd);font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+body:not(.auth3d) .head h1{font-size:clamp(28px,4.4vw,44px);background:var(--st);-webkit-background-clip:text;background-clip:text;color:transparent}
+body:not(.auth3d) h2{font-size:19px;color:#eef1f4}
+body:not(.auth3d) h3{font:600 11px/1 var(--mo);letter-spacing:.16em;text-transform:uppercase;color:#9aa2ab;margin:22px 0 10px}
+body:not(.auth3d) .muted{color:#9aa2ab}
+body:not(.auth3d) a{color:#f1cf7a}
+body:not(.auth3d) .card{border:0;border-radius:0;--c:16px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));background:linear-gradient(170deg,#16191d,#0c0e10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:24px}
+body:not(.auth3d) .card.hero{background:linear-gradient(170deg,#1a1d22,#0e1013)}
+body:not(.auth3d) .btn{border:1px solid rgba(255,255,255,.18);border-radius:0;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);background:linear-gradient(180deg,#1d2126,#121418);color:#eceff2;font:800 13px/1 var(--hd);letter-spacing:.1em;text-transform:uppercase;min-height:46px;box-shadow:none}
+body:not(.auth3d) .btn:hover{filter:brightness(1.15)}
+body:not(.auth3d) .btn.gold{border:0;background:var(--br),var(--st);color:#0b0d10}
+body:not(.auth3d) input{background:#0b0c0e;border:1px solid #2a2f36;border-radius:2px;color:#fff;box-shadow:inset 0 2px 6px rgba(0,0,0,.5);min-height:46px}
+body:not(.auth3d) input:focus{outline:0;border-color:#cfd5db;box-shadow:0 0 0 3px rgba(220,228,236,.12),inset 0 2px 6px rgba(0,0,0,.5)}
+body:not(.auth3d) label{color:#c3c9cf;font-family:var(--hd);letter-spacing:.04em}
+body:not(.auth3d) .okc{color:#7ee2a8}
+body:not(.auth3d) .tile{border-radius:0;background:#0b0c0e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+body:not(.auth3d) .tile b{font-family:var(--hd);font-weight:900}
+body:not(.auth3d) .bars i{border-radius:0;background:linear-gradient(180deg,#f1cf7a,#8a6418)}
+body:not(.auth3d) .list li{border-color:rgba(255,255,255,.07)}
+body:not(.auth3d) .list b{font-family:var(--hd)}
+body:not(.auth3d) .st.paid{color:#7ee2a8}body:not(.auth3d) .st.pending{color:#f1cf7a}body:not(.auth3d) .st.rejected{color:#ff8a80}
+body:not(.auth3d) .card:has(#pf){max-width:520px}
+/* the payment block */
+.pay{position:relative;margin:22px 0;--c:22px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));background:linear-gradient(160deg,#fff1c4,#b8862b 35%,#f1cf7a 65%,#8a6418);padding:1px}
+.pay>*{position:relative}
+.pay::before{content:'';position:absolute;inset:1px;clip-path:inherit;background:radial-gradient(90% 70% at 100% 0,rgba(241,207,122,.13),transparent 60%),linear-gradient(170deg,#17150f,#0a0908)}
+.pay-h{padding:28px 30px 0}
+.pay-h .mono{font:600 11px/1 var(--mo);letter-spacing:.18em;text-transform:uppercase;color:#f1cf7a}
+.pay-h h2{margin:10px 0 0;font-size:clamp(24px,3.4vw,34px);background:var(--au);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pay-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}
+.pay-l,.pay-r{padding:20px 30px 30px}
+.pay-r{border-left:1px solid rgba(241,207,122,.18)}
+.pst{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:14px 16px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pst .hx{width:38px;height:38px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:var(--br),var(--st)}
+.pst.pro .hx{background:var(--au);box-shadow:0 0 18px rgba(241,207,122,.5)}
+.pst-t span{display:block;font:600 10px/1 var(--mo);letter-spacing:.16em;text-transform:uppercase;color:#9aa2ab}
+.pst-t b{display:block;margin-top:5px;font:900 22px/1 var(--hd);text-transform:uppercase}
+.pst.pro .pst-t b{background:var(--au);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pst em{font:500 12px/1.3 var(--mo);font-style:normal;color:#c3c9cf;text-align:right}
+.pst-b{grid-column:1/-1;height:4px;background:rgba(255,255,255,.08)}
+.pst-b i{display:block;height:100%;background:var(--au)}
+.pro-t{display:flex;align-items:baseline;gap:12px;margin-top:22px}
+.pro-t .mono{padding:6px 9px;font:700 11px/1 var(--mo);letter-spacing:.16em;color:#2a1d00;background:var(--au);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);align-self:center}
+.pro-t b{font:900 clamp(34px,4.6vw,48px)/1 var(--hd)}
+.pro-t small{font:500 13px var(--mo);color:#9aa2ab;letter-spacing:.06em}
+.terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.terms button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px 12px;text-align:left;background:#0b0c0e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:box-shadow .2s,background .2s}
+.terms button:hover{box-shadow:inset 0 0 0 1px rgba(241,207,122,.45)}
+.terms button:focus-visible{outline:2px solid #f1cf7a;outline-offset:2px}
+.terms b{font:800 15px/1 var(--hd);color:#eef1f4;text-transform:uppercase}
+.terms span{font:500 12px/1 var(--mo);color:#9aa2ab}
+.terms button[aria-pressed=true]{background:linear-gradient(180deg,rgba(241,207,122,.16),rgba(241,207,122,.04));box-shadow:inset 0 0 0 1.5px #f1cf7a}
+.terms button[aria-pressed=true] span{color:#f1cf7a}
+.prm{display:flex;gap:8px}
+.prm input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.08em}.prm input::placeholder{text-transform:none;letter-spacing:0;font-size:14px}
+.prm .okc{flex:1;margin:0;display:flex;align-items:center;padding:0 14px;min-height:46px;background:rgba(126,226,168,.08);box-shadow:inset 0 0 0 1px rgba(126,226,168,.35);font-weight:700}
+.tot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:26px;padding-top:18px;border-top:1px dashed rgba(241,207,122,.3)}
+.tot>span{font:600 11px/1 var(--mo);letter-spacing:.16em;text-transform:uppercase;color:#9aa2ab;padding-bottom:8px}
+.tot>div{text-align:right}
+.tot s{display:block;font:500 15px var(--mo);color:#6b737c}
+.tot b{font:900 clamp(34px,4.4vw,46px)/1 var(--hd);background:var(--au);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tl{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:0}
+.tl li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 14px;padding-bottom:18px}
+.tl li:not(:last-child)::before{content:'';position:absolute;left:16px;top:34px;bottom:0;width:2px;background:linear-gradient(180deg,rgba(241,207,122,.6),rgba(241,207,122,.1))}
+.tl li>i{width:34px;height:34px;display:grid;place-items:center;font:900 15px/1 var(--hd);font-style:normal;color:#2a1d00;background:var(--au);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.tl p{margin:6px 0 0;color:#d3d8dd;font-size:14.5px;line-height:1.5}
+body:not(.auth3d) .tl .tgb{grid-column:2;width:max-content;margin-top:10px;min-height:42px;background:linear-gradient(180deg,#2aa5e0,#1a7fb3);border:0;color:#fff}
+.pay-r label{display:block;margin:0 0 6px;font-size:13px}
+.pay-r input{width:100%;margin-bottom:14px}
+body:not(.auth3d) .pay-r .btn.gold{min-height:56px;font-size:15px;background:var(--br),var(--au);color:#2a1d00;box-shadow:0 10px 30px -10px rgba(241,207,122,.5)}
+.pay-q{margin:14px 0 0;font-size:13px}
+.ppend{display:flex;gap:16px;align-items:flex-start;margin-top:18px;padding:18px;background:rgba(241,207,122,.07);box-shadow:inset 0 0 0 1px rgba(241,207,122,.35)}
+.ppend b{font:800 16px var(--hd);text-transform:uppercase;color:#f1cf7a}
+.ppend p{margin:6px 0 8px;color:#d3d8dd;font-size:14.5px}
+.ppend .link{background:none;border:0;padding:0;color:#9aa2ab;text-decoration:underline;cursor:pointer;font:inherit}
+.pring{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid rgba(241,207,122,.25);border-top-color:#f1cf7a;animation:prs 1s linear infinite}
+@keyframes prs{to{transform:rotate(360deg)}}
+@media (max-width:820px){.pay-g{grid-template-columns:1fr}.pay-r{border-left:0;border-top:1px solid rgba(241,207,122,.18)}.pay-h,.pay-l,.pay-r{padding-left:18px;padding-right:18px}.terms{grid-template-columns:repeat(2,minmax(0,1fr))}.pst{grid-template-columns:auto minmax(0,1fr)}.pst em{grid-column:1/-1;text-align:left}}
+@media (prefers-reduced-motion:reduce){.pring{animation:none}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -155,8 +244,13 @@ const form = (title, sub, fields, btn, alt) => `<span class="cn3 a" aria-hidden=
   <form id="f" novalidate>${fields}<p class="err" id="ferr" role="alert"></p><button class="btn gold full" type="submit">${btn}</button></form>${alt}</section>`;
 const inp = (id, label, type = 'text', extra = '', hint = '') => `<label for="${id}">${label}</label><input id="${id}" type="${type}" ${extra}>${hint ? `<small class="muted">${hint}</small>` : ''}`;
 
+const TX = {
+  kk: { payT: 'Тариф · Төлем', cur: 'Қазіргі тариф', left: n => `${n} күн қалды`, perM: 'айына', checkH: 'Растауды күтудеміз', ask: 'Сұрақ болса — Telegram:' },
+  ru: { payT: 'Тариф · Оплата', cur: 'Текущий тариф', left: n => `осталось ${n} дн.`, perM: 'в месяц', checkH: 'Ждём подтверждения', ask: 'Есть вопрос — Telegram:' }
+};
 function render() {
   const x = t(), a = document.getElementById('app');
+  const y = TX[LANG] || TX.kk;
   document.getElementById('out').hidden = !tok();
   document.body.classList.toggle('auth3d', !tok());
   if (!tok()) {
@@ -173,20 +267,29 @@ function render() {
     : !D.online ? `<section class="card hero"><h2>● ${x.offH}</h2><p class="muted">${x.off2}</p>${linkBtn}</section>` : `<section class="card hero"><a class="btn gold full" href="/cab/">${x.full} →</a></section>`;
   a.innerHTML = `
   ${top}<div class="head"><div><h1>${x.hi(esc(u.login))}</h1><p class="muted">${esc(u.email || '')}</p></div>${u.admin ? `<a class="btn" href="/admin/">${x.admin}</a>` : ''}</div>
+  <section class="pay" id="tarif">
+    <div class="pay-h"><span class="mono">${y.payT}</span><h2>${x.buy}</h2></div>
+    <div class="pay-g">
+      <div class="pay-l">
+        <div class="pst ${u.tier}"><i class="hx" aria-hidden="true"></i><div class="pst-t"><span>${y.cur}</span><b>${x[u.tier]}</b></div><em>${u.tier === 'free' ? x.noUntil : `${x.until(dstr(u.until))} · ${y.left(Math.max(0, Math.ceil((u.until - Date.now()) / 864e5)))}`}</em>${u.tier !== 'free' ? `<div class="pst-b"><i style="width:${Math.min(100, Math.max(3, (u.until - Date.now()) / 864e5 / 30 * 100))}%"></i></div>` : ''}</div>
+        ${D.pending ? `<div class="ppend"><i class="pring" aria-hidden="true"></i><div><b>${y.checkH}</b><p>${x.pending(x[D.pending.tier], D.pending.months, money(D.pending.amount))}</p><button class="link" data-a="cancel">${x.cancel}</button></div></div>` : `
+        <div class="pro-t"><span class="mono">PRO</span><b>${money(P[pick.tier])}</b><small>${y.perM}</small></div>
+        <h3>${x.months}</h3>
+        <div class="terms" role="group">${[1, 3, 6, 12].map(n => `<button type="button" data-a="months" data-v="${n}" aria-pressed="${pick.months === n}"><b>${x.m(n)}</b><span>${money(P[pick.tier] * n)}</span></button>`).join('')}</div>
+        <h3><label for="pc">${x.promo}</label></h3>
+        <div class="prm">${PROMO ? `<p class="okc">🎟 ${esc(PROMO.code)} · −${PROMO.pct}%</p><button class="btn" data-a="promox">${x.promoX}</button>` : `<input id="pc" maxlength="24" placeholder="${x.promoPh}" autocomplete="off"><button class="btn" data-a="promo">${x.promoGo}</button>`}</div>
+        <div class="tot"><span>${x.total}</span><div>${PROMO ? `<s>${money(full)}</s>` : ''}<b>${money(amount)}</b></div></div>`}
+      </div>
+      <div class="pay-r">
+        <h3>${x.payHow}</h3>
+        <ol class="tl">${x.paySteps.map((s, i) => `<li><i>${i + 1}</i><p>${s}</p>${i === 0 && !D.pending ? `<a class="btn tgb" target="_blank" rel="noopener" href="https://t.me/${D.tg}?text=${encodeURIComponent(`Шабыт: ${u.login} — ${x[pick.tier]}, ${pick.months}, ${amount} ₸${PROMO ? ', ' + PROMO.code : ''}`)}">✈ ${x.tg}</a>` : ''}</li>`).join('')}</ol>
+        ${D.pending ? '' : `<label for="pn">${x.note}</label><input id="pn" maxlength="200" placeholder="${x.notePh}">
+        <button class="btn gold full" data-a="paid">${x.paid} · ${money(amount)}</button>`}
+        <p class="muted pay-q">${y.ask} <a href="https://t.me/${D.tg}" target="_blank" rel="noopener">@${esc(D.tg)}</a></p>
+      </div>
+    </div>
+  </section>
   <div class="grid2">
-    <section class="card"><h2>${x.plan}</h2>
-      <div class="plan ${u.tier}"><b>${x[u.tier]}</b><span>${u.tier === 'free' ? x.noUntil : x.until(dstr(u.until))}</span></div>
-      ${D.pending ? `<div class="note">${x.pending(x[D.pending.tier], D.pending.months, money(D.pending.amount))} <button class="link" data-a="cancel">${x.cancel}</button></div>` : `
-      <h3>${x.buy}</h3>
-      <div class="seg" role="group">${['pro'].map(k => `<button type="button" data-a="tier" data-v="${k}" aria-pressed="${pick.tier === k}">${x[k]} · ${money(P[k])}</button>`).join('')}</div>
-      <label>${x.months}</label><div class="seg" role="group">${[1, 3, 6, 12].map(n => `<button type="button" data-a="months" data-v="${n}" aria-pressed="${pick.months === n}">${x.m(n)}</button>`).join('')}</div>
-      <label for="pc">${x.promo}</label><div class="row" style="flex-wrap:nowrap">${PROMO ? `<p class="okc" style="margin:0;flex:1">🎟 ${esc(PROMO.code)} · −${PROMO.pct}%</p><button class="btn" data-a="promox">${x.promoX}</button>` : `<input id="pc" maxlength="24" placeholder="${x.promoPh}" style="flex:1;text-transform:uppercase" autocomplete="off"><button class="btn" data-a="promo">${x.promoGo}</button>`}</div>
-      <p class="sum">${x.total}: ${PROMO ? `<s class="muted">${money(full)}</s> ` : ''}<b>${money(amount)}</b></p>
-      <h3>${x.payHow}</h3><ol>${x.paySteps.map(s => `<li>${s}</li>`).join('')}</ol>
-      <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://t.me/${D.tg}?text=${encodeURIComponent(`Шабыт: ${u.login} — ${x[pick.tier]}, ${pick.months}, ${amount} ₸${PROMO ? ', ' + PROMO.code : ''}`)}">${x.tg}</a></div>
-      <label for="pn">${x.note}</label><input id="pn" maxlength="200" placeholder="${x.notePh}">
-      <button class="btn gold full" data-a="paid">${x.paid}</button>`}
-    </section>
     <section class="card"><h2>${x.app}</h2>
       <p class="${u.device ? 'okc' : 'muted'}">${u.device ? x.linked(esc(u.device), esc(u.version)) : x.notLinked}</p>
       ${u.device ? `<p class="${D.online ? 'okc' : 'muted'}">● ${D.online ? x.on : x.off}</p><a class="btn gold full" href="/cab/">${x.full}</a><p class="muted">${x.fullHint}</p>` : ''}
@@ -194,6 +297,7 @@ function render() {
       ${D.online ? `<a class="btn" href="${DL}">⬇ ${x.dl}</a>` : `<div class="row"><button class="btn gold" data-a="link">${x.link}</button><a class="btn" href="${DL}">⬇ ${x.dl}</a></div>`}
       <p class="muted">${x.guide}</p>
     </section>
+    <section class="card"><h2>${x.history}</h2>${D.payments.length ? `<ul class="list">${D.payments.map(p => `<li><span>${x[p.tier]} · ${x.m(p.months)} <small class="muted">${dstr(p.done || p.created)}</small></span><b>${money(p.amount)} <small class="st ${p.status}">${x.st[p.status] || p.status}</small></b></li>`).join('')}</ul>` : '<p class="muted">—</p>'}</section>
   </div>
   <section class="card"><h2>${x.stats}</h2>
     <div class="tiles">${[[x.today, s.today], [x.month, s.month], [x.all, s.total]].map(([l, v]) => `<div class="tile"><span>${l}</span><b>${money(v.s)}</b><small>${x.cnt(v.n)}</small></div>`).join('')}</div>
@@ -201,10 +305,7 @@ function render() {
     <div class="grid2"><div><h3>${x.top}</h3><ol class="list">${s.top.map(r => `<li><span>${esc(r.donor || '—')}</span><b>${money(r.s)}</b></li>`).join('')}</ol></div>
     <div><h3>${x.recent}</h3><ul class="list">${s.recent.map(r => `<li><span>${esc(r.donor || '—')} <small class="muted">${tstr(r.created)}</small></span><b>${money(r.amount)}</b></li>`).join('')}</ul></div></div>` : `<p class="muted">${x.noDon}</p>`}
   </section>
-  <div class="grid2">
-    <section class="card"><h2>${x.history}</h2>${D.payments.length ? `<ul class="list">${D.payments.map(p => `<li><span>${x[p.tier]} · ${x.m(p.months)} <small class="muted">${dstr(p.done || p.created)}</small></span><b>${money(p.amount)} <small class="st ${p.status}">${x.st[p.status] || p.status}</small></b></li>`).join('')}</ul>` : '<p class="muted">—</p>'}</section>
-    <section class="card"><h2>${x.sec}</h2><form id="pf" novalidate>${inp('op', x.oldPass, 'password', 'autocomplete="current-password"')}${inp('np', x.newPass, 'password', 'autocomplete="new-password" minlength="6"')}<p class="err" id="perr" role="alert"></p><button class="btn" type="submit">${x.save}</button></form></section>
-  </div>`;
+  <section class="card"><h2>${x.sec}</h2><form id="pf" novalidate>${inp('op', x.oldPass, 'password', 'autocomplete="current-password"')}${inp('np', x.newPass, 'password', 'autocomplete="new-password" minlength="6"')}<p class="err" id="perr" role="alert"></p><button class="btn" type="submit">${x.save}</button></form></section>`;
 }
 
 const STAY = new URLSearchParams(location.search).has('stay');
