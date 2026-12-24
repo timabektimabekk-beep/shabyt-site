@@ -1,0 +1,17 @@
+{
+  "id": "/pult/",
+  "name": "Шабыт Пульт",
+  "short_name": "Пульт",
+  "description": "Эфирді бір басып басқару · Управление эфиром",
+  "start_url": "/pult/?app=1",
+  "scope": "/pult/",
+  "display": "standalone",
+  "background_color": "#07080a",
+  "theme_color": "#07080a",
+  "lang": "kk",
+  "icons": [
+    { "src": "/pult/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/pult/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/pult/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

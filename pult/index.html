@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пульт · Шабыт</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080a">
+<link rel="manifest" href="/pult/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/pult/icon-180.png">
+<link rel="icon" href="/pult/icon-192.png" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Пульт">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@700;800;900&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Шабыт Пульт: four big steel plates with cut corners, the icon of each sits in the Шабыт hexagon */
+:root{--bg:#090b0e;--card:#14181d;--line:#2a3037;--tx:#eef1f4;--mute:#98a2ac;--gold:#efc15a;--ruby:#d3222f;--ok:#4ade80;--hd:"Fira Sans",Inter,system-ui,sans-serif;--cut:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);--hex:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--tx);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh;-webkit-tap-highlight-color:transparent;background:linear-gradient(118deg,transparent 0 58%,rgba(190,205,220,.05) 58% 72%,transparent 72%),linear-gradient(62deg,rgba(190,205,220,.035) 0 26%,transparent 26%),linear-gradient(180deg,#151a20,#090b0e 62%) fixed}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+h1,h2,p{margin:0}h1{font:900 26px/1.1 var(--hd);text-transform:uppercase;letter-spacing:.03em}h2{font:800 17px/1.2 var(--hd)}
+.stl{background:linear-gradient(180deg,#fff 0%,#dfe4e8 40%,#8f99a3 58%,#e9edf1 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+small,.m{color:var(--mute)}small{font-size:13px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px 8px}.top img{width:36px;height:36px;clip-path:var(--hex)}.top b{font:900 21px/1 var(--hd);text-transform:uppercase;letter-spacing:.06em}
+.st{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}.st i{width:11px;height:12px;clip-path:var(--hex);background:#59616a}.st.on{color:var(--tx)}.st.on i{background:var(--ok)}.st.bad i{background:#ff5d4f}
+.pan{flex:1;min-height:0;overflow:hidden auto;padding:6px 16px 16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.pan[hidden]{display:none}
+.last{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;background:linear-gradient(90deg,#1b2026,#12161a);clip-path:var(--cut);min-height:62px;flex:none}.last>span{min-width:0}.last .n{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.last .t{display:block;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.last>b{color:var(--gold);white-space:nowrap;font:900 24px/1 var(--hd)}
+/* the four plates: a steel edge, a dark face, a hexagon with the icon */
+.keys{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(104px,1fr);gap:12px;max-height:460px}
+.key{--e:linear-gradient(160deg,#f4f6f8 0,#8d97a1 22%,#3b434b 48%,#59636d 78%,#c3cad1 100%);--f:linear-gradient(118deg,transparent 0 56%,rgba(255,255,255,.055) 56% 74%,transparent 74%),linear-gradient(180deg,#2b3239,#14181c);--h:linear-gradient(180deg,#4b555f,#252b31);--c:#fff;position:relative;border:0;padding:16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;text-align:left;font:800 18px/1.15 var(--hd);color:#f2f5f7;background:var(--e);clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);transition:transform .09s,filter .15s}
+.key::before{content:'';position:absolute;inset:2px;background:var(--f);clip-path:polygon(19.2px 0,100% 0,100% calc(100% - 19.2px),calc(100% - 19.2px) 100%,0 100%,0 19.2px)}
+.key>*{position:relative}.key .hx{width:54px;height:60px;clip-path:var(--hex);background:var(--h);color:var(--c);display:grid;place-items:center}.key svg.i{font-size:27px}
+.key.red{--e:linear-gradient(160deg,#ffc2c5 0,#f0525d 22%,#8d101b 50%,#c22431 78%,#ff9aa0 100%);--f:linear-gradient(118deg,transparent 0 56%,rgba(255,255,255,.1) 56% 74%,transparent 74%),linear-gradient(180deg,#d92a37,#7a0a14);--h:linear-gradient(180deg,#fff,#d5dade);--c:#b51622}
+.key.on{--e:linear-gradient(160deg,#fff6da,#c08a2c 50%,#ffe19a);--f:linear-gradient(118deg,transparent 0 56%,rgba(255,255,255,.22) 56% 74%,transparent 74%),linear-gradient(180deg,#ffdf94,#bd8629);--h:linear-gradient(180deg,#3a2a08,#1d1400);--c:#ffe19a;color:#241700}
+.key:hover{filter:brightness(1.1)}.key:active,.key.hit{transform:scale(.97);filter:brightness(1.35)}.key:focus-visible{outline:0;--e:#fff}.key:disabled{opacity:.4}
+.key kbd{position:absolute;right:16px;top:14px;font:700 14px/1 ui-monospace,Consolas,monospace;color:inherit;opacity:.65;display:none}
+.vol{display:grid;grid-template-columns:auto 1fr 54px;align-items:center;gap:12px;padding:4px 4px 0;flex:none}.vol svg.i{font-size:24px;color:var(--mute)}.vol b{text-align:right;font:800 18px/1 var(--hd);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:18px;background:linear-gradient(90deg,var(--gold) var(--p,60%),#343c45 var(--p,60%))}
+.led{position:relative;display:block}.led::after{content:'';position:absolute;inset:0;margin:auto 0;height:18px;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/30 - 3px),#0c0f12 calc(100%/30 - 3px) calc(100%/30))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;position:relative;z-index:1;width:28px;height:32px;margin-top:-7px;background:linear-gradient(180deg,#fff,#9ea7b0 55%,#e9edf1);clip-path:var(--hex)}
+input[type=range]::-moz-range-track{height:8px;background:linear-gradient(90deg,var(--gold) var(--p,60%),#2d343c var(--p,60%))}input[type=range]::-moz-range-thumb{width:26px;height:30px;border:0;border-radius:0;background:linear-gradient(180deg,#fff,#9ea7b0 55%,#e9edf1);clip-path:var(--hex)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:11px 14px 11px 18px;background:linear-gradient(90deg,#1b2026,#12161a);clip-path:var(--cut);position:relative}.row::before{content:'';position:absolute;left:0;top:12px;bottom:0;width:4px;background:#39414a}.row.live::before{background:var(--gold)}.row .n{font-weight:700;display:block}.row .t{font-size:13px;color:var(--mute);display:block}
+.ten{border:0;background:#2a3037;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);min-height:44px;padding:0 14px;font:800 15px/1 var(--hd)}.ten:disabled{opacity:.3}
+.sw{position:relative;width:66px;height:38px;border:0;padding:0;background:#2d343c;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,11px 100%,0 50%)}.sw::after{content:'';position:absolute;top:4px;left:7px;width:26px;height:30px;clip-path:var(--hex);background:#8d97a1;transition:transform .18s}.sw[aria-checked=true]{background:#a67a24}.sw[aria-checked=true]::after{transform:translateX(26px);background:linear-gradient(180deg,#fff,#cdd3d9)}.sw:focus-visible,.ten:focus-visible,.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 3px #fff}
+.box{padding:16px;background:linear-gradient(90deg,#1b2026,#12161a);clip-path:var(--cut);display:grid;gap:10px;flex:none}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.seg{display:flex;gap:3px}.seg button{border:0;background:#20262c;min-height:42px;padding:0 16px;font:800 15px/1 var(--hd);color:var(--mute)}.seg button:first-child{clip-path:polygon(9px 0,100% 0,100% 100%,0 100%,0 9px)}.seg button:last-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}.seg button[aria-pressed=true]{background:linear-gradient(180deg,#fff,#bfc7ce);color:#0b0d10}
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs{display:flex;background:#0d1013;padding:0 8px env(safe-area-inset-bottom);flex:none}.tabs button{position:relative;flex:1;border:0;background:none;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:600;color:var(--mute)}.tabs svg.i{font-size:24px}.tabs button[aria-selected=true]{color:var(--gold)}.tabs button[aria-selected=true]::before{content:'';position:absolute;top:0;left:50%;width:44px;height:5px;margin-left:-22px;background:var(--gold);clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,6px 100%)}
+.btn{border:0;clip-path:var(--cut);min-height:54px;padding:0 20px;font:800 17px/1.1 var(--hd);background:linear-gradient(180deg,#ffe19a,#c89838);color:#241700;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}.btn:active{filter:brightness(1.2)}.btn:disabled{opacity:.45}.btn.g{background:#262c33;color:var(--tx)}.btn svg.i{font-size:21px}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:linear-gradient(180deg,#fff,#cdd3d9);color:#0b0d10;font-weight:700;padding:12px 20px;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:calc(100% - 32px);text-align:center;z-index:9}#toast.on{opacity:1;transform:translate(-50%,0)}
+.pg{max-width:460px;margin:0 auto;min-height:100dvh;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:20px}.pg .ic{width:92px;height:92px;clip-path:var(--hex);flex:none}.hd{display:flex;gap:16px;align-items:center}.hd p{margin-top:6px}
+.pg form{display:grid;gap:14px}.pg label{display:grid;gap:7px;font-weight:600;font-size:14px}.pg input{height:54px;border:0;border-bottom:2px solid #4a535d;background:#171c21;padding:0 15px;font-size:17px;width:100%;border-radius:0}.pg input:focus{outline:0;border-bottom-color:var(--gold)}.err{color:#ff8f86;font-weight:600}.pg a:not(.btn){color:var(--gold)}
+.os{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.os button{border:0;background:#181d22;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:800 15px/1 var(--hd);color:var(--mute)}.os button:first-child{clip-path:polygon(14px 0,100% 0,100% 100%,0 100%,0 14px)}.os button:last-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}.os svg.i{font-size:28px}.os button[aria-pressed=true]{background:linear-gradient(180deg,#fff,#b4bdc5);color:#0b0d10}
+ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:15px}ol li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;gap:13px;align-items:start}ol li::before{content:counter(n);width:32px;height:36px;clip-path:var(--hex);background:linear-gradient(180deg,#ffe19a,#c08a2c);display:grid;place-items:center;font:900 15px/1 var(--hd);color:#241700}ol span{padding-top:5px}ol svg.i{display:inline-block;vertical-align:-3px;font-size:19px;color:var(--gold)}
+.qr{display:flex;gap:16px;align-items:center}.qr svg{width:132px;height:132px;background:#fff;padding:9px;flex:none}
+.sp{flex:1}
+@media(min-width:760px) and (min-height:420px){
+ .pc #app{max-width:1040px;height:auto;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:22px;padding:8px 18px 18px;align-content:start}
+ .pc .top{grid-column:1/-1;padding:12px 0}.pc .tabs{display:none}.pc .pan,.pc .pan[hidden]{display:flex;padding:0;overflow:visible;flex:none;min-height:0}
+ .pc #p-live{grid-column:1;grid-row:2/5}.pc #p-wid{grid-column:2;grid-row:2}.pc #p-mus{grid-column:2;grid-row:3;margin-top:10px}.pc #p-set{grid-column:2;grid-row:4;margin-top:10px}
+ .pc .keys{flex:none;grid-auto-rows:150px}.pc .key{font-size:19px}.pc #p-wid{gap:7px}.pc #p-wid .row{padding-top:7px;padding-bottom:7px}
+}
+.pc .key kbd{display:block}
+.mini{overflow:hidden}.mini .last,.mini .pinb,.mini .key kbd{display:none}.mini .pan{padding:9px;height:100vh;gap:4px}.mini .keys{grid-auto-rows:minmax(0,1fr);gap:8px;max-height:none}.mini .key{font-size:14px;padding:11px 12px}.mini .key .hx{width:38px;height:42px}.mini .key svg.i{font-size:20px}.mini .vol{padding:0 6px}.mini #toast{bottom:56px;font-size:13px;padding:9px 14px}
+@media(max-height:620px){.keys{gap:10px}.key{padding:13px;font-size:16px}.key .hx{width:46px;height:51px}.key svg.i{font-size:23px}}
+@media(orientation:landscape) and (max-height:480px){.ios .keys,.android .keys{grid-template-columns:repeat(4,1fr)}.ios #app,.android #app{max-width:none}.tabs button{min-height:50px}.ios .last,.android .last{display:none}.ios #toast,.android #toast{bottom:auto;top:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div><div id="toast" role="status"></div>
+<script>
+(() => {
+const API = 'https://shabyt-api.timabektimabekk.workers.dev';
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { } return null; };
+const Q = new URLSearchParams(location.search), UA = navigator.userAgent;
+const OS = /iP(hone|od|ad)/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(UA) ? 'android' : 'pc';
+const APP = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const WV = /; wv\)/.test(UA) || !!window.ShabytAndroid; // inside another app nothing can be installed
+let lang = ls('shabyt-lang') || (/^ru/i.test(navigator.language) ? 'ru' : 'kk'), tok = ls('shabyt-token') || '';
+let screen = APP ? 'app' : 'inst', os = ['pc', 'ios', 'android'].includes(Q.get('os')) ? Q.get('os') : OS, tab = 'live', R = null, bad = false, lock = null, wantLock = ls('pult-awake') !== '0', ask = null, pip = null, busyVol = 0;
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const L = (kk, ru) => lang === 'ru' ? ru : kk, tg = n => Number(n || 0).toLocaleString('ru-RU') + ' ₸';
+const P = { skip: '<path d="M5 5l9 7-9 7zM18 5v14"/>', rep: '<path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5"/>', snd: '<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9a4.5 4.5 0 0 1 0 6M18.8 6.2a8.5 8.5 0 0 1 0 11.6"/>', mut: '<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16.5 9.5l5 5M21.5 9.5l-5 5"/>', card: '<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/>', play: '<path d="M7 4.5l12 7.5-12 7.5z"/>', pause: '<path d="M8 5v14M16 5v14"/>', live: '<circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>', wid: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9.5h18M9.5 9.5V20"/>', mus: '<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>', set: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', pc: '<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/>', ph: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>', ph2: '<rect x="6.5" y="2.5" width="11" height="19" rx="1.5"/><path d="M9.5 18.5h5M12 5.3h.01"/>', share: '<path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/>', dl: '<path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 20h15"/>', next: '<path d="M5 5l9 7-9 7zM18 5v14"/>', dots: '<path stroke-width="4" d="M12 5h.01M12 12h.01M12 19h.01"/>', plus: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>', pin: '<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M12.5 12.5h6v4.5h-6z"/>' };
+const I = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
+const toast = m => { const D = pip && !pip.closed ? pip.document : document, e = D.getElementById('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2400); };
+const buzz = () => { try { navigator.vibrate && navigator.vibrate(18); } catch (e) { } };
+const call = async (m, p, b) => {
+  let r; try { r = await fetch(API + p, { method: m, headers: { ...(tok ? { Authorization: 'Bearer ' + tok } : {}), ...(b ? { 'Content-Type': 'application/json' } : {}) }, body: b ? JSON.stringify(b) : undefined, cache: 'no-store' }); } catch (e) { throw { code: 'net' }; }
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && p !== '/login') { tok = ''; ls('shabyt-token', null); R = null; draw(); }
+  if (!r.ok) throw { code: j.error || 'server' }; return j;
+};
+const why = e => ({ net: L('Интернет жоқ', 'Нет интернета'), bad_credentials: L('Логин не құпиясөз қате', 'Неверный логин или пароль'), too_many: L('Тым көп әрекет. 10 минуттан кейін қайталаңыз', 'Слишком много попыток. Повторите через 10 минут'), blocked: L('Аккаунт бұғатталған', 'Аккаунт заблокирован'), auth: L('Қайта кіріңіз', 'Войдите снова'), no_donations: L('Әлі донат жоқ', 'Донатов ещё нет') }[e && e.code] || L('Болмады, қайталап көріңіз', 'Не получилось, попробуйте ещё раз'));
+
+/* ---------- install ---------- */
+const QR = `<svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR: shabytkzdon.com/pult"><path d="M0 0h7v1h-7zM9 0h3v1h-3zM14 0h1v1h-1zM19 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM15 1h3v1h-3zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h2v1h-2zM13 2h1v1h-1zM15 2h2v1h-2zM18 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h3v1h-3zM13 4h3v1h-3zM17 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM15 5h2v1h-2zM18 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM10 7h1v1h-1zM13 7h2v1h-2zM16 7h2v1h-2zM20 7h1v1h-1zM1 8h3v1h-3zM5 8h2v1h-2zM12 8h3v1h-3zM16 8h2v1h-2zM26 8h2v1h-2zM0 9h3v1h-3zM4 9h2v1h-2zM7 9h4v1h-4zM12 9h2v1h-2zM16 9h1v1h-1zM18 9h9v1h-9zM28 9h1v1h-1zM0 10h1v1h-1zM2 10h6v1h-6zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h3v1h-3zM22 10h1v1h-1zM24 10h2v1h-2zM27 10h1v1h-1zM0 11h1v1h-1zM9 11h5v1h-5zM15 11h1v1h-1zM19 11h2v1h-2zM23 11h2v1h-2zM28 11h1v1h-1zM0 12h3v1h-3zM4 12h3v1h-3zM8 12h5v1h-5zM14 12h1v1h-1zM16 12h2v1h-2zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h3v1h-3zM0 13h4v1h-4zM11 13h1v1h-1zM14 13h3v1h-3zM18 13h2v1h-2zM22 13h2v1h-2zM25 13h2v1h-2zM28 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h5v1h-5zM23 14h3v1h-3zM27 14h2v1h-2zM0 15h3v1h-3zM4 15h2v1h-2zM7 15h1v1h-1zM10 15h2v1h-2zM13 15h1v1h-1zM19 15h1v1h-1zM24 15h2v1h-2zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM5 16h2v1h-2zM8 16h1v1h-1zM11 16h3v1h-3zM16 16h2v1h-2zM23 16h3v1h-3zM27 16h1v1h-1zM1 17h1v1h-1zM4 17h1v1h-1zM7 17h2v1h-2zM10 17h1v1h-1zM12 17h1v1h-1zM16 17h2v1h-2zM20 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM0 18h1v1h-1zM2 18h2v1h-2zM6 18h3v1h-3zM10 18h1v1h-1zM13 18h4v1h-4zM18 18h1v1h-1zM22 18h2v1h-2zM26 18h1v1h-1zM2 19h2v1h-2zM5 19h1v1h-1zM9 19h1v1h-1zM11 19h4v1h-4zM17 19h2v1h-2zM20 19h4v1h-4zM26 19h2v1h-2zM1 20h1v1h-1zM5 20h2v1h-2zM10 20h1v1h-1zM14 20h1v1h-1zM17 20h11v1h-11zM8 21h2v1h-2zM11 21h1v1h-1zM16 21h1v1h-1zM19 21h2v1h-2zM24 21h2v1h-2zM27 21h2v1h-2zM0 22h7v1h-7zM11 22h2v1h-2zM16 22h2v1h-2zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h4v1h-4zM20 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h3v1h-3zM18 24h1v1h-1zM20 24h9v1h-9zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h3v1h-3zM13 25h2v1h-2zM16 25h2v1h-2zM19 25h1v1h-1zM24 25h2v1h-2zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h3v1h-3zM14 26h3v1h-3zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM25 26h2v1h-2zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h2v1h-2zM16 27h1v1h-1zM18 27h3v1h-3zM22 27h1v1h-1zM24 27h2v1h-2zM27 27h1v1h-1zM0 28h7v1h-7zM9 28h7v1h-7zM18 28h6v1h-6zM27 28h1v1h-1z"/></svg>`;
+const steps = () => ({
+  ios: [L(`<b>Safari</b>-де shabytkzdon.com/pult ашыңыз`, `Откройте shabytkzdon.com/pult в <b>Safari</b>`), L(`«Поделиться» ${I('share')} батырмасын басыңыз`, `Нажмите «Поделиться» ${I('share')}`), L(`«На экран „Домой“» ${I('plus')} таңдап, «Добавить» басыңыз`, `Выберите «На экран „Домой“» ${I('plus')} и нажмите «Добавить»`), L('Экрандағы «Пульт» белгішесін ашып, логиніңізбен бір рет кіріңіз', 'Откройте иконку «Пульт» и один раз войдите своим логином')],
+  android: [L(`<b>Chrome</b>-да shabytkzdon.com/pult ашыңыз`, `Откройте shabytkzdon.com/pult в <b>Chrome</b>`), L(`Жоғарыдағы ${I('dots')} мәзірін басыңыз`, `Нажмите меню ${I('dots')} вверху`), L('«Добавить на главный экран», сосын «Установить» басыңыз', 'Выберите «Добавить на главный экран», затем «Установить»')],
+  pc: [L(`<b>Chrome</b> не <b>Edge</b>-де shabytkzdon.com/pult ашыңыз`, `Откройте shabytkzdon.com/pult в <b>Chrome</b> или <b>Edge</b>`), L(`Мекенжай жолының оң жағындағы орнату белгісін ${I('dl')} басыңыз`, `Нажмите значок установки ${I('dl')} справа в адресной строке`), L('«Установить» басыңыз: пульт жұмыс үстелінде бөлек терезе болып ашылады', 'Нажмите «Установить»: пульт откроется отдельным окном на рабочем столе')]
+})[os];
+const inst = () => `<main class="pg"><div class="hd"><img class="ic" src="/pult/icon-192.png" alt=""><div><h1 class="stl">${L('Шабыт Пульт', 'Шабыт Пульт')}</h1><p class="m">${L('Эфирді бір басып басқарасыз', 'Эфир под рукой, в одно касание')}</p></div></div>
+  <div class="os" role="group" aria-label="${L('Құрылғы', 'Устройство')}">${[['pc', L('Компьютер', 'Компьютер'), 'pc'], ['ios', 'iPhone', 'ph'], ['android', 'Android', 'ph2']].map(([k, n, i]) => `<button type="button" data-a="os" data-v="${k}" aria-pressed="${os === k}">${I(i)}${n}</button>`).join('')}</div>
+  ${ask && os === OS ? `<button class="btn" type="button" data-a="install">${I('dl')}${L('Орнату', 'Установить')}</button>` : `<ol>${steps().map(s => `<li><span>${s}</span></li>`).join('')}</ol>`}
+  ${WV && os === OS ? `<p class="m">${L('Қазір сайт басқа қолданбаның ішінде ашылып тұр. Орнату үшін Chrome-да ашыңыз.', 'Сейчас сайт открыт внутри другого приложения. Для установки откройте его в Chrome.')}</p>` : ''}
+  ${OS === 'pc' && os !== 'pc' ? `<div class="box qr">${QR}<span>${L('Телефон камерасын QR-ға бағыттаңыз, пульт беті ашылады.', 'Наведите камеру телефона на QR, откроется страница пульта.')}</span></div>` : ''}
+  <div class="sp"></div>${os === OS ? `<button class="btn g" type="button" data-a="use">${L('Орнатпай ашу', 'Открыть без установки')}</button>` : ''}
+  <div class="set"><a href="/cab/">${L('Кабинетке', 'В кабинет')}</a>${seg()}</div></main>`;
+const seg = () => `<div class="seg" role="group" aria-label="${L('Тіл', 'Язык')}">${[['kk', 'ҚАЗ'], ['ru', 'РУС']].map(([v, n]) => `<button type="button" data-a="lang" data-v="${v}" aria-pressed="${lang === v}">${n}</button>`).join('')}</div>`;
+
+/* ---------- sign-in ---------- */
+const login = () => `<main class="pg"><div class="hd"><img class="ic" src="/pult/icon-192.png" alt=""><div><h1 class="stl">${L('Пультке кіру', 'Вход в пульт')}</h1><p class="m">${L('Шабыт кабинетінің логині мен құпиясөзі', 'Логин и пароль от кабинета Шабыт')}</p></div></div>
+  <form id="lf"><label>${L('Логин', 'Логин')}<input name="login" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label><label>${L('Құпиясөз', 'Пароль')}<input name="password" type="password" autocomplete="current-password" required></label><p class="err" id="le" role="alert" hidden></p><button class="btn">${L('Кіру', 'Войти')}</button></form>
+  <p class="m"><a href="/account/">${L('Тіркелу не құпиясөзді қалпына келтіру', 'Регистрация и восстановление пароля')}</a></p><div class="sp"></div><div class="set"><span></span>${seg()}</div></main>`;
+
+/* ---------- the remote ---------- */
+const W = () => [['top', L('Топ донатерлер', 'Топ донатеров')], ['goal', L('Мақсат', 'Цель')], ['info', L('Kaspi және контактілер', 'Kaspi и контакты')], ['last', L('Соңғы донаттар', 'Последние донаты')], ['ticker', L('Жүгіртпе жол', 'Бегущая строка')], ['text', L('Мәтін', 'Текст')], ['music', L('Музыка', 'Музыка')]];
+const vLive = () => { const r = R || {}, l = r.last, v = r.vol ?? 60;
+  const B = [['skip', '', 'skip', L('Алертті өткізу', 'Пропустить алерт'), 'red'], ['rep', '', 'rep', L('Соңғысын қайталау', 'Повторить последний'), ''], ['mute', '', r.mute ? 'mut' : 'snd', r.mute ? L('Дыбыс өшірулі', 'Звук выключен') : L('Дыбысты өшіру', 'Выключить звук'), r.mute ? 'on' : ''], ['show', 'info', 'card', L('Kaspi-ді 10 с көрсету', 'Показать Kaspi 10 с'), '']];
+  return `<div class="last">${l ? `<span><span class="n">${esc(l.d)}</span><span class="t">${l.m ? esc(l.m) : L('соңғы донат', 'последний донат')}</span></span><b>${tg(l.a)}</b>` : `<span class="t">${R ? L('Әлі донат жоқ', 'Донатов ещё нет') : L('Жүктеліп жатыр…', 'Загрузка…')}</span>`}</div>
+  <div class="keys">${B.map(([a, w, i, n, c], k) => `<button class="key ${c}" type="button" data-a="${a}" ${w ? `data-v="${w}"` : ''} ${a === 'mute' ? `aria-pressed="${!!r.mute}"` : ''}><i class="hx">${I(i)}</i><span>${n}</span><kbd>${k + 1}</kbd></button>`).join('')}</div>
+  <label class="vol" title="${L('Алерт дыбысы', 'Громкость алертов')}">${I('snd')}<span class="led"><input type="range" data-r="vol" min="0" max="100" step="5" value="${v}" style="--p:${v}%" aria-label="${L('Алерт дыбысы', 'Громкость алертов')}"></span><b>${v}%</b></label>
+  ${OS === 'pc' && window.documentPictureInPicture ? `<button class="btn g pinb" type="button" data-a="pin">${I('pin')}${L('Ойынның үстінде ұстау', 'Держать поверх игры')}</button>` : ''}`; };
+const vWid = () => { const r = R || {}, o = r.obs || {}; return W().sort((a, b) => !!o[b[0]] - !!o[a[0]]).map(([w, n]) => { const v = (r.vis || {})[w] !== false; return `<div class="row ${o[w] && v ? 'live' : ''}"><span><span class="n">${n}</span><span class="t">${o[w] ? (v ? L('стримде көрініп тұр', 'видно на стриме') : L('жасырылған', 'скрыто')) : L('OBS-та ашылмаған', 'не открыт в OBS')}</span></span><button class="ten" type="button" data-a="show" data-v="${w}" ${o[w] && !v ? '' : 'disabled'} aria-label="${n}: ${L('10 секунд көрсету', 'показать 10 секунд')}">10 с</button><button class="sw" type="button" role="switch" aria-checked="${v}" aria-label="${n}" data-a="vis" data-v="${w}"></button></div>`; }).join(''); };
+const vMus = () => { const M = R && R.music; if (!R) return ''; if (!M) return `<div class="box"><h2>${L('Музыка', 'Музыка')}</h2><p class="m">${L('Музыканы басқару PRO тарифінде ашылады.', 'Управление музыкой доступно в PRO.')}</p></div>`; const N = M.now;
+  return `<div class="box"><h2>${L('Музыка', 'Музыка')}</h2>${N ? `<p><b>${esc(N.title || N.vid)}</b>${N.donor ? `<br><small>${esc(N.donor)}</small>` : ''}</p>` : `<p class="m">${L('Қазір ештеңе ойнап тұрған жоқ', 'Сейчас ничего не играет')}</p>`}${M.n ? `<small>${L('Кезекте', 'В очереди')}: ${M.n}</small>` : ''}</div><div class="mk"><button class="btn g" type="button" data-a="mu" data-v="${M.paused ? 'resume' : 'pause'}" ${N ? '' : 'disabled'}>${I(M.paused ? 'play' : 'pause')}${M.paused ? L('Жалғастыру', 'Продолжить') : L('Пауза', 'Пауза')}</button><button class="btn g" type="button" data-a="mu" data-v="skip" ${N ? '' : 'disabled'}>${I('next')}${L('Келесі ән', 'Следующая')}</button></div>`; };
+const vSet = () => `<div class="box"><div class="set"><span>${L('Тіл', 'Язык')}</span>${seg()}</div>${OS !== 'pc' && 'wakeLock' in navigator ? `<div class="set"><span>${L('Экран сөнбесін', 'Не гасить экран')}</span><button class="sw" type="button" role="switch" aria-checked="${wantLock}" aria-label="${L('Экран сөнбесін', 'Не гасить экран')}" data-a="wake"></button></div>` : ''}<div class="set"><a class="btn g" style="flex:1" href="/cab/" target="_blank" rel="noopener">${L('Кабинетті ашу', 'Открыть кабинет')}</a><button class="btn g" type="button" data-a="out">${L('Шығу', 'Выйти')}</button></div></div>`;
+const V = { live: vLive, wid: vWid, mus: vMus, set: vSet };
+const app = () => `<div id="app"><header class="top"><img src="/pult/icon-192.png" alt=""><b class="stl">Пульт</b><span class="st" id="st" role="status"></span></header>${Object.keys(V).map(k => `<section class="pan" id="p-${k}" ${tab === k ? '' : 'hidden'}></section>`).join('')}<nav class="tabs" role="tablist">${[['live', L('Эфир', 'Эфир')], ['wid', L('Виджеттер', 'Виджеты')], ['mus', L('Музыка', 'Музыка')], ['set', L('Баптау', 'Настройки')]].map(([k, n]) => `<button type="button" role="tab" data-a="tab" data-v="${k}" aria-selected="${tab === k}">${I(k)}${n}</button>`).join('')}</nav></div>`;
+const fill = () => { // only what changed is redrawn, so a finger on the slider is not interrupted
+  if (!$('#app')) return; const D = pip && !pip.closed ? pip.document : null;
+  for (const k of Object.keys(V)) { const h = V[k](); for (const e of [$('#p-' + k), k === 'live' && D && D.getElementById('p-live')]) if (e && e._h !== h && !(k === 'live' && busyVol)) { const f = e.ownerDocument.activeElement, a = f && e.contains(f) && f.dataset.a, v = a && f.dataset.v; e.innerHTML = h; e._h = h; if (a) { const n = [...e.querySelectorAll(`[data-a=${a}]`)].find(x => !v || x.dataset.v === v); n && n.focus({ preventScroll: true }); } } }
+  const n = R ? Object.values(R.obs).reduce((a, x) => a + x, 0) : 0, s = $('#st'), c = 'st ' + (bad ? 'bad' : n ? 'on' : ''), t = bad ? L('Байланыс жоқ', 'Нет связи') : !R ? '…' : n ? L(`OBS: ${n} виджет`, `OBS: виджетов ${n}`) : L('OBS қосылмаған', 'OBS не подключён'); if (s.className !== c || s.textContent !== t) { s.className = c; s.innerHTML = '<i></i>' + t; }
+};
+const draw = () => { document.documentElement.lang = lang; document.documentElement.className = OS; const s = screen === 'inst' ? 'inst' : tok ? 'app' : 'login'; $('#root').innerHTML = { inst, login, app }[s](); if (s === 'app') { fill(); load(); } };
+let seq = 0; // an answer that started before the latest press is dropped
+const load = async () => { if (!tok || !$('#app')) return; const n = seq; try { const r = await call('GET', '/c/api/remote'); bad = false; if (n === seq) R = r; } catch (e) { bad = e.code !== 'auth'; } fill(); };
+const wake = async () => { try { if (OS !== 'pc' && wantLock && $('#app') && !document.hidden && 'wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } else if (!wantLock && lock) await lock.release(); } catch (e) { } };
+setInterval(() => { if (!document.hidden || (pip && !pip.closed)) load(); }, 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { load(); wake(); } });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; if (screen === 'inst') draw(); });
+addEventListener('appinstalled', () => { ask = null; toast(L('Орнатылды', 'Установлено')); if (screen === 'inst') draw(); });
+
+const act = async (a, v) => {
+  if (a === 'os') { os = v; return draw(); }
+  if (a === 'lang') { lang = v; ls('shabyt-lang', v); return draw(); }
+  if (a === 'use') { screen = 'app'; draw(); return wake(); }
+  if (a === 'install') { const p = ask; if (!p) return; ask = null; p.prompt(); try { await p.userChoice; } catch (e) { } return draw(); }
+  if (a === 'tab') { tab = v; for (const k of Object.keys(V)) $('#p-' + k).hidden = k !== v; document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v)); return; }
+  if (a === 'wake') { wantLock = !wantLock; ls('pult-awake', wantLock ? '1' : '0'); await wake(); return fill(); }
+  if (a === 'out') { tok = ''; R = null; ls('shabyt-token', null); try { caches.delete('shb-relay'); } catch (e) { } if (pip) pip.close(); return draw(); }
+  if (a === 'pin') return pin();
+  buzz(); wake();
+  try {
+    if (a === 'skip' || a === 'rep') { const r = await call('POST', '/c/api/alert-' + (a === 'skip' ? 'skip' : 'replay'), {}); return toast(!r.listeners ? L('OBS-та виджет ашық емес', 'Виджеты в OBS не открыты') : a === 'skip' ? L('Алерт өткізілді', 'Алерт пропущен') : L('Соңғы донат қайталанды', 'Последний донат повторён')); }
+    if (!R) return;
+    if (a === 'show') { if (!R.obs[v]) return toast(L('Бұл виджет OBS-та ашылмаған', 'Этот виджет не открыт в OBS')); if (R.vis[v] !== false) return toast(L('Виджет онсыз да көрініп тұр', 'Виджет и так виден')); }
+    seq++;
+    if (a === 'mu') { await call('POST', '/c/api/music/' + v, {}); return load(); }
+    const b = a === 'mute' ? { mute: !R.mute } : a === 'vis' ? { w: v, on: R.vis[v] === false } : { w: v, sec: 10 };
+    R = await call('POST', '/c/api/remote', b); seq++; bad = false; fill();
+    if (a === 'show') toast(L('10 секунд көрсетемін', 'Показываю 10 секунд'));
+  } catch (e) { toast(why(e)); }
+};
+const wire = D => {
+  D.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) act(b.dataset.a, b.dataset.v); });
+  D.addEventListener('input', e => { if (e.target.dataset.r === 'vol') { busyVol = 1; const v = +e.target.value; e.target.style.setProperty('--p', v + '%'); e.target.closest('.vol').querySelector('b').textContent = v + '%'; } });
+  D.addEventListener('change', async e => { if (e.target.dataset.r !== 'vol') return; const v = +e.target.value; seq++; try { R = await call('POST', '/c/api/remote', { vol: v }); seq++; } catch (er) { toast(why(er)); } busyVol = 0; fill(); });
+  D.addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || !$('#app') || /^(text|password)$/.test(e.target.type || '')) return; if (!/^[1-4]$/.test(e.key)) return; const b = D.querySelectorAll('#p-live .key')[e.key - 1]; if (!b || b.disabled) return; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 160); act(b.dataset.a, b.dataset.v); });
+};
+wire(document);
+document.addEventListener('submit', async e => { if (e.target.id !== 'lf') return; e.preventDefault(); const f = e.target, b = f.querySelector('button'), er = $('#le'); b.disabled = true; er.hidden = true; try { const r = await call('POST', '/login', { login: f.elements.login.value.trim(), password: f.elements.password.value }); tok = r.token; ls('shabyt-token', tok); draw(); wake(); } catch (x) { er.textContent = why(x); er.hidden = false; b.disabled = false; } });
+// a small window that stays above the others (Chrome and Edge on a computer)
+const pin = async () => { try {
+  if (pip && !pip.closed) return pip.close();
+  pip = await documentPictureInPicture.requestWindow({ width: 330, height: 330 });
+  const d = pip.document; d.head.append(document.querySelector('style').cloneNode(true)); d.documentElement.className = 'pc'; d.documentElement.lang = lang; d.title = 'Пульт'; d.body.className = 'mini'; d.body.innerHTML = '<section class="pan" id="p-live"></section><div id="toast" role="status"></div>';
+  wire(d); pip.addEventListener('pagehide', () => { pip = null; }); fill();
+} catch (e) { pip = null; toast(L('Бұл браузер мұны қолдамайды', 'Браузер это не поддерживает')); } };
+draw(); wake();
+})();
+</script>
+</body>
+</html>
