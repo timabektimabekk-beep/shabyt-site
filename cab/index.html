@@ -38,8 +38,8 @@ a:focus-visible{outline:3px solid #e9b94e;outline-offset:3px}
 (async () => {
   const API = 'https://shabyt-api.timabektimabekk.workers.dev';
   let kk = false; try { kk = localStorage.getItem('shabyt-lang') === 'kk'; } catch (e) { }
-  const T = kk ? { h: 'Кабинет ашылып жатыр…', p: 'Бір-екі секунд', nb: 'Бұл браузер қолдамайды', nbp: 'Chrome, Edge, Safari немесе Yandex браузерінің жаңа нұсқасын қолданыңыз.', nc: 'Қосылу мүмкін болмады', ncp: 'Интернетті тексеріп, қайталаңыз.', again: 'Қайталау', acc: 'Кіру' }
-                 : { h: 'Открываем кабинет…', p: 'Пара секунд', nb: 'Браузер не поддерживается', nbp: 'Используйте свежий Chrome, Edge, Safari или Яндекс Браузер.', nc: 'Не удалось подключиться', ncp: 'Проверьте интернет и повторите.', again: 'Повторить', acc: 'Войти' };
+  const T = kk ? { h: 'Кабинет ашылып жатыр…', p: 'Бір-екі секунд', nb: 'Бұл браузер қолдамайды', nbp: 'Chrome, Edge, Safari немесе Yandex браузерінің жаңа нұсқасын қолданыңыз.', nc: 'Қосылу мүмкін болмады', ncp: 'Интернетті тексеріп, қайталаңыз.', again: 'Қайталау', acc: 'Кіру', code: 'Себеп' }
+                 : { h: 'Открываем кабинет…', p: 'Пара секунд', nb: 'Браузер не поддерживается', nbp: 'Используйте свежий Chrome, Edge, Safari или Яндекс Браузер.', nc: 'Не удалось подключиться', ncp: 'Проверьте интернет и повторите.', again: 'Повторить', acc: 'Войти', code: 'Причина' };
   if (kk) { document.documentElement.lang = 'kk'; document.getElementById('h').textContent = T.h; document.getElementById('p').textContent = T.p; }
   const show = (h, p, links) => { document.getElementById('c').innerHTML = `<h1>${h}</h1><p>${p}</p>${links}`; };
   const back = `<a href="/cab/">${T.again}</a><a class="g" href="/account/">${T.acc}</a>`;
@@ -52,9 +52,12 @@ a:focus-visible{outline:3px solid #e9b94e;outline-offset:3px}
     if (n.length > 2) return show(T.nc, T.ncp, back);
   }
   if (!('serviceWorker' in navigator) || !window.caches) return show(T.nb, T.nbp, `<a class="g" href="/account/">${T.acc}</a>`);
+  // a weak connection or a busy server: four tries before giving up, then the reason is shown
+  let why = '';
+  const get = async (u, o, n = 0) => { try { const r = await fetch(u, o); if (r.status >= 500 || r.status === 429) { why = 'HTTP ' + r.status; throw new Error(why); } return r; } catch (e) { if (!/^HTTP/.test(why)) why = navigator.onLine === false ? 'offline' : 'network'; if (n >= 3) throw e; await new Promise(z => setTimeout(z, 600 + n * 1400)); return get(u, o, n + 1); } };
   const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
   try {
-    const r = await fetch(API + '/me', { headers: { Authorization: 'Bearer ' + tok } });
+    const r = await get(API + '/me', { headers: { Authorization: 'Bearer ' + tok } });
     if (r.status === 401 || r.status === 403) { try { localStorage.removeItem('shabyt-token'); } catch (e) { } return location.replace('/account/'); }
     const me = await r.json();
     // inside the Shabyt Android app: give the app its own key, so it can send Kaspi notifications to this account
@@ -75,7 +78,7 @@ a:focus-visible{outline:3px solid #e9b94e;outline-offset:3px}
     if (nw) await new Promise(res => { const t = setTimeout(res, 6000); nw.addEventListener('statechange', () => { if (nw.state === 'activated') { clearTimeout(t); res(); } }); });
     await navigator.serviceWorker.ready;
     location.replace('/cab/app/' + location.hash);
-  } catch (e) { show(T.nc, T.ncp, back); }
+  } catch (e) { show(T.nc, T.ncp + (why ? `<br><small style="opacity:.6">${T.code}: ${why}</small>` : ''), back); }
 })();
 </script>
 </body>

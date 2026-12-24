@@ -18,6 +18,9 @@ const page = (title, text, status) => new Response(`<!doctype html><html lang="k
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#061820;color:#e8f6fa;font:16px/1.5 system-ui,sans-serif;padding:20px;text-align:center}div{max-width:460px}h1{font-size:22px}a{display:inline-block;margin:6px;padding:12px 18px;border-radius:12px;background:#fec50c;color:#3a2a00;font-weight:700;text-decoration:none}a.g{background:transparent;color:#e8f6fa;border:2px solid #1d4352}</style></head>
 <body><div><h1>${title}</h1><p>${text}</p><a href="/cab/">Қайталау · Повторить</a><a class="g" href="/account/">Кабинет</a></div></body></html>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
+// a weak connection: reading is tried three times (saving is not repeated, it may already have gone through)
+const get = async (u, o, n = 0) => { try { const r = await fetch(u, o); if (r.status >= 502 && n < 2) throw new Error('busy'); return r; } catch (e) { if (n >= 2) throw e; await new Promise(z => setTimeout(z, 500 + n * 1200)); return get(u, o, n + 1); } };
+
 async function handle(req) {
   const u = new URL(req.url), p = u.pathname, nav = req.mode === 'navigate', tok = await token();
   // no saved session (the phone may have cleared it): back to /cab/, which saves it again from the browser and reopens the cabinet
@@ -25,7 +28,7 @@ async function handle(req) {
   const auth = { Authorization: 'Bearer ' + tok };
   try {
     if (p === '/cab/app' || p.startsWith('/cab/app/')) { // the panel itself
-      const r = await fetch(API + '/ui/cabinet.html', { cache: 'no-cache' });
+      const r = await get(API + '/ui/cabinet.html', { cache: 'no-cache' });
       if (!r.ok) throw new Error('ui');
       let html = await r.text();
       // the owner also gets a link to the admin panel (the API says who is the admin)
@@ -39,7 +42,7 @@ async function handle(req) {
     if (p.startsWith('/api/') || p.startsWith('/media/')) {
       const init = { method: req.method, headers: { ...auth } };
       if (!['GET', 'HEAD'].includes(req.method)) { init.body = await req.arrayBuffer(); const ct = req.headers.get('Content-Type'); if (ct) init.headers['Content-Type'] = ct; }
-      const r = await fetch(API + '/c' + p + u.search, init);
+      const r = await (req.method === 'GET' ? get : fetch)(API + '/c' + p + u.search, init);
       return new Response(r.body, { status: r.status, headers: { 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream', 'Cache-Control': 'no-store' } });
     }
   } catch (e) {
