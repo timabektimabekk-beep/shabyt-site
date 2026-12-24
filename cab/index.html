@@ -49,12 +49,34 @@ a:focus-visible{outline:3px solid #e9b94e;outline-offset:3px}
   if (new URLSearchParams(location.search).has('again')) {
     let n = []; try { n = JSON.parse(sessionStorage.getItem('shb-again') || '[]').filter(x => Date.now() - x < 30000); } catch (e) { }
     n.push(Date.now()); try { sessionStorage.setItem('shb-again', JSON.stringify(n)); } catch (e) { }
-    if (n.length > 2) return show(T.nc, T.ncp, back);
+    if (n.length > 1) try { sessionStorage.setItem('shb-direct', '1'); } catch (e) { } // the phone keeps losing it: open without the service worker
+    if (n.length > 3) return show(T.nc, T.ncp, back);
   }
-  if (!('serviceWorker' in navigator) || !window.caches) return show(T.nb, T.nbp, `<a class="g" href="/account/">${T.acc}</a>`);
   // a weak connection or a busy server: four tries before giving up, then the reason is shown
   let why = '';
   const get = async (u, o, n = 0) => { try { const r = await fetch(u, o); if (r.status >= 500 || r.status === 429) { why = 'HTTP ' + r.status; throw new Error(why); } return r; } catch (e) { if (!/^HTTP/.test(why)) why = navigator.onLine === false ? 'offline' : 'network'; if (n >= 3) throw e; await new Promise(z => setTimeout(z, 600 + n * 1400)); return get(u, o, n + 1); } };
+  const J = (o, s) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json' } });
+  // the way in without a service worker (some phones and browsers cannot start it): this page itself becomes the cabinet,
+  // and its /api/ and /media/ requests go to the streamer's own data with the site's session
+  const direct = async me => {
+    const text = async u => { const r = await get(u, { cache: 'no-cache' }); if (!r.ok) throw new Error('ui'); return r.text(); };
+    const js = ['app.js', 'fx.js'];
+    let [html, ...src] = await Promise.all([text(API + '/ui/cabinet.html'), ...js.map(f => text(API + '/static/' + f))]);
+    const b = 'color:#e8f6fa;text-decoration:none;padding:6px 10px;border:1px solid #1d4352;border-radius:10px';
+    const bar = `<div id="shb-bar" style="display:flex;gap:6px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:6px 12px;background:#061820;font:600 13px/1.4 system-ui,sans-serif">${me && me.user && me.user.admin ? `<a href="/admin/" style="${b};background:#fec50c;color:#3a2a00;border-color:#fec50c">★ Админ панель</a>` : ''}<a href="/account/?stay=1" style="${b}">Тариф · Төлем / Оплата</a><a href="/account/" onclick="try{localStorage.removeItem('shabyt-token');caches.delete('shb-relay')}catch(e){}" style="${b}">Шығу / Выйти</a></div>`;
+    js.forEach((f, i) => { html = html.replace(`<script src="/static/${f}"></scr` + 'ipt>', () => '<script>' + src[i].replace(/<\/script/gi, '<\\/script') + '</scr' + 'ipt>'); });
+    html = html.replace(/(src|href)="\/(w|static)\//g, (m, a, d) => `${a}="${API}/${d}/`).replace(/<body([^>]*)>/i, m => m + bar);
+    const real = window.fetch.bind(window), read = async (u, o, n = 0) => { try { const r = await real(u, o); if (r.status >= 502 && n < 2) throw new Error('busy'); return r; } catch (e) { if (n >= 2) throw e; await new Promise(z => setTimeout(z, 500 + n * 1200)); return read(u, o, n + 1); } };
+    window.fetch = async (q, o = {}) => {
+      const u = new URL(typeof q === 'string' ? q : q.url || String(q), location.href);
+      if (u.origin !== location.origin || !/^\/(api|media)\//.test(u.pathname)) return real(q, o);
+      let tk = ''; try { tk = localStorage.getItem('shabyt-token') || ''; } catch (e) { }
+      if (!tk) return J({ error: 'auth' }, 401);
+      const method = (o.method || 'GET').toUpperCase(), h = new Headers(o.headers || {}); h.set('Authorization', 'Bearer ' + tk);
+      try { return await (method === 'GET' ? read : real)(API + '/c' + u.pathname + u.search, { method, headers: h, body: o.body, cache: 'no-store' }); } catch (e) { return J({ error: 'net' }, 502); }
+    };
+    document.open(); document.write(html); document.close();
+  };
   const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
   try {
     const r = await get(API + '/me', { headers: { Authorization: 'Bearer ' + tok } });
@@ -67,17 +89,25 @@ a:focus-visible{outline:3px solid #e9b94e;outline-offset:3px}
         if (k.token) ShabytAndroid.setToken(k.token, k.login);
       }
     } catch (e) { }
-    // the cabinet's service worker reads the session from here: write it and check it is there before opening the cabinet
-    const c = await caches.open('shb-relay');
-    await c.put('/cab/__token', new Response(tok));
-    const saved = await c.match('/cab/__token');
-    if (!saved || (await saved.text()) !== tok) throw new Error('cache');
-    const reg = await navigator.serviceWorker.register('/cab/sw.js', { scope: '/cab/', updateViaCache: 'none' });
-    try { await wait(reg.update(), 5000); } catch (e) { } // look for a newer cabinet, but do not hang on a slow network
-    const nw = reg.installing || reg.waiting; // a newer service worker: let it take over before the cabinet opens
-    if (nw) await new Promise(res => { const t = setTimeout(res, 6000); nw.addEventListener('statechange', () => { if (nw.state === 'activated') { clearTimeout(t); res(); } }); });
-    await navigator.serviceWorker.ready;
-    location.replace('/cab/app/' + location.hash);
+    let skip = !('serviceWorker' in navigator) || !window.caches; try { skip = skip || sessionStorage.getItem('shb-direct') === '1'; } catch (e) { }
+    if (!skip) try {
+      const start = async () => {
+        // the cabinet's service worker reads the session from here: write it and check it is there before opening the cabinet
+        const c = await caches.open('shb-relay');
+        await c.put('/cab/__token', new Response(tok));
+        const saved = await c.match('/cab/__token');
+        if (!saved || (await saved.text()) !== tok) throw new Error('cache');
+        const reg = await navigator.serviceWorker.register('/cab/sw.js', { scope: '/cab/', updateViaCache: 'none' });
+        try { await wait(reg.update(), 5000); } catch (e) { } // look for a newer cabinet, but do not hang on a slow network
+        const nw = reg.installing || reg.waiting; // a newer service worker: let it take over before the cabinet opens
+        if (nw) await new Promise(res => { const t = setTimeout(res, 6000); nw.addEventListener('statechange', () => { if (nw.state === 'activated') { clearTimeout(t); res(); } }); });
+        await navigator.serviceWorker.ready;
+        return 1;
+      };
+      if (await wait(start(), 14000) !== 1) throw new Error('slow');
+      return location.replace('/cab/app/' + location.hash);
+    } catch (e) { try { sessionStorage.setItem('shb-direct', '1'); } catch (x) { } }
+    await direct(me);
   } catch (e) { show(T.nc, T.ncp + (why ? `<br><small style="opacity:.6">${T.code}: ${why}</small>` : ''), back); }
 })();
 </script>
