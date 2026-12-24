@@ -57,7 +57,7 @@ h2{margin:0 0 12px;font:700 17px/1.25 Unbounded,sans-serif;letter-spacing:.01em}
 .chip.main{background:var(--ink);color:#08131b;border-color:transparent}
 .chip[class*=s-] svg{width:20px;height:20px;padding:3px;border-radius:7px;color:#fff;box-sizing:content-box;margin-left:-6px}
 .s-tiktok svg{background:#000;box-shadow:-1px -1px 0 #25f4ee,1px 1px 0 #fe2c55}.s-youtube svg{background:#ff0000}.s-twitch svg{background:#9146ff}.s-vk svg{background:#0077ff}
-.s-whatsapp svg{background:#25d366}.s-telegram svg{background:#229ed9}.s-instagram svg{background:radial-gradient(circle at 30% 110%,#fdf497 0,#fd5949 45%,#d6249f 60%,#285aeb 90%)}.s-kick svg{background:#53fc18;color:#000!important}
+.s-whatsapp svg{background:#25d366}.s-telegram svg{background:#229ed9}.s-instagram svg{background:radial-gradient(circle at 30% 110%,#fdf497 0,#fd5949 45%,#d6249f 60%,#285aeb 90%)}.s-kick svg{background:#53fc18;color:#000!important}.s-discord svg{background:#5865f2}
 /* Kaspi */
 .kaspi{background:linear-gradient(160deg,rgba(241,70,53,.22),rgba(14,30,40,.75) 55%);border-color:rgba(241,70,53,.45)}
 .kh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -261,6 +261,7 @@ html.p3d .bar{height:20px;border-radius:99px;background:rgba(0,0,0,.45);box-shad
 html.p3d .bar i{border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 60%,#fff),var(--c) 50%,color-mix(in srgb,var(--c) 60%,#000));box-shadow:0 0 18px var(--c),inset 0 2px 0 rgba(255,255,255,.5)}
 html.p3d .top li.r1{background:linear-gradient(90deg,rgba(255,209,92,.22),transparent)}
 html.p3d .share button{border-radius:16px}
+.p3-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(hover:none){.p3-don{transform:none!important}}
 .p3-vid{background:transparent}
 @media(prefers-reduced-motion:reduce){.p3-av i,.p3-go .fc::after,.p3-live::before{animation:none!important}}
@@ -328,7 +329,8 @@ html.p3d .share button{border-radius:16px}
     instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
     kick: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h6v4.5h2.2V5.2h2.3V3h7.2v6.5h-2.3v2.3h-2.3v.4h2.3v2.3h2.3V21h-7.2v-2.2h-2.3v-2.3H9V21H3z"/></svg>'
   };
-  const SN = { tiktok: 'TikTok', youtube: 'YouTube', twitch: 'Twitch', vk: 'VK', whatsapp: 'WhatsApp', telegram: 'Telegram', instagram: 'Instagram', kick: 'Kick' };
+  IC.discord = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4.5" height="6.5" rx="2"/><rect x="16.5" y="13" width="4.5" height="6.5" rx="2"/></svg>'; // our own headset sign
+  const SN = { tiktok: 'TikTok', youtube: 'YouTube', twitch: 'Twitch', vk: 'VK', whatsapp: 'WhatsApp', telegram: 'Telegram', instagram: 'Instagram', kick: 'Kick', discord: 'Discord' };
   const tint = c => { const h = (c || '#22c3dd').replace('#', ''), n = parseInt(h, 16); const r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
     // a second colour for the gradients: the same colour turned round the wheel
     const max = Math.max(r, g, b) / 255, min = Math.min(r, g, b) / 255, l = (max + min) / 2, d = max - min; let hh = 0;
@@ -347,14 +349,15 @@ html.p3d .share button{border-radius:16px}
   const page3d = x => {
     const d = D, p = P3[lang], ini = ([...String(d.name).trim()][0] || '?').toUpperCase(), medals = ['🥇', '🥈', '🥉'];
     const chips = (d.stream ? `<a class="chip main" href="${esc(d.stream.link)}" target="_blank" rel="noopener nofollow ugc">${IC.play}${x.stream} · ${esc(d.stream.platform)}</a>` : '')
-      + (d.links || []).filter(l => IC[l.k] && /^https:\/\//.test(l.url)).map(l => `<a class="chip s-${l.k}" href="${esc(l.url)}" target="_blank" rel="noopener nofollow ugc">${IC[l.k]}${SN[l.k]}</a>`).join('');
+      + (d.links || []).filter(l => IC[l.k] && /^https:\/\//.test(l.url)).map(l => `<a class="chip s-${l.k}" href="${esc(l.url)}" target="_blank" rel="noopener nofollow ugc">${IC[l.k]}${l.n === '' ? `<span class="p3-vh">${SN[l.k]}</span>` : esc(l.n || SN[l.k])}</a>`).join('');
     const pre = (Array.isArray(d.presets) && d.presets.length ? d.presets : [500, 1000, 2000, 5000]).slice(0, 6);
     const ava = /^data:image\/(jpeg|webp|png);base64,/.test(d.img || '') ? `<span class="pic"><img src="${esc(d.img)}" alt=""></span>` : `<span class="${d.ava ? 'emo' : ''}">${esc(d.ava || ini)}</span>`;
-    const don = d.kaspi ? `<section class="card p3-don" id="p3don"><h2><span class="k" aria-hidden="true">K</span>${x.kTitle}</h2>
-      <div class="p3-num"><span class="p3-lbl">${p.kn}</span><b id="kn">${esc(d.kaspi)}</b><i class="p3-chip" aria-hidden="true"></i></div>
+    const cp = d.cap || {}, mu = d.music && !d.mOff; // the streamer's own captions and switched-off lines
+    const don = d.kOff ? '' : d.kaspi ? `<section class="card p3-don" id="p3don"><h2><span class="k" aria-hidden="true">K</span>${cp.k === '' ? '' : esc(cp.k || x.kTitle)}</h2>
+      <div class="p3-num">${cp.k === '' ? '' : `<span class="p3-lbl">${esc(cp.k || p.kn)}</span>`}<b id="kn">${esc(d.kaspi)}</b><i class="p3-chip" aria-hidden="true"></i></div>
       <button class="p3-go" type="button" id="p3cp"><span class="bk" aria-hidden="true"></span><span class="fc"><span class="ic" aria-hidden="true">⧉</span><span id="p3cpt">${p.cp}</span></span></button>
       <ol class="p3-steps">${x.steps(fmt(d.min || 0)).map(s => `<li><div>${s}</div></li>`).join('')}</ol>
-      ${d.tts != null || d.music ? `<p class="p3-note">${[d.tts != null ? x.tts(fmt(d.tts)) : '', d.music ? x.music(fmt(d.music.min)) : ''].filter(Boolean).join('<br>')}</p>` : ''}</section>`
+      ${d.tts != null || mu ? `<p class="p3-note">${[d.tts != null ? x.tts(fmt(d.tts)) : '', mu ? (cp.m ? `🎵 ${esc(cp.m)}` : x.music(fmt(d.music.min))) : ''].filter(Boolean).join('<br>')}</p>` : ''}</section>`
       : `<section class="card"><p class="none">${x.noKaspi}</p></section>`;
     const goal = d.goal ? (() => { const g = Math.min(100, d.goal.raised / Math.max(1, d.goal.target) * 100);
       return `<section class="card"><div class="gt"><h2>🎯 ${esc(d.goal.title)}</h2><span>${Math.floor(g)}%</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.floor(g)}" aria-label="${x.goal}"><i data-w="${g}"${still ? ` style="width:${g}%"` : ''}></i></div><div class="gs">${x.of(fmt(d.goal.raised), fmt(d.goal.target))}</div></section>`; })() : '';
@@ -444,7 +447,9 @@ html.p3d .share button{border-radius:16px}
     if (e.target.id === 'rt') { state = 'load'; load(); }
   });
 
-  const load = () => fetch(API + '/pub/' + encodeURIComponent(nick) + (new URLSearchParams(location.search).get('pv') === '1' ? '?pv=1' : '')).then(r => r.status === 404 ? 'nf' : r.ok ? r.json() : Promise.reject())
+  // a weak connection: three tries before «could not load»
+  const get = async (u, n = 0) => { try { const r = await fetch(u); if (r.status >= 500 && n < 2) throw 0; return r; } catch (e) { if (n >= 2) throw e; await new Promise(z => setTimeout(z, 700 + n * 1500)); return get(u, n + 1); } };
+  const load = () => get(API + '/pub/' + encodeURIComponent(nick) + (new URLSearchParams(location.search).get('pv') === '1' ? '?pv=1' : '')).then(r => r.status === 404 ? 'nf' : r.ok ? r.json() : Promise.reject())
     .then(j => { if (j === 'nf') { if (!D) { state = 'nf'; render(); } return; } const first = !D; D = j; state = 'ok';
       // keep the page as it is between refreshes, except the numbers
       if (first) render(); else { const y = window.scrollY; still = true; $('m').classList.add('still'); render(); window.scrollTo(0, y); } })
