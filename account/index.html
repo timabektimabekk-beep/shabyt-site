@@ -201,6 +201,43 @@ body:not(.auth3d) .pay-r .btn.gold{min-height:56px;font-size:15px;background:var
 body:not(.auth3d) .btn.kpb{border:0;min-height:58px;font-size:15px;background:linear-gradient(180deg,#ff6a5a,#e2392a);color:#fff;box-shadow:0 12px 30px -12px rgba(241,70,53,.7)}
 .kwait{display:flex;align-items:center;gap:12px;margin:16px 0 0;color:#d3d8dd;font-size:14px}.kwait .pring{width:22px;height:22px}
 </style>
+<style id="acc-v2">
+/* ===== Sign-in and payment: plain readable labels, live checks, and the plan as a gold receipt with a tear-off stub ===== */
+body{font-family:Inter,system-ui,sans-serif}
+.auth3d .auth label{font:600 15px Inter,sans-serif!important;letter-spacing:0!important;color:#e3e8ed}
+.auth3d .auth input{min-height:50px;font:500 16px Inter,sans-serif}.auth3d .auth small.muted{display:block;margin-top:6px;line-height:1.4;font-size:13.5px}
+.pwf{position:relative;display:block}.pwf input{padding-right:54px}
+.eye{position:absolute;right:4px;top:50%;width:44px;height:44px;transform:translateY(-50%);display:grid;place-items:center;border:0;background:none;color:#8f98a2;cursor:pointer}.eye:hover,.eye.on{color:#f1cf7a}.eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.auth3d .auth small.bad{color:#ffab9b}.auth3d .auth small.good{color:#86dfab}
+.auth3d .btn.gold{letter-spacing:.02em;text-transform:none;font-size:17px}.auth3d .btn.gold:disabled{opacity:.6;cursor:progress}
+.auth3d .alt a{font-weight:600}.auth3d .err:empty{display:none}.auth3d .err{line-height:1.4}
+.ivb{display:block;margin:14px 0 4px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#ffe3f0,#ff9ccb);color:#4a0f2c;text-align:left;font-size:15px;line-height:1.4;font-weight:600}.ivb b{display:block;overflow-wrap:anywhere;font:900 22px/1.15 var(--hd)}
+body:not(.auth3d) .ny-br,body:not(.auth3d) .ny-fr,body:not(.auth3d) .ny-o,body:not(.auth3d) .ny-cr{display:none}
+.px{--m:#ffd07a;--ln:rgba(255,228,176,.16);--p:#17130d;--in:#0a0806;--mu:#bbb09c;padding-top:36px;display:grid;gap:18px;color:#fcf6ea}
+.px *{box-sizing:border-box}.px h1,.px h2{text-transform:none!important;letter-spacing:-.01em!important;margin:0;color:#fcf6ea!important}.px h1{font:800 36px/1.05 var(--hd)!important}.px h2{font:700 19px/1.3 var(--hd)!important}
+.pxt{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.pxt h1{flex:1 1 240px}body:not(.auth3d) .pxt a,.px .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border:1px solid #463b2a;border-radius:9px;background:#292117;color:#fcf6ea;font:700 15px Inter,sans-serif;text-decoration:none;cursor:pointer}.pxt a{min-height:44px;font-size:14.5px}.pxt a:hover,.px .b:hover{background:#372d1f}.px :is(a,button):focus-visible{outline:2px solid var(--m);outline-offset:2px}
+.pxg{display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-areas:"o b" "h b";grid-template-rows:auto 1fr;gap:18px;align-items:start}.pxr{grid-area:b}.pxo{grid-area:o}.pxo.pxh{grid-area:h}#h-p2.muted{display:none!important}
+.pxo{display:grid;gap:22px;padding:20px;border:1px solid var(--ln);border-radius:16px;background:var(--p);min-width:0}.pxo>div{display:grid;gap:11px;min-width:0}
+.pxo:not(:has(.pxm)) .pxn{padding-bottom:0;border-bottom:0}.pxn{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px!important;align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--ln)}.pxn span{color:var(--mu);font-size:15px}.pxn b{font:800 20px var(--hd)}.pxn em{font-style:normal;color:var(--mu);font-size:15px;text-align:right}
+.pxm{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pxm button{position:relative;display:grid;gap:4px;padding:14px 16px;border:1px solid #463b2a;border-radius:11px;background:var(--in);color:#fcf6ea;text-align:left;cursor:pointer}.pxm button b{font:800 19px/1.15 var(--hd)}.pxm button span{font:500 15px Inter,sans-serif;color:var(--mu);font-variant-numeric:tabular-nums}.pxm button:hover{border-color:rgba(255,208,122,.6)}.pxm button[aria-pressed=true]{border-color:var(--m);background:rgba(255,208,122,.11);box-shadow:inset 0 0 0 1px var(--m)}.pxm button[aria-pressed=true] span{color:var(--m)}
+.pxp{display:flex;gap:8px}body:not(.auth3d) .px input{flex:1;width:100%;min-width:0;min-height:50px;padding:0 15px;border:1px solid #463b2a;border-radius:9px;background:var(--in);color:#fff;font:500 16px Inter,sans-serif;box-shadow:none}body:not(.auth3d) .px input:focus{border-color:var(--m);outline:none;box-shadow:0 0 0 3px rgba(255,208,122,.16)}body:not(.auth3d) .px label{margin:0;font:600 15px Inter,sans-serif!important;color:#fcf6ea;letter-spacing:0!important}.pxp p{flex:1;margin:0;display:flex;align-items:center;min-height:50px;padding:0 15px;border:1px solid #3d7d58;border-radius:9px;background:rgba(111,220,154,.1);color:#9be6b9;font-weight:600}
+.pxr{--c:#2b1a00;overflow:hidden;color:var(--c);border-radius:18px;background:linear-gradient(118deg,#ffe7ac,#f6c765 45%,#ffdf98 62%,#e9b04a);min-width:0}
+.pxr>div{display:grid;gap:14px;padding:24px}.pxr>div+div{position:relative;border-top:2px dashed rgba(43,26,0,.38)}.pxr>div+div::before,.pxr>div+div::after{content:'';position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:#090a0c}.pxr>div+div::before{left:-13px}.pxr>div+div::after{right:-13px}
+.pxr dl{margin:0;display:grid;gap:9px}.pxr dl>div{display:flex;justify-content:space-between;gap:14px;font-size:16px;font-weight:500}.pxr dt{opacity:.8}.pxr dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.pxr small{font-size:15px;font-weight:600;opacity:.82}.pxs{font:900 58px/.95 var(--hd);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.pxr p{margin:0;font-size:15px;line-height:1.5;font-weight:500}
+body:not(.auth3d) .pxr .b,.pxr .g{width:100%;min-height:56px;border-color:var(--c);background:var(--c);color:#fff;font-size:16.5px}.pxr .b:hover{background:#4a2f05}body:not(.auth3d) .pxr .g{background:none;color:var(--c);min-height:46px;font-size:15px}body:not(.auth3d) .pxr .g:hover{background:rgba(43,26,0,.08)}body:not(.auth3d) .pxr .k{background:#e2392a;border-color:#e2392a}body:not(.auth3d) .pxr .k:hover{background:#c92c1e}
+body:not(.auth3d) .pxr label{color:var(--c)}body:not(.auth3d) .pxr input{background:rgba(255,255,255,.5);border-color:rgba(43,26,0,.45);color:var(--c)}body:not(.auth3d) .pxr input::placeholder{color:rgba(43,26,0,.62)}body:not(.auth3d) .pxr input:focus{border-color:var(--c);background:rgba(255,255,255,.72);box-shadow:0 0 0 3px rgba(43,26,0,.18)}body:not(.auth3d) .pxr a:not(.b){color:var(--c);font-weight:700}.pxl{padding:0;border:0;background:none;color:inherit;font:600 15px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px;justify-self:start}
+.pxc{display:grid;gap:5px;padding:16px;border-radius:12px;background:rgba(255,255,255,.42)}.pxc b{font:900 25px/1.2 var(--hd);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.pxc span{font-weight:600;font-size:15.500px}.pxc .b{margin-top:8px}
+.pxq{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center}.pxq i{display:block;padding:5px;border-radius:10px;background:#fff}.pxq svg{display:block;width:100%;height:auto}
+.pxw{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}.pxw i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);animation:pxw 1.3s ease-in-out infinite}@keyframes pxw{50%{transform:scale(.5);opacity:.45}}
+.pxh ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:12px}.pxh li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;font-size:15.500px;line-height:1.5}.pxh li::before{content:counter(n);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,208,122,.15);color:var(--m);font:800 15px var(--hd)}.pxh li.ok{color:var(--mu)}.pxh li.ok::before{content:'✓';background:#1d4a32;color:#93e0b2}
+.pxy{border:1px solid var(--ln);border-radius:16px;background:var(--p);overflow:hidden}.pxy h2{padding:16px 20px 12px}.pxy>p{margin:0;padding:0 20px 18px;color:var(--mu)}
+.pxy>div{display:grid;grid-template-columns:110px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:13px 20px;border-top:1px solid var(--ln);font-size:15.500px}.pxy time{color:var(--mu);font-size:14.5px}.pxy b{font:700 17px var(--hd);white-space:nowrap}.pxy em{font-style:normal;padding:4px 10px;border-radius:6px;background:#292117;font-weight:600;font-size:14px}.pxy em.paid{background:#173526;color:#93e0b2}.pxy em.rejected,.pxy em.cancelled{background:#421e1c;color:#ffb3a1}
+@media(max-width:940px){.pxg{grid-template-columns:minmax(0,1fr);grid-template-areas:"o" "b" "h";grid-template-rows:none}}
+@media(max-width:620px){.top .wrap{gap:10px;padding-inline:14px}.px{padding-top:26px}.px h1{font-size:28px!important}.pxt h1{flex-basis:100%}body:not(.auth3d) .pxt a{flex:1;white-space:nowrap;min-height:46px;padding:0 10px}.pxo{padding:16px 14px}.pxm button{padding:12px 13px}.pxm button b{font-size:17.500px}.pxr>div{padding:20px 18px}.pxs{font-size:46px}.pxq{grid-template-columns:104px minmax(0,1fr)}.pxy h2,.pxy>p{padding-inline:14px}.pxy>div{grid-template-columns:minmax(0,1fr) auto;padding:13px 14px}.pxy time{order:-2}.pxy em{order:-1}}
+@media(max-width:899px){body{position:relative;min-height:100vh}.ny-tg.l{position:absolute}}
+@media(prefers-reduced-motion:reduce){.pxw i{animation:none}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -213,7 +250,7 @@ body:not(.auth3d) .btn.kpb{border:0;min-height:58px;font-size:15px;background:li
 <script src="/acc.js"></script>
 <script>
 const T = {
-kk: { site: 'Сайт', logout: 'Шығу', inTitle: 'Кабинетке кіру', inSub: 'Шабыт аккаунтыңызбен кіріңіз.', regTitle: 'Тіркелу', regSub: 'Тегін аккаунт ашыңыз. Бағдарлама осы аккаунтпен қосылады.',
+kk: { site: 'Сайт', logout: 'Шығу', inTitle: 'Кабинетке кіру', inSub: 'Шабыт аккаунтыңызбен кіріңіз.', regTitle: 'Тіркелу', regSub: 'Тегін. Донаттар, алерт және виджеттер бір кабинетте.',
   login: 'Логин', loginHint: '3–24 әріп, сан, _ . -', pass: 'Құпиясөз', pass2: 'Құпиясөзді қайталаңыз', email: 'Email', tt: 'TikTok-каналыңыз', ttHint: 'Сілтеме не @ник. Эфирге шыққанда басты беттегі «Эфирде» тізімінде көрінесіз.', emailHint: 'Бір email-ге тек бір аккаунт ашылады. Құпиясөзді ұмытсаңыз, осы арқылы байланысамыз.',
   doLogin: 'Кіру', doReg: 'Тіркелу', code: 'Поштаға келген код', codeSent: m => `6 таңбалы кодты ${m} поштасына жібердік. «Спам» папкасын да қараңыз.`, doConfirm: 'Растау', resend: 'Кодты қайта жіберу', codeAgain: 'Жаңа код жіберілді', toReg: 'Аккаунт жоқ па? Тіркеліңіз', toLogin: 'Аккаунт бар ма? Кіріңіз', forgot: 'Құпиясөзді ұмыттыңыз ба? Telegram-ға жазыңыз: @shabytkzdon',
   hi: n => `Сәлем, ${n}!`, plan: 'Тариф', free: 'Тегін', std: 'Стандарт', pro: 'PRO', until: d => `${d} дейін`, noUntil: 'Мерзімсіз',
@@ -228,7 +265,7 @@ kk: { site: 'Сайт', logout: 'Шығу', inTitle: 'Кабинетке кір�
   history: 'Төлемдер тарихы', st: { paid: 'Төленді', pending: 'Тексерілуде', rejected: 'Қабылданбады' },
   sec: 'Құпиясөзді өзгерту', oldPass: 'Қазіргі құпиясөз', newPass: 'Жаңа құпиясөз', save: 'Сақтау', saved: 'Сақталды', admin: 'Админ панель →',
   err: { need_tiktok: 'TikTok-каналыңыздың сілтемесін не нигін жазыңыз.', bad_tiktok: 'TikTok сілтемесі не нигі дұрыс емес. Мысалы: https://www.tiktok.com/@ник', bad_promo: 'Мұндай промокод жоқ немесе ол өшірілген.', promo_ended: 'Бұл промокодтың мерзімі бітті.', promo_used: 'Сіз бұл промокодты бұрын қолдандыңыз.', promo_over: 'Бұл промокодтың лимиті бітті.', bad_login: 'Логин 3–24 таңбадан тұруы керек: әріп, сан, _ . -', short_password: 'Құпиясөз кемінде 6 таңба болуы керек.', bad_email: 'Email қате жазылған.', need_email: 'Email жазыңыз: ол міндетті.', bad_code: 'Код қате. Хаттағы кодты тексеріңіз.', code_expired: 'Кодтың мерзімі өтті. «Кодты қайта жіберу» басыңыз.', code_wait: 'Жаңа кодты 1 минуттан кейін сұраңыз.', mail_failed: 'Хат жіберілмеді. Email-ді тексеріп, қайталаңыз.', email_taken: 'Бұл email-мен аккаунт бұрын ашылған. Сол аккаунтпен кіріңіз.', temp_email: 'Уақытша пошта жарамайды. Тұрақты поштаңызды жазыңыз (Gmail, Mail.ru т.б.).', too_many_accounts: 'Бұл желіден бүгін тым көп аккаунт ашылды. Ертең қайталаңыз немесе @shabytkzdon-ға жазыңыз.', login_taken: 'Бұл логин бос емес.', bad_credentials: 'Логин немесе құпиясөз қате.', blocked: 'Аккаунт бұғатталған. @shabytkzdon-ға жазыңыз.', too_many: 'Тым көп әрекет. Біраз күтіп, қайталаңыз.', mismatch: 'Құпиясөздер сәйкес емес.', net: 'Серверге қосылу мүмкін болмады. Интернетті тексеріңіз.', server: 'Сервер қатесі. Кейінірек қайталаңыз.' } },
-ru: { site: 'Сайт', logout: 'Выйти', inTitle: 'Вход в кабинет', inSub: 'Войдите в аккаунт Шабыт.', regTitle: 'Регистрация', regSub: 'Создайте бесплатный аккаунт. Программа подключается к нему.',
+ru: { site: 'Сайт', logout: 'Выйти', inTitle: 'Вход в кабинет', inSub: 'Войдите в аккаунт Шабыт.', regTitle: 'Регистрация', regSub: 'Бесплатно. Донаты, алерты и виджеты в одном кабинете.',
   login: 'Логин', loginHint: '3–24 символа: буквы, цифры, _ . -', pass: 'Пароль', pass2: 'Повторите пароль', email: 'Email', tt: 'Ваш TikTok-канал', ttHint: 'Ссылка или @ник. Когда вы в эфире, вы видны в списке «В эфире» на главной.', emailHint: 'На один email — один аккаунт. По нему свяжемся, если забудете пароль.',
   doLogin: 'Войти', doReg: 'Зарегистрироваться', code: 'Код из письма', codeSent: m => `Мы отправили 6-значный код на ${m}. Проверьте и папку «Спам».`, doConfirm: 'Подтвердить', resend: 'Отправить код ещё раз', codeAgain: 'Новый код отправлен', toReg: 'Нет аккаунта? Зарегистрируйтесь', toLogin: 'Есть аккаунт? Войдите', forgot: 'Забыли пароль? Напишите в Telegram: @shabytkzdon',
   hi: n => `Привет, ${n}!`, plan: 'Тариф', free: 'Бесплатный', std: 'Стандарт', pro: 'PRO', until: d => `до ${d}`, noUntil: 'Бессрочно',
@@ -250,7 +287,7 @@ let view = location.hash === '#forgot' ? 'forgot' : location.hash === '#register
 
 const form = (title, sub, fields, btn, alt) => `<span class="cn3 a" aria-hidden="true">₸</span><span class="cn3 b" aria-hidden="true">₸</span><span class="cn3 c" aria-hidden="true">₸</span><span class="cn3 d" aria-hidden="true">₸</span><section class="auth card" id="ac"><span class="emb" aria-hidden="true"><i></i></span><h1>${title}</h1><p class="muted">${sub}</p>
   <form id="f" novalidate>${fields}<p class="err" id="ferr" role="alert"></p><button class="btn gold full" type="submit">${btn}</button></form>${alt}</section>`;
-const inp = (id, label, type = 'text', extra = '', hint = '') => `<label for="${id}">${label}</label><input id="${id}" type="${type}" ${extra}>${hint ? `<small class="muted">${hint}</small>` : ''}`;
+const inp = (id, label, type = 'text', extra = '', hint = '') => { const f = `<input id="${id}" type="${type}" ${extra}${hint ? ` aria-describedby="h-${id}"` : ''}>`; return `<label for="${id}">${label}</label>${type === 'password' ? `<span class="pwf">${f}<button type="button" class="eye" aria-pressed="false" aria-label="${LANG === 'ru' ? 'Показать пароль' : 'Құпиясөзді көрсету'}">${EYE}</button></span>` : f}${hint ? `<small class="muted" id="h-${id}" data-t="${esc(hint)}">${hint}</small>` : ''}`; };
 
 const FG = {
   kk: { link: 'Құпиясөзді ұмыттыңыз ба?', title: 'Құпиясөзді қалпына келтіру', sub: 'Логиніңізді не email-іңізді жазыңыз — поштаға код жібереміз.', id: 'Логин не email', send: 'Код алу', newp: 'Жаңа құпиясөз', save: 'Құпиясөзді өзгертіп, кіру', sent: m => `Кодты ${m} поштасына жібердік. «Спам» папкасын да қараңыз.`, back: 'Есіңізге түсті ме? Кіру', tg: 'Аккаунтта пошта жоқ па? Telegram-ға жазыңыз: @shabytkzdon', ok: 'Құпиясөз өзгерді', no_account: 'Мұндай логин не email-мен аккаунт табылмады.', no_email: 'Бұл аккаунтқа пошта байланбаған. Telegram-ға жазыңыз: @shabytkzdon', need_login: 'Логин не email жазыңыз.' },
@@ -266,6 +303,90 @@ const TX = {
     kSteps: ['Нажмите «Оплатить через Kaspi» — мы закрепим за вами точную сумму.', 'Оплатите ровно эту сумму по ссылке Kaspi.', 'PRO включится сам в течение минуты — писать никому не нужно.'],
     kGo: 'Оплатить через Kaspi', kOpen: 'Оплатить в Kaspi', kWait: 'Ждём оплату… Страница обновится сама.', kExact: 'Оплатите ровно эту сумму', kWhy: n => `Сумма закреплена за вами на ${n} ч. По точной сумме оплата найдёт вас сама. Если оплатить другую сумму, проверка будет вручную.`, kAlt: 'Хотите оплатить иначе — Telegram:', kDone: 'Оплата получена — PRO включён!' }
 };
+const qrMatrix = text => {
+  const data = [...new TextEncoder().encode(text)];
+  const V = [null, [16, 1], [28, 1], [44, 1], [64, 2], [86, 2], [108, 4]], EC = [0, 10, 16, 26, 18, 24, 16], AL = [0, 0, 18, 22, 26, 30, 34];
+  let ver = 1; while (ver < 7 && V[ver][0] * 8 < 12 + data.length * 8) ver++;
+  if (ver > 6) throw new Error('too long');
+  const [cap, nb] = V[ver], bits = [];
+  const put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >>> i) & 1); };
+  put(4, 4); put(data.length, 8); data.forEach(b => put(b, 8));
+  put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(bits.slice(i, i + 8).reduce((a, b) => a * 2 + b, 0));
+  for (let p = 0; cw.length < cap; p ^= 1) cw.push(p ? 0x11 : 0xEC);
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 255; };
+  const deg = EC[ver], div = new Array(deg).fill(0); div[deg - 1] = 1;
+  for (let i = 0, root = 1; i < deg; i++) { for (let j = 0; j < deg; j++) { div[j] = mul(div[j], root); if (j + 1 < deg) div[j] ^= div[j + 1]; } root = mul(root, 2); }
+  const rs = d => { const r = new Array(deg).fill(0); for (const b of d) { const f = b ^ r.shift(); r.push(0); for (let i = 0; i < deg; i++) r[i] ^= mul(div[i], f); } return r; };
+  const per = cap / nb, blocks = [], ecs = [];
+  for (let b = 0; b < nb; b++) { const d = cw.slice(b * per, (b + 1) * per); blocks.push(d); ecs.push(rs(d)); }
+  const all = []; for (let i = 0; i < per; i++) blocks.forEach(d => all.push(d[i])); for (let i = 0; i < deg; i++) ecs.forEach(e => all.push(e[i]));
+  const n = 17 + 4 * ver, M = [...Array(n)].map(() => new Array(n).fill(false)), F = [...Array(n)].map(() => new Array(n).fill(false));
+  const set = (x, y, v) => { M[y][x] = v; F[y][x] = true; };
+  for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx + dx, y = cy + dy, d = Math.max(Math.abs(dx), Math.abs(dy)); if (x >= 0 && y >= 0 && x < n && y < n) set(x, y, d !== 2 && d !== 4); } };
+  finder(3, 3); finder(n - 4, 3); finder(3, n - 4);
+  if (ver > 1) { const a = AL[ver]; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(a + dx, a + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }
+  const fmt = mask => { const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((d << 10) | r) ^ 0x5412, g = i => ((b >>> i) & 1) === 1;
+    for (let i = 0; i <= 5; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
+    for (let i = 0; i < 8; i++) set(n - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, g(i)); set(8, n - 8, true); };
+  fmt(0);
+  let k = 0;
+  for (let right = n - 1; right >= 1; right -= 2) { if (right === 6) right = 5;
+    for (let v = 0; v < n; v++) for (let j = 0; j < 2; j++) { const x = right - j, up = ((right + 1) & 2) === 0, y = up ? n - 1 - v : v;
+      if (!F[y][x] && k < all.length * 8) { M[y][x] = ((all[k >>> 3] >>> (7 - (k & 7))) & 1) === 1; k++; } } }
+  const MASKS = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+  const apply = m => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!F[y][x] && MASKS[m](x, y)) M[y][x] = !M[y][x]; };
+  const score = () => { let s = 0, dark = 0;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { if (M[y][x]) dark++; if (x < n - 1 && y < n - 1 && M[y][x] === M[y][x + 1] && M[y][x] === M[y + 1][x] && M[y][x] === M[y + 1][x + 1]) s += 3; }
+    for (let a = 0; a < n; a++) for (const line of [M[a], M.map(r => r[a])]) { let run = 1; for (let i = 1; i <= n; i++) { if (i < n && line[i] === line[i - 1]) run++; else { if (run >= 5) s += run - 2; run = 1; } } }
+    return s + Math.floor(Math.abs(dark * 20 - n * n * 10) / (n * n)) * 10; };
+  let best = 0, bestS = Infinity;
+  for (let m = 0; m < 8; m++) { apply(m); fmt(m); const s = score(); if (s < bestS) { bestS = s; best = m; } apply(m); }
+  apply(best); fmt(best);
+  return M;
+};
+const qrSvg=t=>{const M=qrMatrix(t),n=M.length,q=4;let d='';M.forEach((r,y)=>r.forEach((b,x)=>{if(b)d+=`M${x+q} ${y+q}h1v1h-1z`}));return `<svg viewBox="0 0 ${n+2*q} ${n+2*q}" width="200" height="200" role="img" aria-label="QR" shape-rendering="crispEdges" style="background:#fff;border-radius:10px;display:block"><path d="${d}" fill="#061820"/></svg>`};
+const L2 = (k, r) => LANG === 'ru' ? r : k;
+let NOTE = '';
+// the way «Шығу» of the cabinet works: /account/?out=1 ends the session on the server too, not only in this browser
+async function signOut() { const h = tok(); setTok(''); try { await caches.delete('shb-relay'); } catch (e) { } if (h) try { await fetch(API + '/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + h } }); } catch (e) { } }
+function payPage() {
+  const x = t(), u = D.user, P = D.prices, pd = D.pending, pn = D.paynum, kp = D.kpay && (pd ? pd.kp : !pn), M = n => L2(`${n} ай`, `${n} мес.`);
+  const full = P.pro * pick.months, amount = PROMO ? Math.round(full * (100 - PROMO.pct) / 100) : full;
+  const paid = u.tier !== 'free', left = paid ? Math.max(0, Math.ceil((u.until - Date.now()) / 864e5)) : 0;
+  const till = m => dstr((u.tier === 'pro' && u.until > Date.now() ? u.until : Date.now()) + m * 30 * 864e5);
+  const tg = `<a href="https://t.me/${D.tg}" target="_blank" rel="noopener">@${esc(D.tg)}</a>`;
+  const now = `<div class="pxn"><span>${L2('Қазір сізде', 'Сейчас у вас')}</span><em>${paid ? L2(`${dstr(u.until)} дейін`, `до ${dstr(u.until)}`) : ''}</em><b>${x[u.tier]}</b><em>${paid ? L2(`${left} күн қалды`, `осталось ${left} дн.`) : L2('мерзімсіз', 'бессрочно')}</em></div>`;
+  const steps = (kp ? [[L2('«Kaspi арқылы төлеу» батырмасын басыңыз. Сізге нақты сома бекітіледі.', 'Нажмите «Оплатить через Kaspi». За вами закрепится точная сумма.'), pd], [L2('Kaspi-де дәл сол соманы төлеңіз.', 'Оплатите в Kaspi ровно эту сумму.')], [L2('PRO бір минут ішінде өзі қосылады. Ешкімге жазбайсыз.', 'PRO включится сам в течение минуты. Никому писать не нужно.')]]
+    : pn ? [[L2('Соманы Kaspi арқылы осы беттегі нөмірге аударыңыз. Telegram-ға жазсаңыз да болады.', 'Переведите сумму через Kaspi на номер с этой страницы. Можно и написать в Telegram.'), pd], [L2('Аударған соң «Төледім» батырмасын басыңыз.', 'После перевода нажмите «Я оплатил».'), pd], [L2('Төлем расталған соң PRO өзі қосылады.', 'Когда оплату подтвердят, PRO включится сам.')]]
+    : [[L2(`Telegram-да ${tg} жазыңыз, Kaspi арқылы төлеу жолын жібереміз.`, `Напишите в Telegram ${tg}, пришлём способ оплаты через Kaspi.`), pd], [L2('Төлеген соң «Төледім» батырмасын басыңыз.', 'После оплаты нажмите «Я оплатил».'), pd], [L2('Төлем расталған соң PRO өзі қосылады.', 'Когда оплату подтвердят, PRO включится сам.')]]);
+  const how = `<section class="pxo pxh"><h2>${L2('Қалай төленеді', 'Как проходит оплата')}</h2><ol>${steps.map(([s, ok]) => `<li class="${ok ? 'ok' : ''}"><span>${s}</span></li>`).join('')}</ol></section>`;
+  const order = pd ? '' : `<div><h2>${L2('Қанша айға', 'На какой срок')}</h2><div class="pxm" role="group">${[1, 3, 6, 12].map(n => `<button type="button" data-a="months" data-v="${n}" aria-pressed="${pick.months === n}"><b>${M(n)}</b><span>${money(P.pro * n)}</span></button>`).join('')}</div></div>
+    <div><label for="pc">${L2('Промокод, бар болса', 'Промокод, если есть')}</label><div class="pxp">${PROMO ? `<p>${esc(PROMO.code)}, −${PROMO.pct}%</p><button class="b" type="button" data-a="promox">${x.promoX}</button>` : `<input id="pc" maxlength="24" autocomplete="off" autocapitalize="characters"><button class="b" type="button" data-a="promo">${x.promoGo}</button>`}</div></div>`;
+  let bill;
+  if (pd && pd.kp) { let qr = ''; try { qr = qrSvg(D.kpay); } catch (e) { }
+    const h = Math.max(1, Math.round((pd.until - Date.now()) / 36e5));
+    bill = `<div><small>${L2('Дәл осы соманы төлеңіз', 'Оплатите ровно эту сумму')}</small><b class="pxs">${money(pd.amount)}</b><button type="button" class="b g" data-a="cpsum" data-s="${pd.amount}">${L2('Соманы көшіру', 'Скопировать сумму')}</button><p>${L2(`Сома сізге ${h} сағатқа бекітілді. Дәл осы сома арқылы төлеміңізді танимыз. Басқа сома төлесеңіз, қолмен тексереміз.`, `Сумма закреплена за вами на ${h} ч. По ней мы узнаем вашу оплату. Если оплатите другую сумму, проверим вручную.`)}</p></div>
+    <div><a class="b k" href="${esc(D.kpay)}" target="_blank" rel="noopener">${L2('Kaspi-де төлеу', 'Оплатить в Kaspi')}</a>${qr ? `<div class="pxq"><i>${qr}</i><p>${L2('Компьютерде отырсаңыз, QR-ды телефон камерасымен сканерлеңіз. Kaspi ашылады.', 'Если вы за компьютером, наведите камеру телефона на QR. Откроется Kaspi.')}</p></div>` : ''}<p class="pxw"><i></i>${L2('Төлемді күтіп тұрмыз. Бет өзі жаңарады.', 'Ждём оплату. Страница обновится сама.')}</p><button type="button" class="pxl" data-a="cancel">${L2('Төлемнен бас тарту', 'Отменить оплату')}</button></div>`; }
+  else if (pd) bill = `<div><small>${L2('Төлеміңізді тексеріп жатырмыз', 'Проверяем вашу оплату')}</small><b class="pxs">${money(pd.amount)}</b><p class="pxw"><i></i>${x[pd.tier]}, ${M(pd.months)}</p><p>${L2('Әдетте бірнеше сағатта растаймыз. PRO өзі қосылады.', 'Обычно подтверждаем за несколько часов. PRO включится сам.')}</p></div><div><p>${L2(`Сұрақ болса, Telegram-да ${tg} жазыңыз.`, `Если есть вопрос, напишите в Telegram ${tg}.`)}</p><button type="button" class="pxl" data-a="cancel">${L2('Бас тарту', 'Отменить')}</button></div>`;
+  else bill = `<div><dl><div><dt>PRO, ${M(pick.months)}</dt><dd>${money(full)}</dd></div>${PROMO ? `<div><dt>${esc(PROMO.code)}, −${PROMO.pct}%</dt><dd>−${money(full - amount)}</dd></div>` : ''}<div><dt>${L2('PRO жұмыс істейді', 'PRO будет работать')}</dt><dd>${L2(`${till(pick.months)} дейін`, `до ${till(pick.months)}`)}</dd></div></dl></div>
+    <div><small>${L2('Төлейсіз', 'К оплате')}</small><b class="pxs">${money(amount)}</b>${kp ? `<button class="b k" type="button" data-a="kpay">${L2('Kaspi арқылы төлеу', 'Оплатить через Kaspi')}</button><p>${L2(`Басқа жолмен төлегіңіз келсе, Telegram-да ${tg} жазыңыз.`, `Хотите оплатить иначе — напишите в Telegram ${tg}.`)}</p>`
+      : `${pn ? `<div class="pxc"><small>${esc(pn.title || L2('Осы Kaspi нөміріне аударыңыз', 'Переведите на этот номер Kaspi'))}</small><b>${esc(pn.num)}</b>${pn.name ? `<span>${esc(pn.name)}</span>` : ''}<button type="button" class="b" data-a="cpsum" data-s="${esc(pn.num.replace(/[^\d+]/g, ''))}" data-m="${L2('Нөмір көшірілді', 'Номер скопирован')}">${L2('Нөмірді көшіру', 'Скопировать номер')}</button></div>` : ''}<a class="b ${pn ? 'g' : ''}" target="_blank" rel="noopener" href="https://t.me/${D.tg}?text=${encodeURIComponent(`Шабыт: ${u.login}, PRO, ${pick.months}, ${amount} ₸${PROMO ? ', ' + PROMO.code : ''}`)}">${x.tg}</a><label for="pn">${L2('Түсініктеме, міндетті емес', 'Комментарий, необязательно')}</label><input id="pn" style="flex:none" maxlength="200" value="${esc(NOTE)}" placeholder="${esc(x.notePh)}"><button class="b ${pn ? '' : 'g'}" type="button" data-a="paid">${x.paid}</button>`}</div>`;
+  const hist = `<section class="pxy"><h2>${x.history}</h2>${D.payments.length ? D.payments.map(p => `<div><time>${dstr(p.done || p.created)}</time><span>${x[p.tier] || esc(p.tier)}${p.months ? ', ' + M(p.months) : ''}</span><b>${p.amount ? money(p.amount) : L2('сыйлық', 'бонус')}</b><em class="${esc(p.status)}">${x.st[p.status] || (p.status === 'cancelled' ? L2('Бас тартылды', 'Отменено') : esc(p.status))}</em></div>`).join('') : `<p>${L2('Әзірге төлем болған жоқ.', 'Оплат пока не было.')}</p>`}</section>`;
+  return `<div class="px" id="tarif"><div class="pxt"><h1>${L2('Тарифті төлеу', 'Оплата тарифа')}</h1><a href="/cab/">${L2('Кабинетке', 'В кабинет')}</a>${u.admin ? `<a href="/admin/">${L2('Админ панель', 'Админ-панель')}</a>` : ''}</div><div class="pxg"><section class="pxo">${now}${order}</section>${how}<section class="pxr" aria-live="polite">${bill}</section></div>${hist}</div>`;
+}
+document.addEventListener('input', e => { if (e.target.id === 'pn') NOTE = e.target.value; });
+document.addEventListener('click', async e => { const b = e.target.closest('[data-a=cpsum]'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.s); toast(b.dataset.m || L2('Сома көшірілді', 'Сумма скопирована')); } catch (er) { toast(b.dataset.s); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pc') { e.preventDefault(); const b = document.querySelector('[data-a=promo]'); if (b) b.click(); } });
+// sign-in fields: the eye shows the password; sign-up says at once what is wrong with a field
+const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+document.addEventListener('click', e => { const b = e.target.closest('.eye'); if (!b) return; const i = b.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; b.classList.toggle('on', i.type === 'text'); b.setAttribute('aria-pressed', i.type === 'text'); });
+const chk = (id, ok, bad, good) => { const i = document.getElementById(id), s = document.getElementById('h-' + id); if (!i || !s) return; const v = i.value; s.className = !v ? 'muted' : ok(v) ? 'good' : 'bad'; s.textContent = !v ? s.dataset.t : ok(v) ? good : bad; };
+const regHints = () => { if (view !== 'register' || tok()) return; const x = t(), fine = L2('Жарайды', 'Подходит');
+  chk('l', v => /^[\p{L}\p{N}_.-]{3,24}$/u.test(v), L2('3–24 таңба: әріп, сан, _ . -', '3–24 символа: буквы, цифры, _ . -'), fine); chk('p', v => v.length >= 6, L2('Кемінде 6 таңба керек', 'Нужно минимум 6 символов'), fine); chk('p2', v => v === val('p'), L2('Құпиясөздер бірдей емес', 'Пароли не совпадают'), L2('Бірдей', 'Совпадают')); chk('e', v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v), L2('Email толық емес', 'Email указан не полностью'), x.emailHint); };
+document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('#f') && e.target.value) { e.target.dataset.t = 1; regHints(); } });
+document.addEventListener('input', e => { if (e.target.closest && e.target.closest('#f') && (e.target.dataset.t || document.getElementById('h-' + e.target.id)?.className === 'bad')) regHints(); });
 function render() {
   const x = t(), a = document.getElementById('app');
   const y = TX[LANG] || TX.kk;
@@ -273,46 +394,13 @@ function render() {
   document.body.classList.toggle('auth3d', !tok());
   if (!tok()) {
     a.innerHTML = view === 'register'
-      ? form(x.regTitle, x.regSub + (REF ? `<br><b style="display:inline-block;margin-top:8px;padding:6px 12px;border-radius:10px;background:linear-gradient(135deg,#ff4f8b,#7a5cff);color:#fff">🎁 ${LANG === 'ru' ? 'Приглашение от друга: при покупке тарифа +10 дней PRO в подарок' : 'Досыңыздың шақыруы: тариф сатып алғанда +10 күн PRO сыйлыққа'}</b>` : ''), inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required', x.loginHint) + inp('p', x.pass, 'password', 'autocomplete="new-password" minlength="6" required') + inp('p2', x.pass2, 'password', 'autocomplete="new-password" required') + inp('e', x.email, 'email', 'autocomplete="email" maxlength="120" required', x.emailHint) + inp('tt', x.tt, 'text', 'maxlength="200" autocomplete="off" spellcheck="false" placeholder="https://www.tiktok.com/@ник" required', x.ttHint) + `<div class="cbox" id="cbox" hidden>${inp('c', x.code, 'text', 'inputmode="numeric" autocomplete="one-time-code" maxlength="6"')}<small class="muted" id="chint"></small> <button type="button" class="lnk" data-a="resend">${x.resend}</button></div>`, x.doReg, `<p class="alt"><a href="#login" data-v="login">${x.toLogin}</a></p>`)
+      ? form(x.regTitle, x.regSub + (REF ? `<span class="ivb"><b>${esc(REF)}</b>${L2('сізді Шабытқа шақырады. Тариф алсаңыз, +10 күн PRO сыйлыққа қосылады.', 'приглашает вас в Шабыт. При покупке тарифа добавим +10 дней PRO в подарок.')}</span>` : ''), inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required', x.loginHint) + inp('p', x.pass, 'password', 'autocomplete="new-password" minlength="6" required', L2('Кемінде 6 таңба', 'Минимум 6 символов')) + inp('p2', x.pass2, 'password', 'autocomplete="new-password" required', ' ') + inp('e', x.email, 'email', 'autocomplete="email" maxlength="120" required', x.emailHint) + inp('tt', x.tt, 'text', 'maxlength="200" autocomplete="off" spellcheck="false" placeholder="https://www.tiktok.com/@ник" required', x.ttHint) + `<div class="cbox" id="cbox" hidden>${inp('c', x.code, 'text', 'inputmode="numeric" autocomplete="one-time-code" maxlength="6"')}<small class="muted" id="chint"></small> <button type="button" class="lnk" data-a="resend">${x.resend}</button></div>`, x.doReg, `<p class="alt"><a href="#login" data-v="login">${x.toLogin}</a></p>`)
       : form(x.inTitle, x.inSub, inp('l', x.login, 'text', 'autocomplete="username" maxlength="24" required') + inp('p', x.pass, 'password', 'autocomplete="current-password" required'), x.doLogin, `<p class="alt"><a href="#register" data-v="register">${x.toReg}</a></p><p class="alt"><a href="#forgot" data-v="forgot">${(FG[LANG] || FG.kk).link}</a></p>`);
     if (view === 'forgot') { const f = FG[LANG] || FG.kk; a.innerHTML = form(f.title, f.sub, inp('l', f.id, 'text', 'autocomplete="username" maxlength="120" required') + `<div class="cbox" id="cbox" hidden>${inp('c', x.code, 'text', 'inputmode="numeric" autocomplete="one-time-code" maxlength="6"')}<small class="muted" id="chint"></small> <button type="button" class="lnk" data-a="fgresend">${x.resend}</button>${inp('np2', f.newp, 'password', 'autocomplete="new-password" minlength="6"')}</div>`, f.send, `<p class="alt"><a href="#login" data-v="login">${f.back}</a></p><p class="alt muted">${f.tg}</p>`); }
     return;
   }
   if (!D) { a.innerHTML = '<p class="muted" style="padding:60px 0">…</p>'; return; }
-  const u = D.user, s = D.stats, P = D.prices, mx = Math.max(1, ...s.days);
-  const full = P[pick.tier] * pick.months, amount = PROMO ? Math.round(full * (100 - PROMO.pct) / 100) : full;
-  const linkBtn = `<div class="row"><button class="btn gold" data-a="link">${x.link}</button><a class="btn" href="${DL}">⬇ ${x.dl}</a></div><p class="muted">${x.linkHint}</p>`;
-  const top = !u.device ? `<section class="card hero"><h2>${x.startH}</h2><ol>${x.start.map(s => `<li>${s}</li>`).join('')}</ol>${linkBtn}</section>`
-    : !D.online ? `<section class="card hero"><h2>● ${x.offH}</h2><p class="muted">${x.off2}</p>${linkBtn}</section>` : `<section class="card hero"><a class="btn gold full" href="/cab/">${x.full} →</a></section>`;
-  a.innerHTML = `
-  <div class="head"><div><h1>${x.hi(esc(u.login))}</h1><p class="muted">${esc(u.email || '')}</p></div><div class="row"><a class="btn" href="/cab/">← ${LANG === 'ru' ? 'Кабинет' : 'Кабинет'}</a>${u.admin ? `<a class="btn" href="/admin/">${x.admin}</a>` : ''}</div></div>
-  <section class="pay" id="tarif">
-    <div class="pay-h"><span class="mono">${y.payT}</span><h2>${x.buy}</h2></div>
-    <div class="pay-g">
-      <div class="pay-l">
-        <div class="pst ${u.tier}"><i class="hx" aria-hidden="true"></i><div class="pst-t"><span>${y.cur}</span><b>${x[u.tier]}</b></div><em>${u.tier === 'free' ? x.noUntil : `${x.until(dstr(u.until))} · ${y.left(Math.max(0, Math.ceil((u.until - Date.now()) / 864e5)))}`}</em>${u.tier !== 'free' ? `<div class="pst-b"><i style="width:${Math.min(100, Math.max(3, (u.until - Date.now()) / 864e5 / 30 * 100))}%"></i></div>` : ''}</div>
-        ${D.pending && D.pending.kp ? `<div class="kpx"><span class="mono">${y.kExact}</span><b>${money(D.pending.amount)}</b><p>${y.kWhy(Math.max(1, Math.round((D.pending.until - Date.now()) / 36e5)))}</p><button class="link" data-a="cancel">${x.cancel}</button></div>` : D.pending ? `<div class="ppend"><i class="pring" aria-hidden="true"></i><div><b>${y.checkH}</b><p>${x.pending(x[D.pending.tier], D.pending.months, money(D.pending.amount))}</p><button class="link" data-a="cancel">${x.cancel}</button></div></div>` : `
-        <div class="pro-t"><span class="mono">PRO</span><b>${money(P[pick.tier])}</b><small>${y.perM}</small></div>
-        <h3>${x.months}</h3>
-        <div class="terms" role="group">${[1, 3, 6, 12].map(n => `<button type="button" data-a="months" data-v="${n}" aria-pressed="${pick.months === n}"><b>${x.m(n)}</b><span>${money(P[pick.tier] * n)}</span></button>`).join('')}</div>
-        <h3><label for="pc">${x.promo}</label></h3>
-        <div class="prm">${PROMO ? `<p class="okc">🎟 ${esc(PROMO.code)} · −${PROMO.pct}%</p><button class="btn" data-a="promox">${x.promoX}</button>` : `<input id="pc" maxlength="24" placeholder="${x.promoPh}" autocomplete="off"><button class="btn" data-a="promo">${x.promoGo}</button>`}</div>
-        <div class="tot"><span>${x.total}</span><div>${PROMO ? `<s>${money(full)}</s>` : ''}<b>${money(amount)}</b></div></div>`}
-      </div>
-      <div class="pay-r">
-        ${D.kpay && (!D.pending || D.pending.kp) ? `<h3>${x.payHow}</h3>
-        <ol class="tl">${y.kSteps.map((s, i) => `<li class="${D.pending && i === 0 ? 'ok' : ''}"><i>${D.pending && i === 0 ? '✓' : i + 1}</i><p>${s}</p></li>`).join('')}</ol>
-        ${D.pending ? `<a class="btn kpb full" href="${esc(D.kpay)}" target="_blank" rel="noopener">${y.kOpen} · ${money(D.pending.amount)}</a><p class="kwait"><i class="pring" aria-hidden="true"></i>${y.kWait}</p>` : `<button class="btn gold full" data-a="kpay">${y.kGo}</button>`}
-        <p class="muted pay-q">${y.kAlt} <a href="https://t.me/${D.tg}" target="_blank" rel="noopener">@${esc(D.tg)}</a></p>` : `
-        <h3>${x.payHow}</h3>
-        <ol class="tl">${x.paySteps.map((s, i) => `<li><i>${i + 1}</i><p>${s}</p>${i === 0 && !D.pending ? `<a class="btn tgb" target="_blank" rel="noopener" href="https://t.me/${D.tg}?text=${encodeURIComponent(`Шабыт: ${u.login} — ${x[pick.tier]}, ${pick.months}, ${amount} ₸${PROMO ? ', ' + PROMO.code : ''}`)}">✈ ${x.tg}</a>` : ''}</li>`).join('')}</ol>
-        ${D.pending ? '' : `<label for="pn">${x.note}</label><input id="pn" maxlength="200" placeholder="${x.notePh}">
-        <button class="btn gold full" data-a="paid">${x.paid} · ${money(amount)}</button>`}
-        <p class="muted pay-q">${y.ask} <a href="https://t.me/${D.tg}" target="_blank" rel="noopener">@${esc(D.tg)}</a></p>`}
-      </div>
-    </div>
-  </section>
-  <section class="card"><h2>${x.history}</h2>${D.payments.length ? `<ul class="list">${D.payments.map(p => `<li><span>${x[p.tier]} · ${x.m(p.months)} <small class="muted">${dstr(p.done || p.created)}</small></span><b>${money(p.amount)} <small class="st ${p.status}">${x.st[p.status] || p.status}</small></b></li>`).join('')}</ul>` : '<p class="muted">—</p>'}</section>`;
+  a.innerHTML = payPage();
 }
 
 const STAY = new URLSearchParams(location.search).has('stay');
@@ -333,7 +421,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(pref
 document.addEventListener('submit', async e => {
   e.preventDefault(); const x = t();
   if (e.target.id === 'f') {
-    const l = val('l'), p = val('p'), er = document.getElementById('ferr'); er.textContent = '';
+    const l = val('l'), p = val('p'), er = document.getElementById('ferr'), sb = e.target.querySelector('[type=submit]'); er.textContent = ''; if (sb.disabled) return; sb.disabled = true;
     try {
       if (view === 'forgot') {
         const f = FG[LANG] || FG.kk, cb = document.getElementById('cbox');
@@ -353,7 +441,7 @@ document.addEventListener('submit', async e => {
       }
       else { const r = await api('POST', '/login', { login: l, password: p }); setTok(r.token); }
       history.replaceState(null, '', location.pathname); await load();
-    } catch (er2) { er.textContent = errText(er2); }
+    } catch (er2) { er.textContent = errText(er2); } finally { sb.disabled = false; }
   }
   if (e.target.id === 'pf') {
     const er = document.getElementById('perr'); er.textContent = '';
@@ -376,9 +464,9 @@ document.addEventListener('click', async e => {
   if (a === 'link') { try { await linkProgram(linkPort()); } catch (er) { toast(errText(er)); } }
   if (a === 'cancel') { try { await api('POST', '/me/pay/cancel'); await load(); } catch (er) { toast(errText(er)); } }
 });
-document.getElementById('out').onclick = async () => { try { await api('POST', '/logout'); } catch (e) { } setTok(''); D = null; view = 'login'; render(); };
+document.getElementById('out').onclick = async () => { await signOut(); D = null; view = 'login'; render(); };
 onLang(render);
-if (tok()) load(); else render();
+if (new URLSearchParams(location.search).get('out') === '1') { history.replaceState(null, '', location.pathname); view = 'login'; signOut(); render(); } else if (tok()) load(); else render();
 // the panel opens by itself as soon as the program on the computer comes online
 watch = setInterval(async () => { if (!tok() || !D || D.online || !D.user.device || document.hidden) return; try { if ((await api('GET', '/relay-status')).online) { if (STAY) { D.online = true; render(); } else location.replace('/cab/'); } } catch (e) { } }, 6000);
 // a Kaspi Pay order waits: look every 5 s; when the payment arrives the order is gone and PRO is on
