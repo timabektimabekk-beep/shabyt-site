@@ -326,7 +326,7 @@ async function linkProgram(port) {
   location.href = `http://localhost:${port || 3000}/link#c=${r.code}`;
 }
 let watch = null;
-async function load() { try { D = await api('GET', '/me'); D.online = await api('GET', '/relay-status').then(r => r.online, () => false); if (!D.online && linkPort()) return linkProgram(linkPort()); if (!STAY) return location.replace('/cab/'); } catch (e) { if (e.status === 401 || e.status === 403) { setTok(''); if (e.code === 'blocked') toast(t().err.blocked); } else toast(errText(e)); } render(); }
+async function load() { if (!STAY && tok() && !linkPort()) return location.replace('/cab/'); /* the cabinet checks the sign-in itself */ try { D = await api('GET', '/me'); D.online = await api('GET', '/relay-status').then(r => r.online, () => false); if (!D.online && linkPort()) return linkProgram(linkPort()); if (!STAY) return location.replace('/cab/'); } catch (e) { if (e.status === 401 || e.status === 403) { setTok(''); if (e.code === 'blocked') toast(t().err.blocked); } else toast(errText(e)); } render(); }
 
 // the sign-in card leans toward the pointer
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove', e => { const c = document.getElementById('ac'); if (!c || !document.body.classList.contains('auth3d')) return; const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; c.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg'); });
