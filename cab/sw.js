@@ -21,6 +21,10 @@ const page = (title, text, status) => new Response(`<!doctype html><html lang="k
 // a weak connection: reading is tried three times (saving is not repeated, it may already have gone through)
 const get = async (u, o, n = 0) => { try { const r = await fetch(u, o); if (r.status >= 502 && n < 2) throw new Error('busy'); return r; } catch (e) { if (n >= 2) throw e; await new Promise(z => setTimeout(z, 500 + n * 1200)); return get(u, o, n + 1); } };
 
+const first = new Map();
+// is it the owner: /cab/ has already asked and left the answer here
+const admin = async auth => { try { const r = await (await caches.open(C)).match('/cab/__admin'); if (r) return (await r.text()) === '1'; const m = await (await fetch(API + '/me?l=1', { headers: auth, cache: 'no-store' })).json(); return !!(m && m.user && m.user.admin); } catch (e) { return false; } };
+
 async function handle(req) {
   const u = new URL(req.url), p = u.pathname, nav = req.mode === 'navigate', tok = await token();
   // no saved session (the phone may have cleared it): back to /cab/, which saves it again from the browser and reopens the cabinet
@@ -28,18 +32,20 @@ async function handle(req) {
   const auth = { Authorization: 'Bearer ' + tok };
   try {
     if (p === '/cab/app' || p.startsWith('/cab/app/')) { // the panel itself
-      const r = await get(API + '/ui/cabinet.html', { cache: 'no-cache' });
+      for (const q of ['/api/me', '/api/donations?days=30']) first.set(q, { t: Date.now(), tok, x: fetch(API + '/c' + q, { headers: auth, cache: 'no-store' }).then(r => r.ok ? r : null, () => null) }); // the cabinet asks for these first: they are already on their way
+      const [r, adm] = await Promise.all([get(API + '/ui/cabinet.html', { cache: 'no-cache' }), admin(auth)]);
       if (!r.ok) throw new Error('ui');
       let html = await r.text();
       // the owner also gets a link to the admin panel (the API says who is the admin)
       let bar = BAR;
-      try { const m = await (await fetch(API + '/me', { headers: auth, cache: 'no-store' })).json(); if (m && m.user && m.user.admin) bar = BAR.replace('<a href="/account/?stay=1"', `<a href="/admin/" style="${btn};background:#fec50c;color:#3a2a00;border-color:#fec50c">★ Админ панель</a><a href="/account/?stay=1"`); } catch (e) { }
+      if (adm) bar = BAR.replace('<a href="/account/?stay=1"', `<a href="/admin/" style="${btn};background:#fec50c;color:#3a2a00;border-color:#fec50c">★ Админ панель</a><a href="/account/?stay=1"`);
       html = html.replace(/(src|href)="\/w\//g, `$1="${API}/w/`).replace(/<body([^>]*)>/i, '<body$1>' + bar);
       return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
     if (p.startsWith('/static/')) return fetch(API + p);
     if (p === '/favicon.ico') return fetch(API + '/static/logo.svg');
     if (p.startsWith('/api/') || p.startsWith('/media/')) {
+      const q = p + u.search, got = req.method === 'GET' && first.get(q); if (got) { first.delete(q); if (got.tok === tok && Date.now() - got.t < 15000) { const r = await got.x; if (r) return new Response(r.body, { status: r.status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }); } }
       const init = { method: req.method, headers: { ...auth } };
       if (!['GET', 'HEAD'].includes(req.method)) { init.body = await req.arrayBuffer(); const ct = req.headers.get('Content-Type'); if (ct) init.headers['Content-Type'] = ct; }
       const r = await (req.method === 'GET' ? get : fetch)(API + '/c' + p + u.search, init);
