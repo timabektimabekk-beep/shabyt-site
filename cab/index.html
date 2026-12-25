@@ -63,7 +63,7 @@ a:focus-visible{outline:3px solid #e9b94e;outline-offset:3px}
   const text = async u => { const r = await get(u, { cache: 'no-cache' }); if (!r.ok) throw new Error('ui'); return r.text(); };
   const load = () => {
     for (const p of ['/api/me', '/api/donations?days=30']) { const x = fetch(API + '/c' + p, { headers: auth, cache: 'no-store' }).then(r => r.ok ? r : null, () => null); first[p] = { x, t: Date.now() }; }
-    const f = Promise.all([text(API + '/ui/cabinet.html'), ...js.map(f => text(API + '/static/' + f))]); f.catch(() => { }); return f;
+    const f = Promise.all([text(API + '/ui/cabinet'), ...js.map(f => text(API + '/static/' + f))]); f.catch(() => { }); return f;
   };
   const direct = async (me, files) => {
     let [html, ...src] = await (files || load()).catch(() => load());

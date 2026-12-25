@@ -33,7 +33,7 @@ async function handle(req) {
   try {
     if (p === '/cab/app' || p.startsWith('/cab/app/')) { // the panel itself
       for (const q of ['/api/me', '/api/donations?days=30']) first.set(q, { t: Date.now(), tok, x: fetch(API + '/c' + q, { headers: auth, cache: 'no-store' }).then(r => r.ok ? r : null, () => null) }); // the cabinet asks for these first: they are already on their way
-      const [r, adm] = await Promise.all([get(API + '/ui/cabinet.html', { cache: 'no-cache' }), admin(auth)]);
+      const [r, adm] = await Promise.all([get(API + '/ui/cabinet', { cache: 'no-cache' }), admin(auth)]);
       if (!r.ok) throw new Error('ui');
       let html = await r.text();
       // the owner also gets a link to the admin panel (the API says who is the admin)
