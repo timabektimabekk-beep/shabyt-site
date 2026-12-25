@@ -147,7 +147,14 @@ const draw = () => { document.documentElement.lang = lang; document.documentElem
 let seq = 0; // an answer that started before the latest press is dropped
 const load = async () => { if (!tok || !$('#app')) return; const n = seq; try { const r = await call('GET', '/c/api/remote'); bad = false; if (n === seq) R = r; } catch (e) { bad = e.code !== 'auth'; } fill(); };
 const wake = async () => { try { if (OS !== 'pc' && wantLock && $('#app') && !document.hidden && 'wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } else if (!wantLock && lock) await lock.release(); } catch (e) { } };
-setInterval(() => { if (!document.hidden || (pip && !pip.closed)) load(); }, 5000);
+// a quiet connection tells when something changed; without it the pult asks by itself every 10 seconds
+let ws = null, wsW = 1000, wsD = 0, wsP = 0, last = 0; const seenNow = () => !document.hidden || (pip && !pip.closed);
+const link = () => { if (!tok || !R || !R.wk || !seenNow() || (ws && ws.readyState < 2)) return; let w; try { w = new WebSocket(API.replace(/^http/, 'ws') + '/api/ws/' + encodeURIComponent(R.wk) + '?t=panel'); } catch (e) { return; } ws = w;
+  w.onopen = () => { wsW = 1000; clearInterval(wsP); wsP = setInterval(() => { try { w.send('p'); } catch (e) { } }, 30000); };
+  w.onmessage = e => { if (e.data === 'o') return; clearTimeout(wsD); wsD = setTimeout(() => { if (seenNow()) { last = Date.now(); load(); } }, 200); };
+  w.onclose = () => { clearInterval(wsP); if (ws === w) ws = null; setTimeout(link, wsW); wsW = Math.min(wsW * 2, 60000); }; };
+setInterval(() => { link(); if (seenNow() && Date.now() - last >= (ws && ws.readyState === 1 ? 120e3 : 10e3)) { last = Date.now(); load(); } }, 2500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { last = Date.now(); load(); link(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { load(); wake(); } });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; if (screen === 'inst') draw(); });
 addEventListener('appinstalled', () => { ask = null; toast(L('Орнатылды', 'Установлено')); if (screen === 'inst') draw(); });
