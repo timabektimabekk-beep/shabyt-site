@@ -312,6 +312,13 @@ html.p3d .share button{border-radius:16px}
   let nick = ''; try { const seg = location.pathname.replace(/^\/+|\/+$/g, ''); if (seg && !seg.includes('/')) nick = decodeURIComponent(seg).replace(/^@/, ''); } catch (e) { }
   const okNick = /^[\p{L}\p{N}_.-]{3,24}$/u.test(nick);
   let D = null, state = okNick ? 'load' : 'nf', still = false;
+  // the preview in the panel (?pv=1): the page shows what the streamer is typing, before it is saved; only the panel itself may send it
+  const PV = new URLSearchParams(location.search).get('pv') === '1' && parent !== window; let RAW = null, DR = null;
+  const mix = () => { if (!DR || !RAW) return RAW; const s = v => typeof v === 'string' ? v : '', w = DR.show || {};
+    return { ...RAW, name: s(DR.name), desc: s(DR.desc), ava: s(DR.ava), kaspi: DR.kOff ? '' : s(DR.kaspi), kOff: !!DR.kOff, mOff: !!DR.mOff, cap: DR.cap && typeof DR.cap === 'object' ? DR.cap : {}, links: Array.isArray(DR.links) ? DR.links : [],
+      top: w.top ? RAW.top || DR.top || [] : null, last: w.last ? RAW.last || DR.last : null, goal: w.goal ? RAW.goal || DR.goal : null }; };
+  const again = () => { D = mix(); const y = window.scrollY; still = true; $('m').classList.add('still'); render(); window.scrollTo(0, y); };
+  if (PV) addEventListener('message', e => { if (e.source !== parent || e.origin !== location.origin || !e.data || !('shbPage' in e.data)) return; DR = e.data.shbPage && typeof e.data.shbPage === 'object' ? e.data.shbPage : null; if (e.data.again) load(); if (RAW && state === 'ok') again(); });
 
   // sparkles in the background
   const sky = document.querySelector('.sky');
@@ -450,9 +457,9 @@ html.p3d .share button{border-radius:16px}
   // a weak connection: three tries before «could not load»
   const get = async (u, n = 0) => { try { const r = await fetch(u); if (r.status >= 500 && n < 2) throw 0; return r; } catch (e) { if (n >= 2) throw e; await new Promise(z => setTimeout(z, 700 + n * 1500)); return get(u, n + 1); } };
   const load = () => get(API + '/pub/' + encodeURIComponent(nick) + (new URLSearchParams(location.search).get('pv') === '1' ? '?pv=1' : D ? '?r=1' : '')).then(r => r.status === 404 ? 'nf' : r.ok ? r.json() : Promise.reject())
-    .then(j => { if (j === 'nf') { if (!D) { state = 'nf'; render(); } return; } const first = !D; D = j; state = 'ok';
+    .then(j => { if (j === 'nf') { if (!D) { state = 'nf'; render(); } return; } const first = !D; RAW = j; D = PV ? mix() : j; state = 'ok';
       // keep the page as it is between refreshes, except the numbers
-      if (first) render(); else { const y = window.scrollY; still = true; $('m').classList.add('still'); render(); window.scrollTo(0, y); } })
+      if (first) render(); else { const y = window.scrollY; still = true; $('m').classList.add('still'); render(); window.scrollTo(0, y); } if (first && PV) parent.postMessage({ shbPageReady: 1 }, location.origin); })
     .catch(() => { if (!D) { state = 'err'; render(); } });
   render();
   if (okNick) { load(); setInterval(() => { if (!document.hidden && state === 'ok') load(); }, 60000); }
