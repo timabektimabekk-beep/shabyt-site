@@ -449,13 +449,13 @@ html.p3d .share button{border-radius:16px}
 
   // a weak connection: three tries before «could not load»
   const get = async (u, n = 0) => { try { const r = await fetch(u); if (r.status >= 500 && n < 2) throw 0; return r; } catch (e) { if (n >= 2) throw e; await new Promise(z => setTimeout(z, 700 + n * 1500)); return get(u, n + 1); } };
-  const load = () => get(API + '/pub/' + encodeURIComponent(nick) + (new URLSearchParams(location.search).get('pv') === '1' ? '?pv=1' : '')).then(r => r.status === 404 ? 'nf' : r.ok ? r.json() : Promise.reject())
+  const load = () => get(API + '/pub/' + encodeURIComponent(nick) + (new URLSearchParams(location.search).get('pv') === '1' ? '?pv=1' : D ? '?r=1' : '')).then(r => r.status === 404 ? 'nf' : r.ok ? r.json() : Promise.reject())
     .then(j => { if (j === 'nf') { if (!D) { state = 'nf'; render(); } return; } const first = !D; D = j; state = 'ok';
       // keep the page as it is between refreshes, except the numbers
       if (first) render(); else { const y = window.scrollY; still = true; $('m').classList.add('still'); render(); window.scrollTo(0, y); } })
     .catch(() => { if (!D) { state = 'err'; render(); } });
   render();
-  if (okNick) { load(); setInterval(() => { if (!document.hidden && state === 'ok') load(); }, 45000); }
+  if (okNick) { load(); setInterval(() => { if (!document.hidden && state === 'ok') load(); }, 60000); }
 })();
 </script>
 </body>
